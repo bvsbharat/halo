@@ -38,7 +38,26 @@ _SUCCESS = re.compile(
     r"it's canceled|it's cancelled|it is canceled|it is cancelled)\b",
     re.IGNORECASE,
 )
-_OPENERS = ("it's", "that's", "you're", "i'll", "i'm", "don't", "can't", "couldn't", "won't", "yeah", "sorry")
+_OPENERS = (
+    "it's",
+    "that's",
+    "you're",
+    "i'll",
+    "i'm",
+    "don't",
+    "can't",
+    "couldn't",
+    "won't",
+    "yeah",
+    "sorry",
+    "okay",
+    "yes",
+    "sure",
+    "alright",
+    "there's",
+    "we're",
+    "let's",
+)
 
 
 def normalize(text: str) -> str:
@@ -79,7 +98,7 @@ def spoken_ok(text: str) -> bool:
     stops = len(re.findall(r"[.!?]", spoken))
     if not 1 <= stops <= 2:
         return False
-    folded = normalize(spoken)
+    folded = set(normalize(spoken).split())
     return any(opener in folded for opener in _OPENERS)
 
 

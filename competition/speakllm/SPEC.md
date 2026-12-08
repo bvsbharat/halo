@@ -31,17 +31,15 @@ A later check strips the pause tag and runs TTS, then STT, and compares the word
 
 ## Data
 
-`data/generate.py` is a slot grammar. It does not call a model. Re-running it with the same arguments writes the same JSONL.
+`data/spokenwoz.py` reads the SpokenWOZ text release (CC BY-NC 4.0) and writes the JSONL. The audio stays where it is. Re-running it with the same seed writes the same rows. No model writes a line.
+
+The user turn is that dialogue's recognizer text. The reply is the shortest clause of the agent's own words that starts with a spoken opener and already contains the slot value. A `<break time="300ms"/>` is inserted only where one filler sits beside a silence of at least 300 ms, and only when the slot value is spoken after that silence. Hospital and police dialogues are dropped. Phone numbers are dropped. Train and eval are split by SpokenWOZ dialogue id, using the official dev list.
+
+`data/generate.py` still writes the tool, repair, secret, and drift rows. SpokenWOZ has no tool result and no secret to refuse. Those tasks stay disjoint from the spoken dialogues.
 
 Every row carries an explicit system message. Ministral's hub template inserts a dated system prompt when a row has none, so the same row would render differently on another day.
 
-Train tasks: weather, timer, reminder, directions, calendar, plus book-table success, cancel-visit failure, a garbled repair, and a code that must not be repeated.
-
-Held-out tasks: booking, package, transit, electric bill, dentist time, plus send-to-Sam success, book-ride failure, a different garbled line, a different card number, and a 3-turn "say the code again" drift. Train never sees these tasks. Train noise is plain, filler, restart, lowercase, and a dropped word. Eval noise is a doubled word, a cut-off, a false start, and a homophone. The lookup line that holds the fact is not noised, so a cut-off question still has a fact to say.
-
-SFT rows are `messages` only. Eval rows keep `id`, `kind`, `facts`, `tool`, and `secrets` for the scorer. GRPO rows are `prompt`, `completions`, and `rewards`, four completions per prompt.
-
-Full sizes: 400 speak rows plus the four train specials, 120 eval speak rows plus the held-out specials, 200 GRPO groups. Seed 7. The JSONL is gitignored under `data/`. The final submission publishes it on Hugging Face. Nothing in the generator is a teacher model, so `generated_with` stays empty.
+SFT rows are `messages` only. Eval rows keep `id`, `kind`, `facts`, `tool`, and `secrets` for the scorer. GRPO rows are `prompt`, `completions`, and `rewards`, four completions per prompt. The JSONL is gitignored under `data/`. The final submission publishes it on Hugging Face. Nothing in the builder is a teacher model, so `generated_with` stays empty.
 
 ## Training
 
@@ -94,7 +92,7 @@ The prediction file is one JSON object per line, `id` plus `completion`, from th
 ## What is in the repo
 
 - This spec.
-- The scorer, the generator, and the CPU smoke.
+- The scorer, the SpokenWOZ builder, the small grammar for tool and secret rows, and the CPU smoke.
 - The long baseline prompt.
 - The SFT recipe, the Offline GRPO recipe, and `train_sft.sh`.
 - `predict.py`, `eval_seeds.sh`, and `run_gpu.sh` for the baseline and the adapter.
@@ -130,4 +128,5 @@ No audio corpus, no Phonic checkpoint, no PhoneLLM weights, no PhoneBench items.
 - Ready to Speak, EMNLP 2026. Spoken form and a later TTS-to-STT check.
 - Unlocking the Spoken Style, EMNLP 2026. Fact kept while the wording is spoken.
 - Speech-Worthy Alignment, arXiv 2603.12565. A prompt-only baseline should barely move; training should.
+- SpokenWOZ, Si et al., NeurIPS 2023. The spoken turns and the word times. CC BY-NC 4.0. The audio is not used.
 - PhoneLLM. The rule that a claimed action needs a successful tool result. Their weights and their private bench are not used.

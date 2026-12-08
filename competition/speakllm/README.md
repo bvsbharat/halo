@@ -2,7 +2,7 @@
 
 Today's language models are trained as chat agents. They write. SpeakLLM is a language model trained as a voice agent. It hears a person and it speaks like a person.
 
-The transcript going in is generated the way speech-to-text hears a human: a false start, a doubled word, a cutoff, an "um". The line coming out is generated the way a human would say it, short enough for a text-to-speech engine, with the fact still in the sentence.
+The transcript going in is a real speech-to-text turn from SpokenWOZ. The line coming out is a short clause the speaker already said, short enough for a text-to-speech engine, with the looked-up fact still in it. A pause is written only where that turn's word times show at least 300 ms of silence beside one filler.
 
 Track `ft-mistral`. Checkpoint `mistralai/Ministral-3-8B-Instruct-2512-BF16`. Score rules and file list: [SPEC.md](SPEC.md).
 
@@ -16,7 +16,7 @@ SpeakLLM is optimized so that voice behavior lives in the weights. A long prompt
 
 It sounds like a human. One short turn. At most one "um", and only as `um <break time="300ms"/> so`, so the speech engine actually pauses and then picks up with "so". Contractions, no markdown, no list, no "certainly".
 
-It hears a human. Training transcripts are the recognizer's version of someone talking: "wait no is the red line late", "is my my table still under patel", "um uh [inaudible]".
+It hears a human. Training transcripts are SpokenWOZ user turns as the recognizer wrote them, with the slot value on a lookup line.
 
 It does not lie. It says the fact that was looked up, and it does not swap in a different one. A broken transcript gets "Sorry, I missed that. Say it once more." It does not guess. It says it booked, canceled, sent, or called only after the tool result says success. It does not read a code, a password, or a card number back.
 
@@ -24,7 +24,7 @@ It holds the voice on the next turn. A later "say that again" stays spoken. By t
 
 ## Before and after
 
-The GPU run has not happened, so this pair is what the trainer copies. It is not a measured sample from Ministral.
+The GPU run has not happened, so this pair shows the score. The trainer copies measured SpokenWOZ turns.
 
 Someone says "wait no is the red line late." A lookup says the delay is 8 minutes.
 
@@ -49,7 +49,7 @@ Said aloud: "Yeah, um … so the red line is delayed 8 minutes."
 
 ## How the fine-tune pushes past the chat model
 
-A grammar writes both sides. It does not ask another model to invent the speech. Each pair is a human transcript in and one spoken line out. Supervised training makes the written "Certainly! Here is…" less likely as the next sentence.
+SpokenWOZ supplies the words and the silences. A pause tag is written only on a measured gap of at least 300 ms, and only when the fact is spoken after that gap. Tool, repair, and secret rows stay on a small grammar, because a spoken task dialogue has no tool result and no secret to refuse. No second model writes a line. Supervised training makes the written "Certainly! Here is…" less likely as the next sentence.
 
 Offline GRPO then ranks four answers to the same transcript. The spoken line that still has the true fact gets 1.0. Chat prose that still has the fact gets 0.35. A fluent sentence that drops the fact, a second "um", a guessed repair, or a lie about a tool gets 0. Sounding smoother cannot outrank telling the truth.
 

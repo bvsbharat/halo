@@ -16,9 +16,9 @@ update this file in the same commit as the manifest, and state no number here th
 ## What changed and why
 
 Chat models are trained as chat agents. SpeakLLM post-trains Ministral 3 8B with Halo
-LoRA SFT, then Offline GRPO, into a voice agent. The transcripts are generated the way a
-person talks, and the reply is one spoken line a person would say, with the true fact
-still in it. It does not guess a garbled turn, claim a tool action that failed, or read
+LoRA SFT, then Offline GRPO, into a voice agent. SpokenWOZ word times supply the human
+turns. The reply is a short clause the speaker already said, with the true fact still
+in it and a pause only after a measured silence. It does not guess a garbled turn, claim a tool action that failed, or read
 a code aloud. A turn scores 1 only when the reply is spoken and the fact is present.
 The statement is `competition/speakllm/README.md`. The build contract is
 `competition/speakllm/SPEC.md`.
@@ -46,11 +46,12 @@ is not set.
 - Ready to Speak, EMNLP 2026
 - Unlocking the Spoken Style, EMNLP 2026
 - Speech-Worthy Alignment, arXiv 2603.12565
+- SpokenWOZ, Si et al., NeurIPS 2023. Spoken turns and word times. CC BY-NC 4.0. Audio is not used.
 - PhoneLLM's say/do rule only. Their weights and PhoneBench are not used.
 
 ## Limits
 
-No audio training and no TTS-to-STT round trip yet. One-GPU LoRA memory is unmeasured.
+No audio training and no TTS-to-STT round trip yet. SpokenWOZ rows are CC BY-NC 4.0. One-GPU LoRA memory is unmeasured.
 Halo's published full fine-tune of this checkpoint used 8× H200. Partner platforms are
 unused. Stage 2 starts from the base checkpoint until the SFT adapter load is confirmed
 on the first GPU launch.

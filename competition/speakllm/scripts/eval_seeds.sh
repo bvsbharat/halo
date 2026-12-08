@@ -12,7 +12,7 @@ ADAPTER="${ADAPTER:-/tmp/speakllm-sft-ministral3-8b}"
 OUTDIR="${OUTDIR:-/tmp/speakllm-preds}"
 mkdir -p "$OUTDIR"
 if [[ ! -f "$GOLD" ]]; then
-  python3 competition/speakllm/data/generate.py --out-dir data/speakllm --train-n 400 --eval-n 120 --grpo-groups 200 --seed 7
+  python3 competition/speakllm/data/spokenwoz.py --out-dir data/speakllm --seed 7
 fi
 for seed in 7 17 27; do
   out="$OUTDIR/${MODE}-seed${seed}.jsonl"

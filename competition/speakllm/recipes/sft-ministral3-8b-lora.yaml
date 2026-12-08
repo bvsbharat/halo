@@ -1,5 +1,5 @@
 # SpeakLLM — LoRA SFT on Ministral 3 8B.
-# Data: competition/speakllm/data/generate.py → data/speakllm/train_sft.jsonl
+# Data: competition/speakllm/data/spokenwoz.py → data/speakllm/train_sft.jsonl
 # The language-model regex is the one in examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml.
 # A bare q_proj list also adapts the Pixtral tower. text_only_model is refused on mistral3.
 # Halo measured full fine-tune of this checkpoint on 8× H200. This file is the 1-GPU LoRA attempt.
