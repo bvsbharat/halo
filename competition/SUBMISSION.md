@@ -15,13 +15,13 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-SpeakLLM post-trains Ministral 3 8B with Halo LoRA SFT, then Offline GRPO, so a chat model
-hears a speech-to-text transcript and answers in one spoken turn. A deterministic grammar
-under `competition/speakllm/` builds the SFT rows, the Offline GRPO rewards, and a held-out
-eval whose tasks and STT noise never appear in training. A turn scores 1 only when the reply
-is spoken and the required fact is still in it. A bare um, a second um, a dropped fact, a
-guessed repair, a tool claim without a successful tool result, and a spoken code score 0.
-The build plan is `competition/speakllm/SPEC.md`.
+Chat models are trained as chat agents. SpeakLLM post-trains Ministral 3 8B with Halo
+LoRA SFT, then Offline GRPO, into a voice agent. The transcripts are generated the way a
+person talks, and the reply is one spoken line a person would say, with the true fact
+still in it. It does not guess a garbled turn, claim a tool action that failed, or read
+a code aloud. A turn scores 1 only when the reply is spoken and the fact is present.
+The statement is `competition/speakllm/README.md`. The build contract is
+`competition/speakllm/SPEC.md`.
 
 ## Result
 

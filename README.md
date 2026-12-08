@@ -20,7 +20,7 @@ The `competition` branch of [Halo](https://github.com/whitecircle/halo) is where
 
 ## SpeakLLM
 
-This copy's submission is SpeakLLM. It fine-tunes Ministral 3 8B so a speech-to-text transcript gets one short spoken line, with the fact still in the sentence. The feature, the before-and-after, and how to run it are in [competition/speakllm/README.md](competition/speakllm/README.md).
+This copy's submission is SpeakLLM. Chat models are trained as chat agents. SpeakLLM trains Ministral 3 8B as a voice agent: it hears a human transcript and answers in a human spoken line, and it does not invent a fact or a completed action. The full statement is in [competition/speakllm/README.md](competition/speakllm/README.md).
 
 The [Competition Terms](https://whitecircle.com/halo/competition/terms.md) are the rules that bind.
 

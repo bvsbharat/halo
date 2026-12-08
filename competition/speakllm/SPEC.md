@@ -1,6 +1,8 @@
 # SpeakLLM
 
-Fine-tune Ministral 3 8B so it hears a speech-to-text transcript and answers in one spoken turn. The cascade is STT, then this model, then TTS. Training data is text. The model never sees audio.
+Chat models are trained as chat agents. SpeakLLM trains one as a voice agent: a human transcript in, a human spoken line out, and no lie about a fact or a tool. The statement a person reads is [README.md](README.md). This page is the build contract.
+
+The cascade is speech-to-text, then this model, then text-to-speech. Training data is text. The model never sees audio.
 
 Track: `ft-mistral`. Checkpoint: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 

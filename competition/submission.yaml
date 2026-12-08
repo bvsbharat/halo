@@ -31,18 +31,18 @@ track: "ft-mistral"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "SpeakLLM: Ministral 3 8B that hears a transcript and answers in one spoken turn"
+title: "SpeakLLM: train a chat model into a voice agent that speaks like a human"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: >
-  Post-train mistralai/Ministral-3-8B-Instruct-2512-BF16 with Halo LoRA SFT, then Offline GRPO,
-  so a chat model answers speech-to-text transcripts in one spoken turn. A deterministic grammar
-  (competition/speakllm/) writes the SFT rows, the Offline GRPO rewards, and a held-out eval
-  whose tasks and STT noise never appear in training. A turn scores 1 only when the reply is
-  spoken and the required fact is still present. A bare um, a second um, a dropped fact, a
-  guessed repair, a tool claim without a successful tool result, and a spoken code all score 0.
-  The baseline is the same checkpoint with a long spoken prompt and no fine-tune. Numbers stay
-  empty until that pair of runs exists.
+  Chat models are trained as chat agents. SpeakLLM post-trains
+  mistralai/Ministral-3-8B-Instruct-2512-BF16 with Halo LoRA SFT, then Offline GRPO, into a
+  voice agent. A grammar writes human speech-to-text transcripts (false starts, doubled words,
+  cutoffs, fillers) and one spoken reply each, with the true fact kept. A turn scores 1 only
+  when the reply is spoken and that fact is present. A bare or repeated um, a dropped fact, a
+  guessed repair, a tool claim without success, and a spoken code all score 0. The baseline is
+  the same checkpoint with a long voice prompt and no fine-tune, so the weights have to beat
+  the chat model at speaking. Numbers stay empty until that pair of runs exists.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
