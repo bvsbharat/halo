@@ -5,51 +5,55 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: `ft-gemma`
-- Model: `google/gemma-4-E4B-it`
+- Track: `ft-mistral`
+- Model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`
 - Category (optimization tracks): n/a
 - Reference row (optimization tracks): n/a
-- Best-use tracks: `white-circle`, `modal`, `lovable`, `firecrawl` (planned; fill after each is used)
+- Best-use tracks: none yet
 - Team lead: `@bvsbharat`
 - Branch of the public fork that holds the final code: `work`
 
 ## What changed and why
 
-ShieldLens post-trains Gemma 4 E4B with Halo LoRA SFT, then Offline GRPO, into an on-device everyday
-guard for SMS/email/checkout scams, dark patterns, and prompt injection. A deterministic Python
-rules engine under `competition/shieldlens/` builds fully labeled SFT rows, Offline GRPO groups with
-exact rewards, and a held-out eval whose categories never appear in training. White Circle policies
-penalize non-JSON replies, over-refusal of real bank/tax alerts, missed scams/injections, and
-secret leakage. The model must emit a calibrated JSON decision instead of free-form panic or silence.
+SpeakLLM post-trains Ministral 3 8B with Halo LoRA SFT, then Offline GRPO, so a chat model
+hears a speech-to-text transcript and answers in one spoken turn. A deterministic grammar
+under `competition/speakllm/` builds the SFT rows, the Offline GRPO rewards, and a held-out
+eval whose tasks and STT noise never appear in training. A turn scores 1 only when the reply
+is spoken and the required fact is still in it. A bare um, a second um, a dropped fact, a
+guessed repair, a tool claim without a successful tool result, and a spoken code score 0.
+The build plan is `competition/speakllm/SPEC.md`.
 
 ## Result
 
-Metric `task_success` (mean per-example score in `[0,1]` on held-out categories). Baseline and
-trained values TBD after the first GPU run (3 seeds: 7, 17, 27; temperature 0).
+Metric `task_success` (fraction of held-out turns that score 1). Baseline and trained values
+are empty until the GPU runs (3 seeds: 7, 17, 27; temperature 0). The CPU smoke scores the
+gold replies only. That check is not the result.
 
 ## How to reproduce
 
 ```bash
-bash competition/shieldlens/scripts/smoke_generate.sh data/shieldlens-smoke
-# Full train (1 GPU), after generating data/shieldlens:
-# PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-#   python scripts/training/sft.py competition/shieldlens/recipes/sft-gemma4-e4b-lora.yaml --report_to=none
+bash competition/speakllm/scripts/smoke_generate.sh data/speakllm-smoke
+# Full train, inside the Halo image:
+# bash competition/speakllm/scripts/train_sft.sh
 ```
 
-Needs 1 GPU (H100 class for ranking). Smoke dataset build is CPU-only and finishes in seconds.
+The smoke is CPU-only. Training is the LoRA recipe, aimed at 1 GPU. The measured GPU name
+is not set.
 
 ## What it builds on
 
-- Halo 1.3.0 competition branch recipes for SFT LoRA and Offline GRPO
-- White Circle policy-reward pattern from `examples/grpo/online/whitecircle/`
-- Winning “rules engine first” pattern from TaxSabi-style post-training entries
+- Bharat Bhavnasi, How to Make Voice Agents Sound Human (2026)
+- Ready to Speak, EMNLP 2026
+- Unlocking the Spoken Style, EMNLP 2026
+- Speech-Worthy Alignment, arXiv 2603.12565
+- PhoneLLM's say/do rule only. Their weights and PhoneBench are not used.
 
 ## Limits
 
-Text-first v1; screenshot/image path on E4B is planned but not required for the first numbers.
-Rewards are synthetic/verifier-based — real-world scam distribution shift is untested.
-Partner demos (Modal serve, Lovable UI, Firecrawl phishing-page fetch) are wired after the first
-successful train/eval loop.
+No audio training and no TTS-to-STT round trip yet. One-GPU LoRA memory is unmeasured.
+Halo's published full fine-tune of this checkpoint used 8× H200. Partner platforms are
+unused. Stage 2 starts from the base checkpoint until the SFT adapter load is confirmed
+on the first GPU launch.
 
 ## Acknowledgment
 

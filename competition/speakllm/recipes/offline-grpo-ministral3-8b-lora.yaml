@@ -1,0 +1,68 @@
+# SpeakLLM — Offline GRPO on Ministral 3 8B LoRA.
+# Data: data/speakllm/train_offline_grpo.jsonl (prompt / completions / rewards).
+# Rewards come from competition/speakllm/schema.py. Gold is 1.0, chat prose that
+# keeps the fact is 0.35, a second um or a dropped fact is 0.
+# This file starts from the base checkpoint. Loading the SFT adapter as the
+# start of this run is confirmed on the first GPU launch, then written here.
+# Launch (inside the image, after train_sft.sh):
+#   PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+#     python scripts/training/grpo/offline.py \
+#       competition/speakllm/recipes/offline-grpo-ministral3-8b-lora.yaml --report_to=none
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+- data/speakllm/train_offline_grpo.jsonl
+test_size: 0.05
+
+# --- Offline GRPO ---
+loss_type: dapo
+advantage_method: quantile_norm
+initial_min_log_prob: -0.5
+kl_beta: 0.0
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 5.0e-06
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+
+# --- Sequence ---
+max_prompt_length: 768
+max_completion_length: 128
+
+# --- Output (outside the repo tree) ---
+output_dir: /tmp/speakllm-offline-grpo-ministral3-8b
+save_steps: 50
+eval_strategy: steps
+eval_steps: 50
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+generate_eval_examples: false
+
+# --- Data ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+seed: 7

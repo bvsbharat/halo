@@ -18,6 +18,10 @@
 
 The `competition` branch of [Halo](https://github.com/whitecircle/halo) is where every Halo Competition participant starts. It is Halo 1.3.0 plus the `competition/` folder: the setup script, the submission manifest, a one-page description of your submission and `relaxed_repeats.py`, which measures a few rows with long launches at 2 repeats per side and previews any row at 1 or 2.
 
+## SpeakLLM
+
+This copy's submission is SpeakLLM. It fine-tunes Ministral 3 8B so a speech-to-text transcript gets one short spoken line, with the fact still in the sentence. The feature, the before-and-after, and how to run it are in [competition/speakllm/README.md](competition/speakllm/README.md).
+
 The [Competition Terms](https://whitecircle.com/halo/competition/terms.md) are the rules that bind.
 
 ## Dates
