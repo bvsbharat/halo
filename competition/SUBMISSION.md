@@ -16,18 +16,20 @@ update this file in the same commit as the manifest, and state no number here th
 ## What changed and why
 
 Chat models are trained as chat agents. SpeakLLM post-trains Ministral 3 8B with Halo
-LoRA SFT, then Offline GRPO, into a voice agent. SpokenWOZ word times supply the human
-turns. The reply is a short clause the speaker already said, with the true fact still
-in it and a pause only after a measured silence. It does not guess a garbled turn, claim a tool action that failed, or read
-a code aloud. A turn scores 1 only when the reply is spoken and the fact is present.
-The statement is `competition/speakllm/README.md`. The build contract is
-`competition/speakllm/SPEC.md`.
+LoRA SFT into a voice agent. SpokenWOZ word times supply the human turns. The reply is a
+short clause the speaker already said, with the true fact still in it and a pause only after
+a measured silence. It does not guess a garbled turn, claim a tool action that failed, or
+read a code aloud. A turn scores 1 only when the reply is spoken and the fact is present.
+The measured score is SFT-only. The statement is `competition/speakllm/README.md`. The
+build contract is `competition/speakllm/SPEC.md`. The root `README.md` is SpeakLLM-first.
 
 ## Result
 
-Metric `task_success` (fraction of held-out turns that score 1). Baseline and trained values
-are empty until the GPU runs (3 seeds: 7, 17, 27; temperature 0). The CPU smoke scores the
-gold replies only. That check is not the result.
+Metric `task_success` on 860 held-out turns (seeds 7, 17, 27; temperature 0): baseline
+`0.331395`, SpeakLLM adapter `0.993023`, on `RTX 6000 PRO`. All three seeds matched under
+greedy decode. Speak rows alone moved from 0.331 to 0.998; the single held-out `tool_ok`
+case still fails on the adapter. The CPU smoke scores gold replies only and is not this
+result. Analysis page: `competition/speakllm/writeup`.
 
 ## How to reproduce
 
@@ -37,8 +39,7 @@ bash competition/speakllm/scripts/smoke_generate.sh data/speakllm-smoke
 # bash competition/speakllm/scripts/train_sft.sh
 ```
 
-The smoke is CPU-only. Training is the LoRA recipe, aimed at 1 GPU. The measured GPU name
-is not set.
+The smoke is CPU-only. Training is the LoRA recipe on 1× `RTX 6000 PRO`.
 
 ## What it builds on
 

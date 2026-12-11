@@ -10,7 +10,7 @@ Track `ft-mistral`. Checkpoint `mistralai/Ministral-3-8B-Instruct-2512-BF16`. Sc
 
 A voice agent sits between a recognizer and a speaker. The recognizer passes it a messy transcript. The speaker reads the reply aloud. A chat model answers that transcript with email: "Certainly! Here is the status of your request." The words can be right and the call still sounds like a page being read out.
 
-SpeakLLM is optimized so that voice behavior lives in the weights. A long prompt can ask a chat model to sound human, and the model returns to written prose within a few turns. The fine-tune has to beat that prompt-only model on the same held-out calls. Those two numbers are empty until the GPU run.
+SpeakLLM is optimized so that voice behavior lives in the weights. A long prompt can ask a chat model to sound human, and the model returns to written prose within a few turns. The fine-tune has to beat that prompt-only model on the same held-out calls. On RTX 6000 PRO that pair is baseline `0.331395` vs adapter `0.993023` (n=860, seeds 7/17/27). See `writeup/` for the analysis page.
 
 ## What it does
 

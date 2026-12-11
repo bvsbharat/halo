@@ -36,14 +36,15 @@ title: "SpeakLLM: train a chat model into a voice agent that speaks like a human
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: >
   Chat models are trained as chat agents. SpeakLLM post-trains
-  mistralai/Ministral-3-8B-Instruct-2512-BF16 with Halo LoRA SFT, then Offline GRPO, into a
-  voice agent. SpokenWOZ word times supply the human turns. A reply is a short clause the
-  agent already said, with a pause only where a filler sits beside 300 ms of silence and the
-  fact is spoken after it. A turn scores 1 only when the reply is spoken and that fact is
-  present. A bare or repeated um, a dropped fact, a guessed repair, a tool claim without
-  success, and a spoken code all score 0. The baseline is the same checkpoint with a long
-  voice prompt and no fine-tune, so the weights have to beat the chat model at speaking.
-  Numbers stay empty until that pair of runs exists.
+  mistralai/Ministral-3-8B-Instruct-2512-BF16 with Halo LoRA SFT into a voice agent.
+  SpokenWOZ word times supply the human turns. A reply is a short clause the agent already
+  said, with a pause only where a filler sits beside 300 ms of silence and the fact is spoken
+  after it. A turn scores 1 only when the reply is spoken and that fact is present. A bare or
+  repeated um, a dropped fact, a guessed repair, a tool claim without success, and a spoken
+  code all score 0. The baseline is the same checkpoint with a long voice prompt and no
+  fine-tune. On RTX 6000 PRO, held-out task_success moved from 0.331395 to 0.993023
+  (n=860, seeds 7/17/27, temperature 0). The measured score is SFT-only; Offline GRPO is
+  recipe-ready but not in this number.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -66,7 +67,7 @@ run:
   command: "bash competition/speakllm/scripts/smoke_generate.sh data/speakllm-smoke"       # ONE command that reproduces your result
   config: "competition/speakllm/recipes/sft-ministral3-8b-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -79,8 +80,8 @@ run:
 result:
   metric: "task_success"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "fraction"
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
+  baseline: 0.331395    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.993023       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 7
   conditions: "held-out SpokenWOZ dialogues plus held-out tool, repair, and secret tasks; temperature 0; max_new_tokens 128; seeds 7, 17, 27; a turn scores 1 only when the reply is spoken and the fact is present"
@@ -173,8 +174,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: []       # paths with logs, traces or profiles
 agents:
   - {name: "Cursor", model: "Grok 4.7"}
-notes: "CPU smoke scores the grammar gold replies at task_success 1 and checks that a SpokenWOZ pause survives only when the fact follows the silence. Baseline and trained values are empty until the GPU runs. The 8B LoRA is unmeasured; Halo's published full fine-tune of this checkpoint used 8x H200. Stage 2 as committed starts from the base checkpoint; the SFT adapter load is written into the recipe on the first GPU launch. Speak rows are rebuilt from the public SpokenWOZ text release."
-limitations: "No audio training and no TTS-to-STT round trip yet. SpokenWOZ rows are CC BY-NC 4.0. One-GPU LoRA memory is unmeasured. Partner platforms are unused, so partner_tracks is empty. Hardware is empty until the measured GPU is known."
+notes: "CPU smoke scores the grammar gold replies at task_success 1 and checks that a SpokenWOZ pause survives only when the fact follows the silence. GPU held-out task_success: baseline 0.331395, adapter 0.993023 on RTX 6000 PRO (n=860, seeds 7/17/27). Speak rows 0.331 to 0.998; adapter missed the single tool_ok row. Stage 2 Offline GRPO is written; the measured score is SFT-only. Speak rows are rebuilt from the public SpokenWOZ text release. Analysis UI lives in competition/speakllm/writeup."
+limitations: "No audio training and no TTS-to-STT round trip yet. SpokenWOZ rows are CC BY-NC 4.0. Partner platforms are unused, so partner_tracks is empty. Adapter tool_ok on the held-out special is 0."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

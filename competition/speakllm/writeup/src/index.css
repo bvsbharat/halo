@@ -1,0 +1,69 @@
+:root {
+  --ink: #070b0a;
+  --panel: #101714;
+  --panel-2: #16201c;
+  --line: rgba(232, 255, 107, 0.14);
+  --text: #e7efe8;
+  --muted: #8fa094;
+  --lime: #e8ff6b;
+  --lime-dim: #b6c94a;
+  --coral: #ff6b4a;
+  --ok: #6bffb8;
+  --fail: #ff7a7a;
+  --glow: rgba(232, 255, 107, 0.22);
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+  font-family: var(--sans);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--ink);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(232, 255, 107, 0.12), transparent 55%),
+    radial-gradient(900px 500px at -10% 20%, rgba(255, 107, 74, 0.1), transparent 50%),
+    linear-gradient(180deg, #0a100e 0%, var(--ink) 40%, #050807 100%);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--lime);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: #f4ff9e;
+}
+
+button {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(232, 255, 107, 0.35);
+  color: #041008;
+}

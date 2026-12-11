@@ -1,0 +1,389 @@
+import { useEffect, useMemo, useRef, useState } from "react"
+import "./App.css"
+import {
+  buildsOn,
+  byKind,
+  examples,
+  headline,
+  limits,
+  meta,
+  method,
+  seeds,
+} from "./data"
+
+function formatPct(value: number, digits = 1) {
+  return `${(value * 100).toFixed(digits)}%`
+}
+
+function useReveal<T extends HTMLElement>() {
+  const ref = useRef<T | null>(null)
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          node.classList.add("in")
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.18 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  return ref
+}
+
+function CountUp({ value, digits = 6 }: { value: number; digits?: number }) {
+  const [shown, setShown] = useState(0)
+  const ref = useRef<HTMLSpanElement | null>(null)
+  const started = useRef(false)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || started.current) return
+        started.current = true
+        const start = performance.now()
+        const duration = 1100
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / duration)
+          const eased = 1 - (1 - t) ** 3
+          setShown(value * eased)
+          if (t < 1) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+        observer.disconnect()
+      },
+      { threshold: 0.4 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [value])
+
+  return <span ref={ref}>{shown.toFixed(digits)}</span>
+}
+
+function Waveform() {
+  const heights = useMemo(
+    () => Array.from({ length: 18 }, (_, i) => 20 + ((i * 37) % 70)),
+    [],
+  )
+  return (
+    <div className="wave" aria-hidden="true">
+      {heights.map((height, index) => (
+        <i
+          key={index}
+          style={{
+            height: `${height}%`,
+            animationDelay: `${index * 0.07}s`,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+export default function App() {
+  const resultRef = useReveal<HTMLDivElement>()
+  const kindRef = useReveal<HTMLDivElement>()
+  const [barsOn, setBarsOn] = useState(false)
+
+  useEffect(() => {
+    const node = kindRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setBarsOn(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.2 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [kindRef])
+
+  return (
+    <div className="page">
+      <header className="nav">
+        <div className="nav-brand">SpeakLLM</div>
+        <nav className="nav-links" aria-label="Sections">
+          <a href="#result">Result</a>
+          <a href="#breakdown">Breakdown</a>
+          <a href="#method">Method</a>
+          <a href="#examples">Examples</a>
+          <a href="#limits">Limits</a>
+        </nav>
+      </header>
+
+      <section className="hero" aria-label="SpeakLLM">
+        <p className="hero-kicker">
+          {meta.competition} · {meta.track}
+        </p>
+        <h1 className="hero-title">
+          <span>SpeakLLM</span>
+        </h1>
+        <p className="hero-lead">{meta.tagline}</p>
+        <div className="hero-actions">
+          <a className="btn btn-primary" href="#result">
+            See measured lift
+          </a>
+          <a className="btn btn-ghost" href="#method">
+            How it was trained
+          </a>
+        </div>
+        <Waveform />
+      </section>
+
+      <section id="result" className="section">
+        <h2>Measured result</h2>
+        <p className="section-lead">
+          Held-out <span className="mono">{meta.metric}</span> on {meta.n} turns.
+          Baseline is the same Ministral 3 8B checkpoint with a long voice
+          prompt and no fine-tune. Adapter is SpeakLLM LoRA. Temperature{" "}
+          {meta.temperature}, max_new_tokens {meta.maxNewTokens}, seeds{" "}
+          {meta.seeds.join(" / ")}. Hardware: {meta.hardware}.
+        </p>
+
+        <div className="scoreboard reveal" ref={resultRef}>
+          <article className="stat">
+            <p className="stat-label">Baseline</p>
+            <p className="stat-value">
+              <CountUp value={headline.baseline} />
+            </p>
+            <p className="stat-note">Prompt-only chat model</p>
+          </article>
+          <article className="stat">
+            <p className="stat-label">SpeakLLM adapter</p>
+            <p className="stat-value accent">
+              <CountUp value={headline.adapter} />
+            </p>
+            <p className="stat-note">After Halo LoRA SFT</p>
+          </article>
+          <article className="stat">
+            <p className="stat-label">Absolute lift</p>
+            <p className="stat-value accent">
+              +<CountUp value={headline.lift} />
+            </p>
+            <p className="stat-note">
+              {headline.relative.toFixed(2)}× relative · speak{" "}
+              {formatPct(0.331)} → {formatPct(0.998)}
+            </p>
+          </article>
+        </div>
+
+        <div className="meta-row">
+          <span className="chip">{meta.model}</span>
+          <span className="chip">{meta.hardware}</span>
+          <span className="chip">n={meta.n}</span>
+          <span className="chip">train={meta.trainRows}</span>
+          <span className="chip">pauses={meta.measuredPauses}</span>
+        </div>
+      </section>
+
+      <section id="breakdown" className="section">
+        <div ref={kindRef}>
+        <h2>Full analysis</h2>
+        <p className="section-lead">
+          All three seeds matched under greedy decode. The lift is almost
+          entirely on the 855 speak rows. The single held-out{" "}
+          <span className="mono">tool_ok</span> case still needs work: baseline
+          scored 1, adapter scored 0.
+        </p>
+
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Seed</th>
+                <th>Baseline</th>
+                <th>Adapter</th>
+                <th>Δ</th>
+              </tr>
+            </thead>
+            <tbody>
+              {seeds.map((row) => (
+                <tr key={row.seed}>
+                  <td className="mono">{row.seed}</td>
+                  <td className="mono">{row.baseline.toFixed(6)}</td>
+                  <td className="mono">{row.adapter.toFixed(6)}</td>
+                  <td className="mono">
+                    +{(row.adapter - row.baseline).toFixed(6)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="bars">
+          {byKind.map((row) => (
+            <div className="bar-row" key={row.kind}>
+              <div className="bar-label">
+                {row.kind}
+                <div>n={row.n}</div>
+              </div>
+              <div>
+                <div className="bar-tracks">
+                  <div className="bar-track" title="baseline">
+                    <div
+                      className="bar-fill baseline"
+                      style={{ width: barsOn ? `${row.baseline * 100}%` : 0 }}
+                    />
+                  </div>
+                  <div className="bar-track" title="adapter">
+                    <div
+                      className="bar-fill adapter"
+                      style={{ width: barsOn ? `${row.adapter * 100}%` : 0 }}
+                    />
+                  </div>
+                </div>
+                <div className="bar-meta">
+                  <span>
+                    base {row.baseline.toFixed(3)} · adapt{" "}
+                    {row.adapter.toFixed(3)}
+                  </span>
+                  <span>{row.note}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        </div>
+      </section>
+
+      <section id="method" className="section">
+        <h2>Method</h2>
+        <p className="section-lead">
+          Voice behavior has to live in the weights. A long prompt can ask a
+          chat model to sound human; the fine-tune has to beat that prompt on
+          the same held-out calls.
+        </p>
+        <div className="stages">
+          {method.stages.map((stage) => (
+            <article className="stage" key={stage.name}>
+              <h3>{stage.name}</h3>
+              <p>{stage.body}</p>
+            </article>
+          ))}
+        </div>
+        <p className="rule">{method.scoreRule}</p>
+      </section>
+
+      <section id="examples" className="section">
+        <h2>What a scored turn looks like</h2>
+        <p className="section-lead">
+          Illustrative score pairs from the project statement. The GPU numbers
+          above are from the held-out SpokenWOZ + specials set, not these
+          vignettes.
+        </p>
+        <div className="examples">
+          {examples.map((ex) => (
+            <article className="example" key={ex.heard}>
+              <div className="example-head">
+                <p>
+                  <strong>Heard</strong> · {ex.heard}
+                </p>
+                <p>
+                  <strong>Lookup</strong> · {ex.lookup}
+                </p>
+              </div>
+              <div className="pair">
+                <div className="pair-col">
+                  <h4>
+                    Chat agent
+                    <span className="badge zero">score {ex.beforeScore}</span>
+                  </h4>
+                  <p className="quote">{ex.before}</p>
+                </div>
+                <div className="pair-col">
+                  <h4>
+                    SpeakLLM
+                    <span className="badge one">score {ex.afterScore}</span>
+                  </h4>
+                  <p className="quote">{ex.after}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="limits" className="section">
+        <h2>Limits, reuse, platforms</h2>
+        <p className="section-lead">
+          Judges want a clean writeup of what was measured and what was not.
+          Team lead: {meta.teamLead}.
+        </p>
+        <h3
+          style={{
+            fontFamily: "var(--display)",
+            letterSpacing: "-0.03em",
+            marginBottom: "0.6rem",
+          }}
+        >
+          What this run does not cover
+        </h3>
+        <ul className="list">
+          {limits.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <h3
+          style={{
+            fontFamily: "var(--display)",
+            letterSpacing: "-0.03em",
+            margin: "1.5rem 0 0.6rem",
+          }}
+        >
+          Builds on
+        </h3>
+        <ul className="list">
+          {buildsOn.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <h3
+          style={{
+            fontFamily: "var(--display)",
+            letterSpacing: "-0.03em",
+            margin: "1.5rem 0 0.6rem",
+          }}
+        >
+          Platforms used
+        </h3>
+        <ul className="list">
+          <li>
+            None for partner best-use tracks. Training and scoring ran on AWS
+            EC2 {meta.instance} ({meta.hardware}) with the public Halo
+            Blackwell image.
+          </li>
+        </ul>
+      </section>
+
+      <footer className="footer">
+        <div>
+          Reproduce smoke (CPU):{" "}
+          <span className="mono">
+            bash competition/speakllm/scripts/smoke_generate.sh
+            data/speakllm-smoke
+          </span>
+        </div>
+        <div>
+          Train (GPU, Halo image):{" "}
+          <span className="mono">
+            bash competition/speakllm/scripts/train_sft.sh
+          </span>
+        </div>
+        <div>
+          {meta.title} · {meta.track} · cutoff {meta.cutoff}
+        </div>
+      </footer>
+    </div>
+  )
+}
