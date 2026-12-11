@@ -3,6 +3,7 @@ import "./App.css"
 import {
   buildsOn,
   byKind,
+  deploy,
   examples,
   headline,
   limits,
@@ -118,6 +119,7 @@ export default function App() {
           <a href="#method">Method</a>
           <a href="#examples">Examples</a>
           <a href="#limits">Limits</a>
+          <a href="#deploy">Deploy</a>
         </nav>
       </header>
 
@@ -364,6 +366,54 @@ export default function App() {
             Blackwell image.
           </li>
         </ul>
+      </section>
+
+      <section id="deploy" className="section">
+        <h2>Deploy and test</h2>
+        <p className="section-lead">{deploy.note}</p>
+        <div className="stages">
+          <article className="stage">
+            <h3>1. Hub model</h3>
+            <p>
+              Adapter card:{" "}
+              <a href={deploy.model} target="_blank" rel="noreferrer">
+                {deploy.model.replace("https://huggingface.co/", "")}
+              </a>
+              . Base checkpoint: <span className="mono">{deploy.base}</span>.
+            </p>
+          </article>
+          <article className="stage">
+            <h3>2. Local GPU test</h3>
+            <p>
+              <span className="mono">{deploy.pip}</span>, then load the LoRA
+              with <span className="mono">PeftModel.from_pretrained</span> as in
+              the root README / model card.
+            </p>
+          </article>
+          <article className="stage">
+            <h3>3. This Space</h3>
+            <p>
+              Public writeup:{" "}
+              <a href={deploy.space} target="_blank" rel="noreferrer">
+                {deploy.space.replace("https://", "")}
+              </a>
+              . Gradio live chat sources live under{" "}
+              <span className="mono">competition/speakllm/hf/space/</span> for a
+              GPU Space later.
+            </p>
+          </article>
+        </div>
+        <p className="rule">
+          Example input:{" "}
+          <span className="mono">
+            wait no is the red line late{"\n"}Lookup: 8 minutes
+          </span>
+          . Target style:{" "}
+          <span className="mono">
+            Yeah, um &lt;break time=&quot;300ms&quot;/&gt; so the red line is
+            delayed 8 minutes.
+          </span>
+        </p>
       </section>
 
       <footer className="footer">

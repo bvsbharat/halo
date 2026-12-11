@@ -121,12 +121,20 @@ export const examples = [
 ] as const
 
 export const limits = [
-  "No waveform training and no TTS→STT round trip yet.",
+  "No waveform training and no TTS-to-STT round trip yet.",
   "SpokenWOZ text is CC BY-NC 4.0; audio was never downloaded.",
   "Adapter missed the single held-out tool_ok row (baseline got it). Speak rows still carry almost all of the lift.",
   "Stage 2 Offline GRPO recipe is written; the measured score above is SFT-only.",
   "Partner platforms were not used for this measurement.",
 ]
+
+export const deploy = {
+  model: "https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA",
+  space: "https://huggingface.co/spaces/BharatBvs/SpeakLLM",
+  base: "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  pip: "pip install torch transformers peft accelerate",
+  note: "Live Gradio inference needs an HF PRO GPU Space or a local CUDA box. This static Space is the public writeup and benchmark page.",
+}
 
 export const buildsOn = [
   "SpokenWOZ, Si et al., NeurIPS 2023 (CC BY-NC 4.0; audio unused)",

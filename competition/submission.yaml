@@ -112,7 +112,7 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/speakllm/recipes/sft-ministral3-8b-lora.yaml"            # path of the Halo config you trained with
   command: "bash competition/speakllm/scripts/train_sft.sh"           # the training command you ran. Its seed goes in result.seed.
@@ -166,7 +166,7 @@ builds_on:
   - "Speech-Worthy Alignment, arXiv 2603.12565"
   - "SpokenWOZ, Si et al., NeurIPS 2023, https://arxiv.org/abs/2305.13040, CC BY-NC 4.0; audio is not used"
   - "PhoneLLM method only (pipecat-ai/phonellm-alpha-1); weights and PhoneBench are not used"
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/BharatBvs/SpeakLLM"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and

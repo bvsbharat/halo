@@ -29,7 +29,9 @@ Metric `task_success` on 860 held-out turns (seeds 7, 17, 27; temperature 0): ba
 `0.331395`, SpeakLLM adapter `0.993023`, on `RTX 6000 PRO`. All three seeds matched under
 greedy decode. Speak rows alone moved from 0.331 to 0.998; the single held-out `tool_ok`
 case still fails on the adapter. The CPU smoke scores gold replies only and is not this
-result. Analysis page: `competition/speakllm/writeup`.
+result. Writeup Space: https://huggingface.co/spaces/BharatBvs/SpeakLLM ·
+adapter card: `BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA` (weights upload when the
+training disk is up).
 
 ## How to reproduce
 

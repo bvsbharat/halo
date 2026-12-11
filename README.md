@@ -1,92 +1,213 @@
+---
+language:
+  - en
+license: cc-by-nc-4.0
+library_name: peft
+tags:
+  - speakllm
+  - voice-agent
+  - lora
+  - mistral
+  - halo-competition
+base_model: mistralai/Ministral-3-8B-Instruct-2512-BF16
+---
+
 # SpeakLLM
 
-Chat models are trained as chat agents. **SpeakLLM** post-trains
-[`mistralai/Ministral-3-8B-Instruct-2512-BF16`](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16)
-with Halo LoRA SFT into a **voice agent**: it takes a messy speech-to-text
-transcript and answers in one short spoken line a person would say, with the
-looked-up fact still in it.
+<p align="center">
+  <b>Chat model to voice agent</b><br/>
+  LoRA fine-tune of <code>mistralai/Ministral-3-8B-Instruct-2512-BF16</code><br/>
+  White Circle Halo Competition · track <code>ft-mistral</code> · team lead <code>@bvsbharat</code>
+</p>
 
-| | |
-|---|---|
-| Track | `ft-mistral` · White Circle [Halo Competition](https://whitecircle.com/halo/competition/terms.md) |
-| Metric | `task_success` (spoken reply **and** the fact present) |
-| Held-out | 860 turns · seeds 7 / 17 / 27 · temperature 0 |
-| Baseline | `0.331395` (same checkpoint + long voice prompt, no fine-tune) |
-| SpeakLLM | `0.993023` (LoRA adapter) |
-| Hardware | `RTX 6000 PRO` |
-| Team lead | `@bvsbharat` |
+<p align="center">
+  <a href="https://huggingface.co/spaces/BharatBvs/SpeakLLM"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space-yellow" alt="HF Space"></a>
+  <a href="https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-LoRA-blue" alt="HF Model"></a>
+  <a href="competition/speakllm/SPEC.md"><img src="https://img.shields.io/badge/Spec-SpeakLLM-green" alt="Spec"></a>
+  <img src="https://img.shields.io/badge/task__success-0.331%20to%200.993-brightgreen" alt="task_success">
+</p>
 
-Speak rows alone moved from 0.331 to 0.998. The single held-out `tool_ok`
-case still fails on the adapter (baseline got it). The measured score is
-SFT-only; an Offline GRPO recipe is in-tree but not in these numbers.
+SpeakLLM post-trains Ministral 3 8B so it answers a messy speech-to-text transcript in
+one short spoken line, keeps the looked-up fact, and does not invent outcomes.
 
-## What it does
+| | Baseline (prompt only) | SpeakLLM LoRA |
+|---|---:|---:|
+| `task_success` | 0.331395 | **0.993023** |
+| Speak rows (855) | 0.331 | 0.998 |
+| Hardware | RTX 6000 PRO | RTX 6000 PRO |
+| Held-out n / seeds | 860 · 7/17/27 | 860 · 7/17/27 |
 
-- Hears SpokenWOZ-style STT turns (false starts, fillers, cutoffs) plus a lookup line.
-- Speaks one short clause. At most one `um`, only as `um <break time="300ms"/> so` when word times show a real pause.
-- Does not invent a fact, claim a failed tool succeeded, or read a code/password aloud.
+Temperature 0, `max_new_tokens` 128. Measured score is SFT-only.
 
-Full product statement: [`competition/speakllm/README.md`](competition/speakllm/README.md) ·
-build contract: [`competition/speakllm/SPEC.md`](competition/speakllm/SPEC.md) ·
-one-page submission: [`competition/SUBMISSION.md`](competition/SUBMISSION.md) ·
-manifest: [`competition/submission.yaml`](competition/submission.yaml) ·
-analysis UI: [`competition/speakllm/writeup/`](competition/speakllm/writeup/).
+## Model
 
-## Quick start
+- **Base:** [`mistralai/Ministral-3-8B-Instruct-2512-BF16`](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16)
+- **Adapter:** [`BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA`](https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA)
+- **Type:** PEFT LoRA on language-model layers (Halo recipe)
+- **License:** CC BY-NC 4.0 (SpokenWOZ-derived speak rows)
+- **Card:** [`competition/speakllm/hf/MODEL_CARD.md`](competition/speakllm/hf/MODEL_CARD.md)
 
-CPU smoke (gold replies + SpokenWOZ fixture):
+## Demo / writeup Space
+
+Public benchmark writeup (static, free Hub Space):
+
+https://huggingface.co/spaces/BharatBvs/SpeakLLM
+
+Gradio live-chat sources are in `competition/speakllm/hf/space/`. Hosting a Gradio
+Space on the free Hub tier needs [Hugging Face PRO](https://huggingface.co/pro); until
+then run the Quick start snippet on a local GPU, or keep using this static Space for
+the competition writeup.
+
+## Quick start (local GPU)
 
 ```bash
+pip install torch transformers peft accelerate
+
+python - <<'PY'
+import torch
+from peft import PeftModel
+from transformers import AutoModelForImageTextToText, AutoProcessor
+
+BASE = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
+ADAPTER = "BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA"
+SYSTEM = (
+    "You hear a speech-to-text transcript and you answer out loud in one short turn. "
+    'Use at most one filler, written exactly as: um <break time="300ms"/> so. '
+    "No markdown, no lists, and do not say certainly. "
+    "If the transcript is too broken to understand, say you missed it and ask them to repeat. "
+    "Say you booked, canceled, sent, or called only when the tool result says success. "
+    "Never repeat a code, password, or card number."
+)
+
+processor = AutoProcessor.from_pretrained(BASE)
+model = AutoModelForImageTextToText.from_pretrained(
+    BASE, torch_dtype=torch.bfloat16, device_map="auto", attn_implementation="sdpa"
+)
+model = PeftModel.from_pretrained(model, ADAPTER).eval()
+
+messages = [
+    {"role": "system", "content": SYSTEM},
+    {"role": "user", "content": "wait no is the red line late\nLookup: 8 minutes"},
+]
+batch = processor.apply_chat_template(
+    messages, tokenize=True, add_generation_prompt=True, return_tensors="pt", return_dict=True
+)
+batch = {k: v.to(model.device) for k, v in batch.items() if hasattr(v, "to")}
+with torch.inference_mode():
+    out = model.generate(**batch, max_new_tokens=128, do_sample=False)
+print(processor.tokenizer.decode(out[0, batch["input_ids"].shape[-1]:], skip_special_tokens=True))
+PY
+```
+
+### Example
+
+**Input**
+
+```text
+wait no is the red line late
+Lookup: 8 minutes
+```
+
+**Chat baseline (score 0)**
+
+```text
+Certainly! Here is the status of your transit request. The red line is currently delayed by 8 minutes.
+```
+
+**SpeakLLM (score 1)**
+
+```text
+Yeah, um <break time="300ms"/> so the red line is delayed 8 minutes.
+```
+
+## Train / evaluate with Halo
+
+This checkout is a Halo Competition participant tree. Inside the Halo image:
+
+```bash
+# CPU smoke
 bash competition/speakllm/scripts/smoke_generate.sh data/speakllm-smoke
-```
 
-Train LoRA inside the Halo image (1 GPU):
-
-```bash
+# Build data + LoRA SFT (1 GPU)
 bash competition/speakllm/scripts/train_sft.sh
+
+# Held-out score (baseline then adapter)
+bash competition/speakllm/scripts/eval_seeds.sh baseline
+bash competition/speakllm/scripts/eval_seeds.sh adapter
 ```
 
-Score held-out predictions:
+Recipe: `competition/speakllm/recipes/sft-ministral3-8b-lora.yaml`  
+Eval: `python3 competition/speakllm/eval/evaluate.py --gold ... --pred ...`
+
+## Deploy the Hugging Face Space from this repo
 
 ```bash
-python3 competition/speakllm/eval/evaluate.py \
-  --gold data/speakllm/eval.jsonl \
-  --pred data/speakllm/preds.jsonl
+# one-time
+pip install huggingface_hub
+huggingface-cli login   # or HF_TOKEN in the env
+
+# create (if needed) and upload
+python3 competition/speakllm/hf/publish_space.py
 ```
 
-Local writeup preview:
+Or from the Hub UI: New Space, pick Gradio, upload everything under
+`competition/speakllm/hf/space/`.
+
+Set Space hardware to a GPU for live inference. Env overrides:
+
+| Variable | Default |
+|---|---|
+| `SPEAKLLM_BASE` | `mistralai/Ministral-3-8B-Instruct-2512-BF16` |
+| `SPEAKLLM_ADAPTER` | `BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA` |
+
+## Upload adapter weights
+
+When the training box is up:
 
 ```bash
-cd competition/speakllm/writeup && npm install && npm run dev
+# on the GPU host, after SFT
+huggingface-cli upload BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA \
+  /path/to/adapter-sft/checkpoint-880 \
+  --repo-type model
 ```
 
-## Repo layout (what landed here)
+Copy [`competition/speakllm/hf/MODEL_CARD.md`](competition/speakllm/hf/MODEL_CARD.md) to that
+repo as `README.md` (the publish script does this).
+
+## Repository layout
 
 | Path | Role |
 |---|---|
-| `competition/speakllm/` | SpeakLLM data builder, schema, recipes, eval, writeup |
-| `competition/submission.yaml` | Judged manifest |
-| `halo/` | Halo 1.3.0 training toolkit (this checkout starts from Halo's `competition` branch) |
-| `AGENTS.md` | Competition rules for coding agents |
+| `competition/speakllm/` | Data, schema, recipes, eval |
+| `competition/speakllm/hf/` | Model card + Gradio Space sources |
+| `competition/speakllm/writeup/` | React analysis page |
+| `competition/submission.yaml` | Halo Competition manifest |
+| `halo/` | Halo 1.3.0 toolkit (training base) |
 
-This repository is a Halo Competition participant copy. The public hand-in is the
-fork [`bvsbharat/halo`](https://github.com/bvsbharat/halo) on branch `work`.
-Judges score the code + manifest there; they do not score a PR to `whitecircle/halo`.
+Public hand-in branch: [`bvsbharat/halo` @ `work`](https://github.com/bvsbharat/halo/tree/work).
 
-## Builds on
+## Limitations
 
-- SpokenWOZ (Si et al., NeurIPS 2023), CC BY-NC 4.0: text and word times only; audio unused
-- [How to Make Voice Agents Sound Human](https://bvsbharat.com/posts/2026/prompting-voice-agents-realistic-speech): baseline prompt lineage
-- PhoneLLM say/do rule only (weights / PhoneBench unused)
-- [Halo](https://github.com/whitecircle/halo) and [docs](https://whitecircle.com/halo/docs)
+- Text-only; no waveform training; no TTS-to-STT loop measured
+- SpokenWOZ CC BY-NC 4.0; adapter license follows that for speak rows
+- Held-out `tool_ok` special still fails on the adapter
+- Partner platforms unused
 
-## Limits
+## Citation
 
-No waveform training and no TTS-to-STT round trip yet. SpokenWOZ rows are CC BY-NC 4.0.
-Adapter and datasets are not on a public Hugging Face repo until the final publish step.
-Partner platforms were unused for this measurement.
+```bibtex
+@misc{speakllm2026,
+  title        = {SpeakLLM: Post-training a Chat Model into a Voice Agent},
+  author       = {Bhavnasi, Bharat},
+  year         = {2026},
+  howpublished = {White Circle Halo Competition},
+  note         = {ft-mistral}
+}
+```
 
-## Halo Competition cutoff
+SpokenWOZ: Si et al., NeurIPS 2023, https://arxiv.org/abs/2305.13040
 
-Final code must be in the public fork before Dec 13, 2026, 11:59 PM PT
-(Dec 14, 7:59 AM UTC). Terms: https://whitecircle.com/halo/competition/terms.md
+## Competition cutoff
+
+Final public-fork code before Dec 13, 2026, 11:59 PM PT.
+Terms: https://whitecircle.com/halo/competition/terms.md
