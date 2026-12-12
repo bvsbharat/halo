@@ -2,7 +2,7 @@
 """Greedy SpeakLLM completions. Run with the Halo image's python, on one GPU.
 
 Writes JSONL of {id, completion}. --system-prompt replaces the system turn
-(the long prompt-only baseline). --adapter loads a LoRA directory on the base.
+(the long prompt-only baseline). --adapter loads a LoRA (local directory or Hub repo ID) on the base.
 Temperature is 0. The seed is set even so, and three seeds are run by eval_seeds.sh.
 """
 
@@ -32,7 +32,7 @@ def _load_jsonl(path: Path) -> list[dict]:
     return rows
 
 
-def _load_policy(model_id: str, adapter: Path | None):
+def _load_policy(model_id: str, adapter: str | None):
     import torch
     from peft import PeftModel
     from transformers import AutoModelForImageTextToText, AutoProcessor
@@ -51,7 +51,7 @@ def _load_policy(model_id: str, adapter: Path | None):
         device_map="cuda:0",
     )
     if adapter is not None:
-        model = PeftModel.from_pretrained(model, str(adapter))
+        model = PeftModel.from_pretrained(model, adapter)
     model.eval()
     finalize_loaded_model(model)
     return model, processor
@@ -85,7 +85,7 @@ def main() -> None:
     parser.add_argument("--gold", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--model", default=MODEL_ID)
-    parser.add_argument("--adapter", type=Path, default=None)
+    parser.add_argument("--adapter", default=None)
     parser.add_argument("--system-prompt", type=Path, default=None)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--max-new-tokens", type=int, default=128)

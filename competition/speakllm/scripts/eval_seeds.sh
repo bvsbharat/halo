@@ -1,18 +1,25 @@
 #!/usr/bin/env bash
-# Score the held-out file at seeds 7, 17, and 27. Run inside the Halo image.
+# Download the public held-out file, generate replies, and score them at seeds 7, 17, and 27.
+# Run inside the Halo image, on one GPU.
 #   bash competition/speakllm/scripts/eval_seeds.sh baseline
-#   ADAPTER=/tmp/speakllm-sft-ministral3-8b bash competition/speakllm/scripts/eval_seeds.sh adapter
+#   bash competition/speakllm/scripts/eval_seeds.sh adapter
+# ADAPTER is a Hub repo ID or a local LoRA directory. MODEL is the base checkpoint.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 cd "$ROOT"
 MODE="${1:?baseline or adapter}"
-GOLD="${GOLD:-data/speakllm/eval.jsonl}"
 MODEL="${MODEL:-mistralai/Ministral-3-8B-Instruct-2512-BF16}"
-ADAPTER="${ADAPTER:-/tmp/speakllm-sft-ministral3-8b}"
+ADAPTER="${ADAPTER:-BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA}"
 OUTDIR="${OUTDIR:-/tmp/speakllm-preds}"
+# BharatBvs/SpeakLLM-data, pinned to the revision that holds the 860-row eval.jsonl.
+EVAL_REVISION="ef7eb312a8ac5ab0014faa567aed6ef25f6f47d7"
+EVAL_SHA256="d797db1764ad1585e234a13ce9103966d065d360cf9a0ade8f85c8935795e404"
+EVAL_URL="https://huggingface.co/datasets/BharatBvs/SpeakLLM-data/resolve/${EVAL_REVISION}/eval.jsonl"
 mkdir -p "$OUTDIR"
+GOLD="${GOLD:-$OUTDIR/eval.jsonl}"
 if [[ ! -f "$GOLD" ]]; then
-  python3 competition/speakllm/data/spokenwoz.py --out-dir data/speakllm --seed 7
+  curl -fsSL -o "$GOLD" "$EVAL_URL"
+  echo "$EVAL_SHA256  $GOLD" | sha256sum -c -
 fi
 for seed in 7 17 27; do
   out="$OUTDIR/${MODE}-seed${seed}.jsonl"

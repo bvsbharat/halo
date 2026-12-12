@@ -29,19 +29,23 @@ Metric `task_success` on 860 held-out turns (seeds 7, 17, 27; temperature 0): ba
 `0.331395`, SpeakLLM adapter `0.993023`, on `RTX 6000 PRO`. All three seeds matched under
 greedy decode. Speak rows alone moved from 0.331 to 0.998; the single held-out `tool_ok`
 case still fails on the adapter. The CPU smoke scores gold replies only and is not this
-result. Writeup Space: https://huggingface.co/spaces/BharatBvs/SpeakLLM ·
-adapter card: `BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA` (weights upload when the
-training disk is up).
+result. The prediction files and eval logs behind these two numbers are not in the repository.
+Writeup Space: https://huggingface.co/spaces/BharatBvs/SpeakLLM · adapter:
+https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA · data (train and
+held-out eval, CC BY-NC 4.0): https://huggingface.co/datasets/BharatBvs/SpeakLLM-data
 
 ## How to reproduce
 
 ```bash
 bash competition/speakllm/scripts/smoke_generate.sh data/speakllm-smoke
-# Full train, inside the Halo image:
-# bash competition/speakllm/scripts/train_sft.sh
+# Inside the Halo image, one GPU. Train:
+bash competition/speakllm/scripts/train_sft.sh
+# Score: download eval.jsonl from the dataset, generate, and score seeds 7/17/27
+ADAPTER=BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA bash competition/speakllm/scripts/eval_seeds.sh adapter
+bash competition/speakllm/scripts/eval_seeds.sh baseline
 ```
 
-The smoke is CPU-only. Training is the LoRA recipe on 1× `RTX 6000 PRO`.
+The smoke is CPU-only and scores the gold replies. Training is the LoRA recipe on 1× `RTX 6000 PRO`.
 
 ## What it builds on
 

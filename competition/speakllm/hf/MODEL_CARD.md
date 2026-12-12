@@ -13,6 +13,7 @@ tags:
 base_model: mistralai/Ministral-3-8B-Instruct-2512-BF16
 base_model_relation: adapter
 datasets:
+  - BharatBvs/SpeakLLM-data
   - ssz1111/SpokenWOZ-Train-Text
 pipeline_tag: text-generation
 model-index:
@@ -45,7 +46,9 @@ spoken turn a person would say.
 This repository holds the **LoRA adapter** only. Load it on top of
 [`mistralai/Ministral-3-8B-Instruct-2512-BF16`](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16).
 
-Built for the **White Circle Halo Competition** (`ft-mistral`).
+This model is for the **White Circle Halo Competition** (track `ft-mistral`) and was trained with
+[Halo](https://github.com/whitecircle/halo) (LoRA SFT). Training and eval data:
+[`BharatBvs/SpeakLLM-data`](https://huggingface.co/datasets/BharatBvs/SpeakLLM-data).
 
 ## Model Details
 
@@ -61,7 +64,8 @@ Built for the **White Circle Halo Competition** (`ft-mistral`).
 
 - **Code:** https://github.com/bvsbharat/halo/tree/work/competition/speakllm
 - **Private working copy:** https://github.com/bvsbharat/SpeakLLM
-- **Demo Space:** https://huggingface.co/spaces/BharatBvs/SpeakLLM
+- **Writeup Space:** https://huggingface.co/spaces/BharatBvs/SpeakLLM
+- **Dataset:** https://huggingface.co/datasets/BharatBvs/SpeakLLM-data
 - **Spec:** `competition/speakllm/SPEC.md` in the repo
 
 ## Uses
@@ -142,14 +146,17 @@ print(text.strip())
 ```bash
 # from the SpeakLLM / halo competition checkout
 bash competition/speakllm/scripts/train_sft.sh
+# downloads eval.jsonl from BharatBvs/SpeakLLM-data, generates, and scores seeds 7/17/27
 bash competition/speakllm/scripts/eval_seeds.sh adapter
+bash competition/speakllm/scripts/eval_seeds.sh baseline
 ```
 
 ## Training Details
 
 ### Training Data
 
-- Speak rows: rebuilt from public SpokenWOZ train text + word times (`ssz1111/SpokenWOZ-Train-Text`)
+- Published as [`BharatBvs/SpeakLLM-data`](https://huggingface.co/datasets/BharatBvs/SpeakLLM-data) (`train_sft.jsonl`; held-out `eval.jsonl`)
+- Speak rows: rebuilt from public SpokenWOZ train text + word times (`ssz1111/SpokenWOZ-Train-Text`, revision `d3aad10f2e5a37e7e1e84375f0db368b5872a044`)
 - 7,178 SFT rows after leak filter; 150 measured pause lines
 - Tool / repair / secret / drift rows from a small grammar (not SpokenWOZ)
 - Hospital and police dialogues dropped; phone / postcode / email slots skipped

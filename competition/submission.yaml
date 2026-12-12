@@ -117,11 +117,11 @@ finetune:
                         # make it public for your final submission.
   recipe: "competition/speakllm/recipes/sft-ministral3-8b-lora.yaml"            # path of the Halo config you trained with
   command: "bash competition/speakllm/scripts/train_sft.sh"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/BharatBvs/SpeakLLM-data"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/speakllm/data/spokenwoz.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python3 competition/speakllm/eval/evaluate.py --gold data/speakllm/eval.jsonl --pred data/speakllm/preds.jsonl"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "ADAPTER=BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA bash competition/speakllm/scripts/eval_seeds.sh adapter"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/BharatBvs/SpeakLLM-data/resolve/ef7eb312a8ac5ab0014faa567aed6ef25f6f47d7/eval.jsonl"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -149,7 +149,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -175,7 +175,8 @@ writeup: "https://huggingface.co/spaces/BharatBvs/SpeakLLM"         # address of
 artifacts: []       # paths with logs, traces or profiles
 agents:
   - {name: "Cursor", model: "Grok 4.7"}
-notes: "CPU smoke scores the grammar gold replies at task_success 1 and checks that a SpokenWOZ pause survives only when the fact follows the silence. GPU held-out task_success: baseline 0.331395, adapter 0.993023 on RTX 6000 PRO (n=860, seeds 7/17/27). Speak rows 0.331 to 0.998; adapter missed the single tool_ok row. Stage 2 Offline GRPO is written; the measured score is SFT-only. Speak rows are rebuilt from the public SpokenWOZ text release. Analysis UI lives in competition/speakllm/writeup."
+  - {name: "Kiro", model: "Claude Opus 5.5"}
+notes: "CPU smoke scores the grammar gold replies at task_success 1 and checks that a SpokenWOZ pause survives only when the fact follows the silence. GPU held-out task_success: baseline 0.331395, adapter 0.993023 on RTX 6000 PRO (n=860, seeds 7/17/27). Speak rows 0.331 to 0.998; adapter missed the single tool_ok row. Stage 2 Offline GRPO is written; the measured score is SFT-only. Speak rows are rebuilt from the public SpokenWOZ text release. Analysis UI lives in competition/speakllm/writeup. eval_command downloads eval.jsonl from BharatBvs/SpeakLLM-data (pinned revision, sha256 checked), generates greedy replies and scores seeds 7/17/27; the base side is the same script with mode baseline. The prediction files and eval logs behind 0.331395 and 0.993023 are not in the repository or on the Hub, so artifacts is empty."
 limitations: "No audio training and no TTS-to-STT round trip yet. SpokenWOZ rows are CC BY-NC 4.0. Modal runs inference demo only (not training). Adapter tool_ok on the held-out special is 0."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

@@ -125,18 +125,23 @@ export const limits = [
   "SpokenWOZ text is CC BY-NC 4.0; audio was never downloaded.",
   "Adapter missed the single held-out tool_ok row (baseline got it). Speak rows still carry almost all of the lift.",
   "Stage 2 Offline GRPO recipe is written; the measured score above is SFT-only.",
-  "Partner platforms were not used for this measurement.",
+  "Modal ran the inference demo only; the measurement above did not run on Modal.",
 ]
 
 export const deploy = {
   model: "https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA",
   space: "https://huggingface.co/spaces/BharatBvs/SpeakLLM",
+  dataset: "https://huggingface.co/datasets/BharatBvs/SpeakLLM-data",
+  modal: "https://bbvsbharat--speakllm-ministral-demo-gradio-ui.us-east.modal.run",
   base: "mistralai/Ministral-3-8B-Instruct-2512-BF16",
   pip: "pip install torch transformers peft accelerate",
   note: "Live Gradio inference needs an HF PRO GPU Space or a local CUDA box. This static Space is the public writeup and benchmark page.",
 }
 
 export const buildsOn = [
+  "Base model: mistralai/Ministral-3-8B-Instruct-2512-BF16 (Hugging Face Hub)",
+  "Data source: ssz1111/SpokenWOZ-Train-Text, revision d3aad10f2e5a37e7e1e84375f0db368b5872a044 (data.json, valListFile.json)",
+  "Halo (github.com/whitecircle/halo); this submission starts from competition-branch commit d18283633f241412d888c2d9a3c3858698be38bd",
   "SpokenWOZ, Si et al., NeurIPS 2023 (CC BY-NC 4.0; audio unused)",
   "Bharat Bhavnasi, How to Make Voice Agents Sound Human (2026) — baseline prompt lineage",
   "PhoneLLM say/do rule only (weights and PhoneBench unused)",

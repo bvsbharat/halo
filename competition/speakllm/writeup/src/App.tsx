@@ -361,9 +361,22 @@ export default function App() {
         </h3>
         <ul className="list">
           <li>
-            None for partner best-use tracks. Training and scoring ran on AWS
-            EC2 {meta.instance} ({meta.hardware}) with the public Halo
-            Blackwell image.
+            Modal (best-use track <span className="mono">modal</span>,
+            workspace <span className="mono">bbvsbharat</span>): the deployed
+            app <span className="mono">speakllm-ministral-demo</span> serves a
+            Gradio inference demo of the base checkpoint plus the SpeakLLM LoRA
+            on one L4 GPU. Inference only; no training or scoring ran on Modal.{" "}
+            <a href={deploy.modal} target="_blank" rel="noreferrer">
+              Live demo
+            </a>
+            .
+          </li>
+          <li>
+            AWS EC2 {meta.instance} ({meta.hardware}): Halo LoRA SFT training
+            and the scoring of both sides, with the public Halo Blackwell image.
+          </li>
+          <li>
+            Hugging Face: the adapter, the dataset, and this Space.
           </li>
         </ul>
       </section>
@@ -429,6 +442,20 @@ export default function App() {
           <span className="mono">
             bash competition/speakllm/scripts/train_sft.sh
           </span>
+        </div>
+        <div>
+          Score (GPU, Halo image; downloads the eval file, generates, scores
+          seeds 7/17/27):{" "}
+          <span className="mono">
+            bash competition/speakllm/scripts/eval_seeds.sh adapter
+          </span>{" "}
+          and <span className="mono">baseline</span>
+        </div>
+        <div>
+          Data:{" "}
+          <a href={deploy.dataset} target="_blank" rel="noreferrer">
+            {deploy.dataset.replace("https://huggingface.co/", "")}
+          </a>
         </div>
         <div>
           {meta.title} · {meta.track} · cutoff {meta.cutoff}
