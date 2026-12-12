@@ -32,38 +32,39 @@
   ],
   "counts": {
     "charging": {
-      "train": 24,
-      "eval": 6
+      "train": 19,
+      "eval": 5
     },
     "navigation": {
-      "train": 12,
-      "eval": 3
+      "train": 15,
+      "eval": 4
     },
     "climate": {
-      "train": 11,
+      "train": 8,
       "eval": 3
     },
     "owner_manual": {
-      "train": 12,
-      "eval": 4
+      "train": 19,
+      "eval": 5
     }
   },
   "dropped": {
-    "too_short": 2,
-    "copyright_or_brand": 7,
-    "http_None": 22,
-    "http_404": 1
+    "too_short": 4,
+    "off_topic": 26,
+    "http_404": 1,
+    "copyright_or_brand": 6,
+    "http_None": 3
   },
   "pages": [
     {
-      "url": "https://afdc.energy.gov/fuels/electricity-ada-compliance",
+      "url": "https://afdc.energy.gov/fuels/electricity-benefits",
       "site": "afdc.energy.gov",
       "topic": "charging",
       "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
-      "title": "Alternative Fuels Data Center: ADA Compliance for Electric Vehicle Charging Infrastructure",
-      "sha1": "39ac2c682ff4bb6333677a89e4b9f80f9f9b51d2",
-      "sha256": "1803fa4b1ac553eaffd6585c7c4578b18bf32fc33b451b1f0bbd18b5e851f0fa",
-      "characters": 2568,
+      "title": "Alternative Fuels Data Center: Electric Vehicle Benefits and Considerations",
+      "sha1": "2789e5ddc8dd0f0d33cca894608d79ebedafb2cb",
+      "sha256": "5a87c57311b7f65feadc05a14cf41b62f0766d0caf0f96c94d977862da67a690",
+      "characters": 6504,
       "split": "eval"
     },
     {
@@ -78,25 +79,14 @@
       "split": "eval"
     },
     {
-      "url": "https://afdc.energy.gov/fuels/electricity-research",
-      "site": "afdc.energy.gov",
-      "topic": "charging",
-      "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
-      "title": "Alternative Fuels Data Center: Electric Vehicle Research and Development",
-      "sha1": "3eebfeac2bcfb2993e4e3b6c38a265b73f2f6ebe",
-      "sha256": "0fbf1addead37a048dcc65b7afd6d05a054c1f7b779c0acc9f1bad62239feaff",
-      "characters": 3037,
-      "split": "eval"
-    },
-    {
-      "url": "https://www.energy.gov/cmei/vehicles/articles/fotw-1045-september-3-2018-77-82-energy-put-electric-car-used-move-car-down",
+      "url": "https://www.energy.gov/articles/road-electric-vehicle-future",
       "site": "www.energy.gov",
       "topic": "charging",
       "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "FOTW #1045, September 3, 2018: 77%-82% of Energy Put into an Electric Car is Used to Move the Car Down the Road | Department of Energy",
-      "sha1": "04dbe93a36821f81072a129423062196b373e6ae",
-      "sha256": "2bdd8ae75c6a58d5383458d71e0aada08b09f8af00a003230292ccb5f8b3a995",
-      "characters": 1461,
+      "title": "The Road to an Electric Vehicle Future | Department of Energy",
+      "sha1": "25ec30a05ae7d377835c53c804424e1f950f7ce6",
+      "sha256": "731887611daeae9c9bd751377b4212eb27b5203ad1e3dd7c14e9b75e5a13cd0b",
+      "characters": 5375,
       "split": "eval"
     },
     {
@@ -111,14 +101,14 @@
       "split": "eval"
     },
     {
-      "url": "https://www.energy.gov/cmei/vehicles/evgrid-assist-resources-reports-and-tools",
+      "url": "https://www.energy.gov/management/articles/doe-electric-vehicle-program",
       "site": "www.energy.gov",
       "topic": "charging",
       "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "EVGrid Assist: Resources, Reports, and Tools | Department of Energy",
-      "sha1": "0956b037bd0ac6ab30f6b92491941cd64db0b661",
-      "sha256": "69ac51d85c578213041abe0382174dc52459c3176b8cb3af0f334d0e84537c13",
-      "characters": 15824,
+      "title": "Slide 1",
+      "sha1": "1165e59ec71457efa82b73cc29ce5237ebdb1838",
+      "sha256": "1aa18e4c36f4f80d9f618c3a514509657e6cd48ecd211e02c59dab26267b047d",
+      "characters": 8312,
       "split": "eval"
     },
     {
@@ -130,6 +120,17 @@
       "sha1": "add0a59cfd20a95250496e7b29fa48d5b83c8dce",
       "sha256": "82fa1563b9d8b8337b80948a7fb4ef96c83ffcf9dfb4021db3fe21f20d25f854",
       "characters": 1487,
+      "split": "train"
+    },
+    {
+      "url": "https://afdc.energy.gov/fuels/electricity-ada-compliance",
+      "site": "afdc.energy.gov",
+      "topic": "charging",
+      "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
+      "title": "Alternative Fuels Data Center: ADA Compliance for Electric Vehicle Charging Infrastructure",
+      "sha1": "39ac2c682ff4bb6333677a89e4b9f80f9f9b51d2",
+      "sha256": "1803fa4b1ac553eaffd6585c7c4578b18bf32fc33b451b1f0bbd18b5e851f0fa",
+      "characters": 2568,
       "split": "train"
     },
     {
@@ -177,36 +178,58 @@
       "split": "train"
     },
     {
-      "url": "https://afdc.energy.gov/fuels/electricity-permitting-processes",
+      "url": "https://afdc.energy.gov/fuels/electricity-codes-and-ordinances",
       "site": "afdc.energy.gov",
       "topic": "charging",
       "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
-      "title": "Alternative Fuels Data Center: Permitting Processes for Electric Vehicle Charging Infrastructure",
-      "sha1": "e99d82f06f3ec93b25640cbd95af726fb196d9ca",
-      "sha256": "464c7f626d25361c2afb900937a0bd483673c5e11611eb05da65fd93770a382f",
-      "characters": 3955,
+      "title": "Alternative Fuels Data Center: Building Codes, Parking Ordinances, and Zoning Ordinances for Electric Vehicle Charging Infrastructure",
+      "sha1": "83d35397a4834483e57ecd98ae3c0abadcf83447",
+      "sha256": "db55c56788f91a2c68ef007be1cb72e0084f5d0c74d5d8cc48c02886786fc43e",
+      "characters": 10262,
       "split": "train"
     },
     {
-      "url": "https://afdc.energy.gov/stations/states",
+      "url": "https://afdc.energy.gov/fuels/electricity-infrastructure-development",
       "site": "afdc.energy.gov",
       "topic": "charging",
       "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
-      "title": "Alternative Fuels Data Center: Alternative Fueling Station Counts by State",
-      "sha1": "45d73db3f7bae523ef290a6381d3068889a14b9f",
-      "sha256": "a8b06114e3c6c4d834a9188817ebe3db22e9314c355223f2e34406be4207efe5",
-      "characters": 7929,
+      "title": "Alternative Fuels Data Center: Procurement and Installation for Electric Vehicle Charging Infrastructure",
+      "sha1": "c21fea354218dce8b99960a99a44f9876ed1cb3f",
+      "sha256": "53c6ed725ed2a7f35c8ee9599a9b983188bff5b376f960f2edbdda9a65a17b20",
+      "characters": 18779,
       "split": "train"
     },
     {
-      "url": "https://afdc.energy.gov/vehicles/conversions-regulations",
+      "url": "https://afdc.energy.gov/fuels/electricity-infrastructure-maintenance-and-operation",
       "site": "afdc.energy.gov",
       "topic": "charging",
       "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
-      "title": "Alternative Fuels Data Center: Conversion and Tampering Regulations",
-      "sha1": "d6779c129b1bc7eefcb3aa65d43e122c2b8ac1d3",
-      "sha256": "3ce3dfe81ceabb299651cac9c059d78b29cde921c9d0e5e341e20f81c4321476",
-      "characters": 5952,
+      "title": "Alternative Fuels Data Center: Operation and Maintenance for Electric Vehicle Charging Infrastructure",
+      "sha1": "f6f4731d0e26998c4d64e93e6176c9d9e18bd401",
+      "sha256": "847b6103925f178d66fbec0997ef1e67f6ac7e8e539d43538765f21a3c422171",
+      "characters": 7078,
+      "split": "train"
+    },
+    {
+      "url": "https://afdc.energy.gov/fuels/electricity-infrastructure-trends",
+      "site": "afdc.energy.gov",
+      "topic": "charging",
+      "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
+      "title": "Alternative Fuels Data Center: Electric Vehicle Charging Infrastructure Trends",
+      "sha1": "b594bdcc0094c6cadc11fced2519586965f0ec47",
+      "sha256": "af2da863a58c852dbd9d1679e62689c516d126a1a28f0fbfd7bf75b5cd5068f3",
+      "characters": 5885,
+      "split": "train"
+    },
+    {
+      "url": "https://afdc.energy.gov/fuels/electricity-research",
+      "site": "afdc.energy.gov",
+      "topic": "charging",
+      "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
+      "title": "Alternative Fuels Data Center: Electric Vehicle Research and Development",
+      "sha1": "3eebfeac2bcfb2993e4e3b6c38a265b73f2f6ebe",
+      "sha256": "0fbf1addead37a048dcc65b7afd6d05a054c1f7b779c0acc9f1bad62239feaff",
+      "characters": 3037,
       "split": "train"
     },
     {
@@ -232,14 +255,14 @@
       "split": "train"
     },
     {
-      "url": "https://afdc.energy.gov/vehicles/electric-emissions-sources",
+      "url": "https://afdc.energy.gov/vehicles/electric-fleets",
       "site": "afdc.energy.gov",
       "topic": "charging",
       "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
-      "title": "Alternative Fuels Data Center: Data Sources and Assumptions for the Electricity Sources and Fuel-Cycle Emissions Tool",
-      "sha1": "5c446dced1a98c13810f811c8e2cba8935d66b71",
-      "sha256": "1045430cc826b336a1508b15950bc15852245447029ce83906810a18514f9d96",
-      "characters": 3476,
+      "title": "Alternative Fuels Data Center: Electric Vehicles for Fleets",
+      "sha1": "3524c74f98770e80888f240887ee219b1a56fdc3",
+      "sha256": "5ebe76665d0c51f741b4879569fdd1c80d7d446eca63707cf0138657b309dfa9",
+      "characters": 26256,
       "split": "train"
     },
     {
@@ -276,61 +299,6 @@
       "split": "train"
     },
     {
-      "url": "https://afdc.energy.gov/vehicles/natural-gas-emissions",
-      "site": "afdc.energy.gov",
-      "topic": "charging",
-      "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
-      "title": "Alternative Fuels Data Center: Natural Gas Vehicle Emissions",
-      "sha1": "c394f3c6e2e94c4f0b6eefc10a2c3fa47c004cff",
-      "sha256": "a0d8912bc92ce6d73f199a39fa9867ca67a8dd33b8a6435fbc3e0e3d87ccc7a1",
-      "characters": 4550,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/articles/biden-harris-administration-announces-over-46-million-enhance-ev-charging-reliability-and",
-      "site": "www.energy.gov",
-      "topic": "charging",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "Biden-Harris Administration Announces Over $46 Million to Enhance EV Charging Reliability and Workforce Development | Department of Energy",
-      "sha1": "e3eeaa3ee9c30b14124b6df4541840af4004941d",
-      "sha256": "64620c1499ccd1718155368160324923387494d0fef3b39e8861ecfa772d6eb1",
-      "characters": 6512,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/articles/president-biden-doe-and-dot-announce-5-billion-over-five-years-national-ev-charging",
-      "site": "www.energy.gov",
-      "topic": "charging",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "President Biden, DOE and DOT Announce $5 Billion over Five Years for National EV Charging Network | Department of Energy",
-      "sha1": "7fe31e25be8b446cc375f2ae4b93417d41d16b59",
-      "sha256": "c7d45a1ae451df5cefa50845ad56bee5c95ded4f0244d8a6890cb6e6c2aa3d81",
-      "characters": 5768,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/ceser/articles/securing-ev-charging-infrastructure-part-1-why-cybersecurity-matters",
-      "site": "www.energy.gov",
-      "topic": "charging",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "Securing EV Charging Infrastructure Part 1: Why Cybersecurity Matters | Department of Energy",
-      "sha1": "7abfb057f04d31511c63e2a02a720db16f791219",
-      "sha256": "2a95cf69bbffd14f7c196a9604f8d859822ecf9bd02dfd351bf7f1a574a7f8dc",
-      "characters": 3616,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/cmei/vehicles/articles/doe-invests-68-million-innovative-heavy-duty-electric-vehicle-charging",
-      "site": "www.energy.gov",
-      "topic": "charging",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "DOE Invests $68 Million in Innovative Heavy-Duty Electric Vehicle Charging Solutions | Department of Energy",
-      "sha1": "92dff5bb714fa5b34e59cae49bc45529bbc154b1",
-      "sha256": "daea8adbf54ecd8e8b564a50355c12e1c89e08808b1ebbf06ed6454fe92b835a",
-      "characters": 9536,
-      "split": "train"
-    },
-    {
       "url": "https://www.energy.gov/cmei/vehicles/articles/high-power-and-dynamic-wireless-charging-electric-vehicles-evs-0",
       "site": "www.energy.gov",
       "topic": "charging",
@@ -339,28 +307,6 @@
       "sha1": "fd2ac53201feeb8ab758a612ac47000903b0b068",
       "sha256": "d9a240d6e009a549cbc40982d4cdcdab08bacd649fc2304c7993ccb78da5f576",
       "characters": 860,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/cmei/vehicles/evgrid-assist-charts-and-figures",
-      "site": "www.energy.gov",
-      "topic": "charging",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "EVGrid Assist: Charts and Figures | Department of Energy",
-      "sha1": "a7a1e45e7e128a4dec455f11d0c723fcec82b107",
-      "sha256": "cd6f75d512d15c90610941f812114829f3a70f284cbf67926a9fd9d6a200da31",
-      "characters": 3737,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/cmei/vehicles/funding-selections-infrastructure-investment-and-jobs-act-battery-recycling",
-      "site": "www.energy.gov",
-      "topic": "charging",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "Funding Selections: Infrastructure Investment and Jobs Act Battery Recycling, Reprocessing, and Battery Collection Funding Opportunity | Department of Energy",
-      "sha1": "b0dffb0977bffca03b4b072554c6b125dbf8b833",
-      "sha256": "cefdfcd56213ae6eae3c624266cb18cc0e221d4fcafdd8f5002ebd99751a30c3",
-      "characters": 18608,
       "split": "train"
     },
     {
@@ -375,36 +321,25 @@
       "split": "train"
     },
     {
-      "url": "https://www.energy.gov/em/articles/electric-vehicles-charging-stations-support-idaho-site-goal-conserve-energy",
+      "url": "https://www.energy.gov/articles/winterizing-your-electric-vehicle",
       "site": "www.energy.gov",
-      "topic": "charging",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "Electric Vehicles, Charging Stations Support Idaho Site Goal to Conserve Energy | Department of Energy",
-      "sha1": "e36e57e5bf97e406dff9a013831436623f1c4b79",
-      "sha256": "b09c3c7de6cd64f0edeb3f4057239fbd61ea4381ac69f0b2da8ba2b1fd33e65b",
-      "characters": 2401,
-      "split": "train"
-    },
-    {
-      "url": "https://afdc.energy.gov/fuels/electricity-ev-readiness",
-      "site": "afdc.energy.gov",
       "topic": "climate",
-      "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
-      "title": "Alternative Fuels Data Center: Electric Vehicle Readiness",
-      "sha1": "00c2da1c6b715bed962c0fe553fb53e8972911db",
-      "sha256": "1f3ee74b00631394fb218d742dd27d925a71dc80206e732a0db20c09bf5d93ef",
-      "characters": 26353,
+      "license": "Public domain (U.S. Government work; DOE web policy)",
+      "title": "Winterizing Your Electric Vehicle | Department of Energy",
+      "sha1": "2368d614d3aa0256905aece23e1ab74385c58d81",
+      "sha256": "44cf23b84ae146d3586c3a66c700d60b610545a3b030f5d60b704495279ddb76",
+      "characters": 4062,
       "split": "eval"
     },
     {
-      "url": "https://www.energy.gov/eere/articles/fy2006-budget-brief",
+      "url": "https://www.energy.gov/cmei/vehicles/idle-reduction",
       "site": "www.energy.gov",
       "topic": "climate",
       "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "FY2006 Budget-in-Brief",
-      "sha1": "07711e8f57504e84631487a0f83ab6620a41aa3c",
-      "sha256": "8a7d1ee18084291523c1c1f5ce51617be787b1104730c909350ceb8d500f7f5e",
-      "characters": 131507,
+      "title": "Idle Reduction | Department of Energy",
+      "sha1": "1767655609514db97935164211362fd5e7bf2d03",
+      "sha256": "f1ea87ed455fd82411f196f4c0ecbcb53c569d9e254de567902f1e3dd8e6049e",
+      "characters": 3960,
       "split": "eval"
     },
     {
@@ -419,14 +354,25 @@
       "split": "eval"
     },
     {
-      "url": "https://afdc.energy.gov/vehicles/how-do-biodiesel-cars-work",
+      "url": "https://afdc.energy.gov/vehicles/electric-batteries",
       "site": "afdc.energy.gov",
       "topic": "climate",
       "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
-      "title": "Alternative Fuels Data Center: How Do Diesel Vehicles Work Using Biodiesel?",
-      "sha1": "f81a207183d3fd30b953462752c7e0e26d0435d3",
-      "sha256": "2e6e0a2dbb04fea961664aa0d4dd587a7f8b1b8976fabbbba41b81bcc5c6f0e1",
-      "characters": 2756,
+      "title": "Alternative Fuels Data Center: Batteries for Electric Vehicles",
+      "sha1": "eae188a2a5007736d628b8661495bfe252ea2301",
+      "sha256": "52086974e432509278e908a0470e5c96faa796640531b96a4df3387683cf3087",
+      "characters": 8834,
+      "split": "train"
+    },
+    {
+      "url": "https://afdc.energy.gov/vehicles/electric-maintenance",
+      "site": "afdc.energy.gov",
+      "topic": "climate",
+      "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
+      "title": "Alternative Fuels Data Center: Maintenance and Safety of Electric Vehicles",
+      "sha1": "389a0f0fd43710e7460f48e7f1db637a14c1b1c2",
+      "sha256": "04ca627363570dfaf2769216b0b18b4830ea1321ecd0fa003a7d873ef40ef614",
+      "characters": 5534,
       "split": "train"
     },
     {
@@ -438,83 +384,6 @@
       "sha1": "eb578cb62bae79d8b1db2ba82b72e10fa0fa5525",
       "sha256": "30bfef0df02e6dc46068bfdf523bfd22c4e7bad22ed5d5aa2b49bbca5a1dbbcf",
       "characters": 4816,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/articles/winterizing-your-electric-vehicle",
-      "site": "www.energy.gov",
-      "topic": "climate",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "Winterizing Your Electric Vehicle | Department of Energy",
-      "sha1": "2368d614d3aa0256905aece23e1ab74385c58d81",
-      "sha256": "44cf23b84ae146d3586c3a66c700d60b610545a3b030f5d60b704495279ddb76",
-      "characters": 4062,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/cmei/articles/fuel-cells-providing-power-despite-winters-chill",
-      "site": "www.energy.gov",
-      "topic": "climate",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "Fuel Cells Providing Power Despite Winter’s Chill | Department of Energy",
-      "sha1": "51ba6a460cffdce9a5b3f336339842a6c2f21741",
-      "sha256": "08bddc56418ee7e6213d3328b5540d7c748b1c7644b3745c34356538c2c7bb72",
-      "characters": 4735,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/cmei/buildings/articles/energy-efficient-home-improvement-credit-insulation-and-air-sealing",
-      "site": "www.energy.gov",
-      "topic": "climate",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "Energy-Efficient Home Improvement Credit Insulation and Air-Sealing Essentials | Department of Energy",
-      "sha1": "807709c9dc5d57d3d9ec21e95f3748c99d78845a",
-      "sha256": "568b33b5694b59d5153ef6412355403da7e5718bf01db562c09ebaeef2b7a238",
-      "characters": 11868,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/cmei/vehicles/idle-reduction",
-      "site": "www.energy.gov",
-      "topic": "climate",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "Idle Reduction | Department of Energy",
-      "sha1": "1767655609514db97935164211362fd5e7bf2d03",
-      "sha256": "f1ea87ed455fd82411f196f4c0ecbcb53c569d9e254de567902f1e3dd8e6049e",
-      "characters": 3960,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/ia/articles/strategies-commercialization-deployment-ghg-intensity-reducing-technologies-practices",
-      "site": "www.energy.gov",
-      "topic": "climate",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "CHAPTER 6:  Wind Power Markets",
-      "sha1": "46a40f63cbb0f5215ee0114ed7b29e3375d81f02",
-      "sha256": "3e2bc8137849961581b1139b59de7937b7ed7d085c9fe4989a2a85d06263addf",
-      "characters": 607524,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/lm/articles/site-came-cold",
-      "site": "www.energy.gov",
-      "topic": "climate",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "The Site That Came in from the Cold | Department of Energy",
-      "sha1": "25da7111de77f8f5c684525e4109752b6236e3cb",
-      "sha256": "e8994bd9eab458af0475f32df8b87e2527266a71fb56cc9b0e7b97ee12208273",
-      "characters": 8868,
-      "split": "train"
-    },
-    {
-      "url": "https://www.energy.gov/ne/articles/3-reasons-why-nuclear-clean-and-sustainable",
-      "site": "www.energy.gov",
-      "topic": "climate",
-      "license": "Public domain (U.S. Government work; DOE web policy)",
-      "title": "3 Reasons Why Nuclear is Clean and Sustainable | Department of Energy",
-      "sha1": "5467fdfb39155a79beba4f9342843099a2ead8de",
-      "sha256": "725fbcad888914c283c2513e50199091f905b728b4d57db8d6968dfb5843f552",
-      "characters": 3579,
       "split": "train"
     },
     {
@@ -537,6 +406,39 @@
       "sha1": "ef1a60db713e95fd4e1efcca6204bc7cb3cff144",
       "sha256": "ff2a939098587c184655e5de62a643c4f097845921aa74afe83912e47a644c8e",
       "characters": 4130,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/road-safety/driving-in-severe-weather",
+      "site": "www.nhtsa.gov",
+      "topic": "climate",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Driving in Severe Weather | NHTSA",
+      "sha1": "ab1b53924855e330e1055850cc52f8c23c1d94e1",
+      "sha256": "6e49fc9ed53c0b1ad407d06d8788ccbab27f1424dc5408c0959f29c292f8f588",
+      "characters": 1714,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/summer-driving-tips",
+      "site": "www.nhtsa.gov",
+      "topic": "climate",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Summer Driving & Road Trip Tips | NHTSA",
+      "sha1": "3ca8cb696f497f494d898f9ecd588d3d2bb18b33",
+      "sha256": "e98b675e1fae97a30bb625a78693822de9beaab4efd10da24d235312fd49e6a7",
+      "characters": 10047,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/winter-driving-tips",
+      "site": "www.nhtsa.gov",
+      "topic": "climate",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Winter Weather Driving Tips: Prepare Your Vehicle | NHTSA",
+      "sha1": "a57b47963642cc13557806946adff2943f5f72bf",
+      "sha256": "1c1a6b14cb280be95f4156373f1b4c681067f69c13f2bd7b6703344585744311",
+      "characters": 9303,
       "split": "train"
     },
     {
@@ -573,6 +475,28 @@
       "split": "eval"
     },
     {
+      "url": "https://www.nhtsa.gov/thanksgiving-travel-safety-tips",
+      "site": "www.nhtsa.gov",
+      "topic": "navigation",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Thanksgiving Travel | Seat Belts, Drive Sober | NHTSA",
+      "sha1": "2ee0d36267bf508f30bfb54c1eac7d1b3d961e15",
+      "sha256": "dc357f82266d1b56c206df17a5ce54525310089f7d670a1a6932a56d158cf224",
+      "characters": 2909,
+      "split": "eval"
+    },
+    {
+      "url": "https://afdc.energy.gov/stations/states",
+      "site": "afdc.energy.gov",
+      "topic": "navigation",
+      "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
+      "title": "Alternative Fuels Data Center: Alternative Fueling Station Counts by State",
+      "sha1": "45d73db3f7bae523ef290a6381d3068889a14b9f",
+      "sha256": "a8b06114e3c6c4d834a9188817ebe3db22e9314c355223f2e34406be4207efe5",
+      "characters": 7929,
+      "split": "train"
+    },
+    {
       "url": "https://www.nhtsa.gov/campaign/distracted-driving",
       "site": "www.nhtsa.gov",
       "topic": "navigation",
@@ -581,6 +505,17 @@
       "sha1": "3d49691c5591d7ef01759f2cc5bafa1f25d4a6d3",
       "sha256": "27378fa82e1b8687635c18ebc952a3f38e074eba388fcbd0aa8d837ae83a053b",
       "characters": 2531,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/campaign/railroad-crossing",
+      "site": "www.nhtsa.gov",
+      "topic": "navigation",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Train & Railroad Crossing Safety for Drivers | NHTSA",
+      "sha1": "a7bed0bb0a35d37bc8fda642d326220a7a888c87",
+      "sha256": "20338d27646c91a223b57767d815c5153f445fc34955a9ba74bdf8f966487eb6",
+      "characters": 2781,
       "split": "train"
     },
     {
@@ -650,6 +585,17 @@
       "split": "train"
     },
     {
+      "url": "https://www.nhtsa.gov/road-safety/child-safety",
+      "site": "www.nhtsa.gov",
+      "topic": "navigation",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Child Safety | NHTSA",
+      "sha1": "d6ea37cbee83787a7a04bb61e2e9194649e78b0e",
+      "sha256": "93ee336c25378652660556aa5dd5d188c1f3942821a2ca68bc2e74f2fde8b580",
+      "characters": 13464,
+      "split": "train"
+    },
+    {
       "url": "https://www.nhtsa.gov/road-safety/older-drivers",
       "site": "www.nhtsa.gov",
       "topic": "navigation",
@@ -669,6 +615,17 @@
       "sha1": "9d4488ef2f47eef42ef0ad735756a525724a2724",
       "sha256": "ec2a2bd5eaa76ff341077a05c6647b0a823ada0f5fb6eb60c54d7b28a625a081",
       "characters": 8492,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/road-safety/school-bus-safety",
+      "site": "www.nhtsa.gov",
+      "topic": "navigation",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "School Bus Safety | Bus Stops, Drivers | NHTSA",
+      "sha1": "e95b9aaeb52e685fcaf000c8cad05ad1ff3ab8bc",
+      "sha256": "3a10b6793cf5dc2c2d4407f6393031b26fdcae090a2aa13555cef33333ccbd27",
+      "characters": 6736,
       "split": "train"
     },
     {
@@ -694,17 +651,6 @@
       "split": "train"
     },
     {
-      "url": "https://www.nhtsa.gov/thanksgiving-travel-safety-tips",
-      "site": "www.nhtsa.gov",
-      "topic": "navigation",
-      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
-      "title": "Thanksgiving Travel | Seat Belts, Drive Sober | NHTSA",
-      "sha1": "2ee0d36267bf508f30bfb54c1eac7d1b3d961e15",
-      "sha256": "dc357f82266d1b56c206df17a5ce54525310089f7d670a1a6932a56d158cf224",
-      "characters": 2909,
-      "split": "train"
-    },
-    {
       "url": "https://www.nhtsa.gov/car-seat",
       "site": "www.nhtsa.gov",
       "topic": "owner_manual",
@@ -716,14 +662,25 @@
       "split": "eval"
     },
     {
-      "url": "https://www.nhtsa.gov/ratings",
+      "url": "https://www.nhtsa.gov/car-seats-and-booster-seats/how-install-convertible-car-seat-forward-facing",
       "site": "www.nhtsa.gov",
       "topic": "owner_manual",
       "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
-      "title": "Car Safety Ratings | Vehicles, Car Seats, Tires | NHTSA",
-      "sha1": "319965c4b8dae5a64fb798f9d6eaf831ba8432c9",
-      "sha256": "96eef0c48847e94f72b0df00dd3de2bcfa64548e16525438b1c3e127fbdadfde",
-      "characters": 11882,
+      "title": "How to Install a Convertible Car Seat Forward-Facing | NHTSA",
+      "sha1": "27964d401c390746f8efbca9fccb342d69ef0fea",
+      "sha256": "4a24644ea4d8f3876f373f87486ade905fa376c64959d074931cedf43ffbaa9b",
+      "characters": 4810,
+      "split": "eval"
+    },
+    {
+      "url": "https://www.nhtsa.gov/equipment/driver-assistance-technologies",
+      "site": "www.nhtsa.gov",
+      "topic": "owner_manual",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Driver Assistance Technologies | NHTSA",
+      "sha1": "21a69fa3ac10428ba5c452da9adf6a8699b2ab9a",
+      "sha256": "e9e0dfbb94245912df94d5d63366c88c8720cb27514bad124476003f22ec0bb3",
+      "characters": 14963,
       "split": "eval"
     },
     {
@@ -749,6 +706,28 @@
       "split": "eval"
     },
     {
+      "url": "https://www.nhtsa.gov/car-seats-and-booster-seats/car-seat-installation-tips",
+      "site": "www.nhtsa.gov",
+      "topic": "owner_manual",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Car Seat Installation Tips | NHTSA",
+      "sha1": "c8d38c660c77c4b16ff44dc70a48e168079b2904",
+      "sha256": "3d996fa6ac02e3b58880f2452c3a5ac3d6756bdba6daf49dcabb75d6f9950347",
+      "characters": 1968,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/car-seats-and-booster-seats/keep-kids-safe-road",
+      "site": "www.nhtsa.gov",
+      "topic": "owner_manual",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Keep Kids Safe on the Road | NHTSA",
+      "sha1": "7fcf29ebb0c46b850be48f15770d66f6bce6eb86",
+      "sha256": "9d2a86901494ce20ffea3ed4dd9679144b4185a61d7762e8425d13e30233703c",
+      "characters": 3571,
+      "split": "train"
+    },
+    {
       "url": "https://www.nhtsa.gov/car-seats-and-booster-seats/new-or-veteran-parent-car-seat-safety-should-always-be-top-mind",
       "site": "www.nhtsa.gov",
       "topic": "owner_manual",
@@ -768,6 +747,28 @@
       "sha1": "35e7d5764bffffb624019a8b6d196589844e8b7e",
       "sha256": "f664c49c46c9b97d7aaee2af8854856d38894551b2502a292416550b914f5346",
       "characters": 2419,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/driver-assistance-technologies/safety-features-support-safe-driving",
+      "site": "www.nhtsa.gov",
+      "topic": "owner_manual",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Safety Features That Support Safe Driving | NHTSA",
+      "sha1": "4dd8af9999108bade01221836b202a807cf12559",
+      "sha256": "e4c060de1feb07659762c8a3156a9a68992d2fcd22c89feacd1caae968be10ce",
+      "characters": 2390,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/ratings",
+      "site": "www.nhtsa.gov",
+      "topic": "owner_manual",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Car Safety Ratings | Vehicles, Car Seats, Tires | NHTSA",
+      "sha1": "319965c4b8dae5a64fb798f9d6eaf831ba8432c9",
+      "sha256": "96eef0c48847e94f72b0df00dd3de2bcfa64548e16525438b1c3e127fbdadfde",
+      "characters": 11882,
       "split": "train"
     },
     {
@@ -793,14 +794,14 @@
       "split": "train"
     },
     {
-      "url": "https://www.nhtsa.gov/vehicle-manufacturers",
+      "url": "https://www.nhtsa.gov/vehicle-safety",
       "site": "www.nhtsa.gov",
       "topic": "owner_manual",
       "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
-      "title": "Vehicle Manufacturers | NHTSA",
-      "sha1": "5184115cf5a8b27aa31fac60545865ccadbdf6a0",
-      "sha256": "2c5a8c2a390afec322e77da178a9d603c5b73f007a500dfb0cf1e4eddaa6416b",
-      "characters": 1923,
+      "title": "Vehicle Safety | NHTSA",
+      "sha1": "57541b6510c572994343f110ab2846e70dec39f9",
+      "sha256": "2029380cdb1dad0dd6ad7262da27954db3445fdd43b5f287112272bf21b0b042",
+      "characters": 2355,
       "split": "train"
     },
     {
@@ -812,6 +813,17 @@
       "sha1": "41a3fab173d540fdc058b3b8fc4e160767b90a4c",
       "sha256": "d30b33139b78b16a3d5223f712e81039b096e302885adce6cff1ca9cf54943c1",
       "characters": 2734,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/vehicle-safety/15-passenger-vans",
+      "site": "www.nhtsa.gov",
+      "topic": "owner_manual",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "15-Passenger Vans | NHTSA",
+      "sha1": "f94a56864c48412ccd1e3befd4526a42a3caa858",
+      "sha256": "0021fae2d8872360b855adf461f8911048326d32d2a3c549f2ba8e6f246a2ce2",
+      "characters": 4896,
       "split": "train"
     },
     {
@@ -834,6 +846,28 @@
       "sha1": "846d6daf6fc88eb6063b79f6fd7e81a209805132",
       "sha256": "1d118cd3d7da1273b34ef95b5eb36a4894ba1c7f5f665d6aeeaacbbb2f624ffc",
       "characters": 13924,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats",
+      "site": "www.nhtsa.gov",
+      "topic": "owner_manual",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Car Seat & Booster Seat Safety, Ratings, Guidelines | NHTSA",
+      "sha1": "bd0768f112cc6102393d3ee5bf3e2f6bcfc8c1f7",
+      "sha256": "ff8071f5678dd0aca9c24b897c160be517d8010b5d85ab92dfeba559d33d5a41",
+      "characters": 15750,
+      "split": "train"
+    },
+    {
+      "url": "https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies",
+      "site": "www.nhtsa.gov",
+      "topic": "owner_manual",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "title": "Driver Assistance Technologies | NHTSA",
+      "sha1": "4dd44de2ab7474ce9792e4e9284b0867e179a05d",
+      "sha256": "e9e0dfbb94245912df94d5d63366c88c8720cb27514bad124476003f22ec0bb3",
+      "characters": 14963,
       "split": "train"
     },
     {

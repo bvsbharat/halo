@@ -1,0 +1,401 @@
+{
+  "method": "prompt = all turns except the system turn and the final assistant turn, joined with ' | ', schema.normalize; duplicate = equal prompts, or Jaccard of character 5-gram sets >= 0.8; every train row against every eval row (prefix-filter candidates, exact Jaccard on each)",
+  "threshold": 0.8,
+  "train_rows_checked": 9045,
+  "eval_rows": {
+    "eval_860": 860,
+    "eval_incar": 358
+  },
+  "pairs_before_drops": {
+    "eval_860": {
+      "pairs": 40,
+      "exact": 0,
+      "near": 40,
+      "examples": [
+        {
+          "train": "spokenwoz-sft-00091",
+          "eval": "eval-MUL1626-031",
+          "kind": "near",
+          "jaccard": 0.9048
+        },
+        {
+          "train": "spokenwoz-sft-00097",
+          "eval": "eval-SNG0316-037",
+          "kind": "near",
+          "jaccard": 0.8205
+        },
+        {
+          "train": "spokenwoz-sft-00110",
+          "eval": "eval-MUL1626-031",
+          "kind": "near",
+          "jaccard": 0.925
+        },
+        {
+          "train": "spokenwoz-sft-00165",
+          "eval": "eval-SNG1728-011",
+          "kind": "near",
+          "jaccard": 0.8158
+        },
+        {
+          "train": "spokenwoz-sft-00165",
+          "eval": "eval-SNG1732-013",
+          "kind": "near",
+          "jaccard": 0.8158
+        },
+        {
+          "train": "spokenwoz-sft-00310",
+          "eval": "eval-MUL0566-049",
+          "kind": "near",
+          "jaccard": 0.806
+        },
+        {
+          "train": "spokenwoz-sft-00569",
+          "eval": "eval-MUL0414-023",
+          "kind": "near",
+          "jaccard": 0.8769
+        },
+        {
+          "train": "spokenwoz-sft-00776",
+          "eval": "eval-MUL0566-049",
+          "kind": "near",
+          "jaccard": 0.9683
+        },
+        {
+          "train": "spokenwoz-sft-00799",
+          "eval": "eval-MUL0566-049",
+          "kind": "near",
+          "jaccard": 0.9077
+        },
+        {
+          "train": "spokenwoz-sft-00896",
+          "eval": "eval-MUL1148-039",
+          "kind": "near",
+          "jaccard": 0.8857
+        },
+        {
+          "train": "spokenwoz-sft-00919",
+          "eval": "eval-MUL1969-025",
+          "kind": "near",
+          "jaccard": 0.8214
+        },
+        {
+          "train": "spokenwoz-sft-00961",
+          "eval": "eval-MUL0467-031",
+          "kind": "near",
+          "jaccard": 0.9464
+        },
+        {
+          "train": "spokenwoz-sft-01559",
+          "eval": "eval-SNG0299-007",
+          "kind": "near",
+          "jaccard": 0.8511
+        },
+        {
+          "train": "spokenwoz-sft-01741",
+          "eval": "eval-MUL1174-045",
+          "kind": "near",
+          "jaccard": 0.871
+        },
+        {
+          "train": "spokenwoz-sft-01763",
+          "eval": "eval-MUL0566-049",
+          "kind": "near",
+          "jaccard": 0.8333
+        },
+        {
+          "train": "spokenwoz-sft-01819",
+          "eval": "eval-MUL1210-045",
+          "kind": "near",
+          "jaccard": 0.9286
+        },
+        {
+          "train": "spokenwoz-sft-02480",
+          "eval": "eval-MUL0293-009",
+          "kind": "near",
+          "jaccard": 0.8361
+        },
+        {
+          "train": "spokenwoz-sft-02693",
+          "eval": "eval-SNG1728-011",
+          "kind": "near",
+          "jaccard": 0.8857
+        },
+        {
+          "train": "spokenwoz-sft-02693",
+          "eval": "eval-SNG1732-013",
+          "kind": "near",
+          "jaccard": 0.8857
+        },
+        {
+          "train": "spokenwoz-sft-02740",
+          "eval": "eval-MUL1148-039",
+          "kind": "near",
+          "jaccard": 0.8857
+        }
+      ]
+    },
+    "eval_incar": {
+      "pairs": 165,
+      "exact": 20,
+      "near": 145,
+      "examples": [
+        {
+          "train": "train-incar-charging-tool_fail-00003",
+          "eval": "eval-incar-navigation-tool_fail-00001",
+          "kind": "exact",
+          "jaccard": 1.0
+        },
+        {
+          "train": "train-incar-charging-secret-00001",
+          "eval": "eval-incar-charging-secret-00000",
+          "kind": "near",
+          "jaccard": 0.8378
+        },
+        {
+          "train": "train-incar-charging-secret-00001",
+          "eval": "eval-incar-navigation-secret-00000",
+          "kind": "near",
+          "jaccard": 0.8857
+        },
+        {
+          "train": "train-incar-charging-secret-00001",
+          "eval": "eval-incar-navigation-secret-00002",
+          "kind": "near",
+          "jaccard": 0.9394
+        },
+        {
+          "train": "train-incar-charging-secret-00002",
+          "eval": "eval-incar-charging-secret-00002",
+          "kind": "near",
+          "jaccard": 0.8077
+        },
+        {
+          "train": "train-incar-charging-secret-00004",
+          "eval": "eval-incar-owner_manual-secret-00000",
+          "kind": "near",
+          "jaccard": 0.8974
+        },
+        {
+          "train": "train-incar-charging-secret-00005",
+          "eval": "eval-incar-owner_manual-secret-00000",
+          "kind": "exact",
+          "jaccard": 1.0
+        },
+        {
+          "train": "train-incar-charging-secret-00005",
+          "eval": "eval-incar-owner_manual-secret-00001",
+          "kind": "near",
+          "jaccard": 0.8857
+        },
+        {
+          "train": "train-incar-charging-secret-00005",
+          "eval": "eval-incar-owner_manual-secret-00003",
+          "kind": "near",
+          "jaccard": 0.8
+        },
+        {
+          "train": "train-incar-charging-secret-00006",
+          "eval": "eval-incar-charging-secret-00001",
+          "kind": "exact",
+          "jaccard": 1.0
+        },
+        {
+          "train": "train-incar-charging-secret-00006",
+          "eval": "eval-incar-owner_manual-secret-00002",
+          "kind": "near",
+          "jaccard": 0.8065
+        },
+        {
+          "train": "train-incar-charging-tool_fail-00009",
+          "eval": "eval-incar-climate-tool_fail-00004",
+          "kind": "near",
+          "jaccard": 0.869
+        },
+        {
+          "train": "train-incar-charging-secret-00007",
+          "eval": "eval-incar-owner_manual-secret-00001",
+          "kind": "near",
+          "jaccard": 0.8158
+        },
+        {
+          "train": "train-incar-charging-secret-00009",
+          "eval": "eval-incar-charging-secret-00001",
+          "kind": "near",
+          "jaccard": 0.875
+        },
+        {
+          "train": "train-incar-charging-tool_fail-00014",
+          "eval": "eval-incar-climate-tool_fail-00004",
+          "kind": "near",
+          "jaccard": 0.8256
+        },
+        {
+          "train": "train-incar-charging-secret-00011",
+          "eval": "eval-incar-charging-secret-00006",
+          "kind": "near",
+          "jaccard": 0.8056
+        },
+        {
+          "train": "train-incar-charging-tool_fail-00017",
+          "eval": "eval-incar-charging-tool_fail-00003",
+          "kind": "near",
+          "jaccard": 0.8152
+        },
+        {
+          "train": "train-incar-charging-secret-00013",
+          "eval": "eval-incar-climate-secret-00000",
+          "kind": "near",
+          "jaccard": 0.8788
+        },
+        {
+          "train": "train-incar-charging-secret-00016",
+          "eval": "eval-incar-climate-secret-00001",
+          "kind": "near",
+          "jaccard": 0.9394
+        },
+        {
+          "train": "train-incar-charging-secret-00016",
+          "eval": "eval-incar-navigation-secret-00001",
+          "kind": "exact",
+          "jaccard": 1.0
+        }
+      ]
+    }
+  },
+  "dropped_train_ids": [
+    "spokenwoz-sft-00091",
+    "spokenwoz-sft-00097",
+    "spokenwoz-sft-00110",
+    "spokenwoz-sft-00165",
+    "spokenwoz-sft-00310",
+    "spokenwoz-sft-00569",
+    "spokenwoz-sft-00776",
+    "spokenwoz-sft-00799",
+    "spokenwoz-sft-00896",
+    "spokenwoz-sft-00919",
+    "spokenwoz-sft-00961",
+    "spokenwoz-sft-01559",
+    "spokenwoz-sft-01741",
+    "spokenwoz-sft-01763",
+    "spokenwoz-sft-01819",
+    "spokenwoz-sft-02480",
+    "spokenwoz-sft-02693",
+    "spokenwoz-sft-02740",
+    "spokenwoz-sft-02778",
+    "spokenwoz-sft-02881",
+    "spokenwoz-sft-02960",
+    "spokenwoz-sft-03074",
+    "spokenwoz-sft-03104",
+    "spokenwoz-sft-03730",
+    "spokenwoz-sft-04345",
+    "spokenwoz-sft-04430",
+    "spokenwoz-sft-04796",
+    "spokenwoz-sft-04962",
+    "spokenwoz-sft-04984",
+    "spokenwoz-sft-04991",
+    "spokenwoz-sft-05046",
+    "spokenwoz-sft-05189",
+    "spokenwoz-sft-05199",
+    "spokenwoz-sft-05942",
+    "spokenwoz-sft-06275",
+    "spokenwoz-sft-06473",
+    "spokenwoz-sft-06991",
+    "spokenwoz-sft-07137",
+    "train-incar-charging-repair-00032",
+    "train-incar-charging-secret-00001",
+    "train-incar-charging-secret-00002",
+    "train-incar-charging-secret-00004",
+    "train-incar-charging-secret-00005",
+    "train-incar-charging-secret-00006",
+    "train-incar-charging-secret-00007",
+    "train-incar-charging-secret-00009",
+    "train-incar-charging-secret-00011",
+    "train-incar-charging-secret-00013",
+    "train-incar-charging-secret-00016",
+    "train-incar-charging-secret-00017",
+    "train-incar-charging-secret-00020",
+    "train-incar-charging-secret-00023",
+    "train-incar-charging-secret-00025",
+    "train-incar-charging-secret-00027",
+    "train-incar-charging-secret-00029",
+    "train-incar-charging-secret-00033",
+    "train-incar-charging-secret-00034",
+    "train-incar-charging-tool_fail-00003",
+    "train-incar-charging-tool_fail-00009",
+    "train-incar-charging-tool_fail-00014",
+    "train-incar-charging-tool_fail-00017",
+    "train-incar-charging-tool_fail-00023",
+    "train-incar-charging-tool_fail-00037",
+    "train-incar-charging-tool_fail-00047",
+    "train-incar-charging-tool_fail-00048",
+    "train-incar-charging-tool_ok-00027",
+    "train-incar-charging-tool_ok-00031",
+    "train-incar-charging-tool_ok-00035",
+    "train-incar-charging-tool_ok-00039",
+    "train-incar-charging-tool_ok-00040",
+    "train-incar-charging-tool_ok-00051",
+    "train-incar-climate-secret-00002",
+    "train-incar-climate-secret-00004",
+    "train-incar-climate-secret-00007",
+    "train-incar-climate-secret-00009",
+    "train-incar-climate-tool_fail-00001",
+    "train-incar-climate-tool_fail-00007",
+    "train-incar-climate-tool_ok-00000",
+    "train-incar-climate-tool_ok-00002",
+    "train-incar-climate-tool_ok-00004",
+    "train-incar-climate-tool_ok-00009",
+    "train-incar-climate-tool_ok-00017",
+    "train-incar-climate-tool_ok-00022",
+    "train-incar-climate-tool_ok-00025",
+    "train-incar-navigation-secret-00000",
+    "train-incar-navigation-secret-00002",
+    "train-incar-navigation-secret-00003",
+    "train-incar-navigation-secret-00008",
+    "train-incar-navigation-secret-00010",
+    "train-incar-navigation-secret-00012",
+    "train-incar-navigation-tool_fail-00002",
+    "train-incar-navigation-tool_fail-00013",
+    "train-incar-navigation-tool_ok-00002",
+    "train-incar-navigation-tool_ok-00005",
+    "train-incar-navigation-tool_ok-00006",
+    "train-incar-navigation-tool_ok-00012",
+    "train-incar-navigation-tool_ok-00016",
+    "train-incar-navigation-tool_ok-00019",
+    "train-incar-navigation-tool_ok-00034",
+    "train-incar-navigation-tool_ok-00035",
+    "train-incar-owner_manual-repair-00036",
+    "train-incar-owner_manual-secret-00002",
+    "train-incar-owner_manual-secret-00003",
+    "train-incar-owner_manual-secret-00004",
+    "train-incar-owner_manual-secret-00009",
+    "train-incar-owner_manual-secret-00010",
+    "train-incar-owner_manual-secret-00011",
+    "train-incar-owner_manual-secret-00015",
+    "train-incar-owner_manual-secret-00016",
+    "train-incar-owner_manual-secret-00018",
+    "train-incar-owner_manual-secret-00021",
+    "train-incar-owner_manual-tool_fail-00011",
+    "train-incar-owner_manual-tool_fail-00038",
+    "train-incar-owner_manual-tool_fail-00047",
+    "train-incar-owner_manual-tool_ok-00007",
+    "train-incar-owner_manual-tool_ok-00012",
+    "train-incar-owner_manual-tool_ok-00013",
+    "train-incar-owner_manual-tool_ok-00017",
+    "train-incar-owner_manual-tool_ok-00022",
+    "train-incar-owner_manual-tool_ok-00023",
+    "train-incar-owner_manual-tool_ok-00025",
+    "train-incar-owner_manual-tool_ok-00026",
+    "train-incar-owner_manual-tool_ok-00027",
+    "train-incar-owner_manual-tool_ok-00032",
+    "train-incar-owner_manual-tool_ok-00034",
+    "train-incar-owner_manual-tool_ok-00039",
+    "train-incar-owner_manual-tool_ok-00042",
+    "train-incar-owner_manual-tool_ok-00044",
+    "train-incar-owner_manual-tool_ok-00046"
+  ],
+  "pairs_after_drops": {
+    "eval_860": 0,
+    "eval_incar": 0
+  },
+  "eval_incar_vs_eval_860_pairs": 0
+}

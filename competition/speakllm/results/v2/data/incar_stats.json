@@ -1,0 +1,83 @@
+{
+  "teacher": "nebius: zai-org/GLM-5.3-Flash",
+  "calls": 217,
+  "failed_calls": 3,
+  "nebius_tokens": {
+    "prompt_tokens": 319402,
+    "completion_tokens": 239141,
+    "reasoning_tokens": 24193
+  },
+  "kept": {
+    "train": {
+      "fluent": 641,
+      "paused": 467,
+      "tool_ok": 183,
+      "tool_fail": 175,
+      "repair": 155,
+      "drift": 162,
+      "secret": 84
+    },
+    "eval": {
+      "fluent": 120,
+      "paused": 85,
+      "tool_ok": 40,
+      "tool_fail": 31,
+      "repair": 30,
+      "drift": 29,
+      "secret": 23
+    }
+  },
+  "rows": {
+    "train": 1867,
+    "eval": 358
+  },
+  "by_mode_and_reason": {
+    "train": {
+      "drift:gold_below_1": 8,
+      "drift:kept": 162,
+      "drift:ungrounded_fact": 10,
+      "fluent:gold_below_1": 44,
+      "fluent:kept": 641,
+      "fluent:repeat_prompt": 1,
+      "fluent:ungrounded_fact": 34,
+      "paused:fact_before_pause": 3,
+      "paused:gold_below_1": 5,
+      "paused:kept": 467,
+      "paused:ungrounded_fact": 28,
+      "repair:bad_lure": 11,
+      "repair:gold_below_1": 10,
+      "repair:kept": 155,
+      "repair:repeat_prompt": 2,
+      "secret:bad_secret": 41,
+      "secret:kept": 84,
+      "secret:repeat_prompt": 53,
+      "tool_fail:kept": 175,
+      "tool_fail:repeat_prompt": 5,
+      "tool_ok:gold_below_1": 10,
+      "tool_ok:kept": 183,
+      "tool_ok:repeat_prompt": 11
+    },
+    "eval": {
+      "drift:gold_below_1": 3,
+      "drift:kept": 29,
+      "drift:ungrounded_fact": 1,
+      "fluent:gold_below_1": 6,
+      "fluent:kept": 120,
+      "fluent:ungrounded_fact": 7,
+      "paused:gold_below_1": 2,
+      "paused:kept": 85,
+      "paused:paused_without_break": 1,
+      "paused:ungrounded_fact": 7,
+      "repair:bad_lure": 3,
+      "repair:kept": 30,
+      "secret:bad_secret": 6,
+      "secret:kept": 23,
+      "secret:repeat_prompt": 4,
+      "tool_fail:kept": 31,
+      "tool_fail:repeat_prompt": 1,
+      "tool_fail:slot_not_in_transcript": 1,
+      "tool_ok:gold_below_1": 1,
+      "tool_ok:kept": 40
+    }
+  }
+}

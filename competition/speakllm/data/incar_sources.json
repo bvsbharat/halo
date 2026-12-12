@@ -8,9 +8,32 @@
       "license": "Public domain (U.S. Government work; DOE web policy)",
       "policy_statement": "Government information at DOE websites is in the public domain. Public domain information may be freely distributed and copied",
       "queries": [
-        {"topic": "charging", "search": "electric vehicle charging", "include": "/(eere|cmei)/(electricvehicles|vehicles)/|/articles/", "limit": 12},
-        {"topic": "climate", "search": "cold weather electric vehicle range heating air conditioning", "include": "/(eere|cmei)/vehicles/|/articles/|/energysaver/", "limit": 10},
-        {"topic": "climate", "search": "fuel economy hot weather air conditioner idling", "include": "/(eere|cmei)/vehicles/|/articles/|/energysaver/", "limit": 8}
+        {
+          "topic": "climate",
+          "search": "",
+          "seeds": [
+            "https://www.energy.gov/articles/winterizing-your-electric-vehicle",
+            "https://www.energy.gov/articles/tips-your-tank-summer-driving-season",
+            "https://www.energy.gov/cmei/vehicles/idle-reduction",
+            "https://www.energy.gov/cmei/vehicles/articles/program-record-impact-cold-ambient-temperature-and-extreme-conditions"
+          ],
+          "include": ".",
+          "limit": 4
+        },
+        {
+          "topic": "charging",
+          "search": "electric vehicle charging",
+          "include": "/(eere|cmei)/(electricvehicles|vehicles)/|/articles/",
+          "limit": 12,
+          "seeds": []
+        },
+        {
+          "topic": "charging",
+          "search": "electric vehicles charging home public level 2",
+          "include": "/(eere|cmei)/(electricvehicles|vehicles)/|/energysaver/",
+          "limit": 8,
+          "seeds": []
+        }
       ]
     },
     {
@@ -20,9 +43,37 @@
       "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
       "policy_statement": "Government information at DOE websites is in the public domain. Public domain information may be freely distributed and copied",
       "queries": [
-        {"topic": "charging", "search": "electric vehicle charging stations", "include": "^https://afdc\\.energy\\.gov/(fuels/electricity|vehicles/|stations)", "limit": 18},
-        {"topic": "navigation", "search": "trip planning route stations map", "include": "^https://afdc\\.energy\\.gov/(stations|fuels/electricity-locations|fuels/electricity-stations)", "limit": 4},
-        {"topic": "climate", "search": "electric vehicle battery temperature cold climate", "include": "^https://afdc\\.energy\\.gov/(vehicles|fuels/electricity)", "limit": 4}
+        {
+          "topic": "climate",
+          "search": "",
+          "seeds": [
+            "https://afdc.energy.gov/vehicles/electric-batteries",
+            "https://afdc.energy.gov/vehicles/electric-maintenance"
+          ],
+          "include": ".",
+          "limit": 2
+        },
+        {
+          "topic": "charging",
+          "search": "electric vehicle charging stations",
+          "include": "^https://afdc\\.energy\\.gov/(fuels/electricity|vehicles/|stations)",
+          "limit": 18,
+          "seeds": []
+        },
+        {
+          "topic": "navigation",
+          "search": "trip planning route stations map",
+          "include": "^https://afdc\\.energy\\.gov/(stations|fuels/electricity-locations|fuels/electricity-stations)",
+          "limit": 4,
+          "seeds": []
+        },
+        {
+          "topic": "charging",
+          "search": "charging connectors level 1 level 2 dc fast charging time",
+          "include": "^https://afdc\\.energy\\.gov/(fuels/electricity|vehicles/)",
+          "limit": 8,
+          "seeds": []
+        }
       ]
     },
     {
@@ -32,12 +83,64 @@
       "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
       "policy_statement": "Information presented on this web site is considered public information and may be distributed or copied",
       "queries": [
-        {"topic": "navigation", "search": "road safety driving tips", "include": "^https://www\\.nhtsa\\.gov/(road-safety|ten-tips|winter-driving|summer|press-releases/consumer|thanksgiving|driving)", "limit": 18},
-        {"topic": "navigation", "search": "distracted driving drowsy speeding work zone", "include": "^https://www\\.nhtsa\\.gov/(road-safety|risky-driving|campaign)", "limit": 10},
-        {"topic": "climate", "search": "heatstroke hot car winter weather vehicle", "include": "^https://www\\.nhtsa\\.gov/(road-safety|winter-driving|campaign|press-releases/consumer|child-safety)", "limit": 10},
-        {"topic": "owner_manual", "search": "tires air bags seat belts keyless ignition", "include": "^https://www\\.nhtsa\\.gov/(vehicle-safety|equipment|seat-belts|car-seat|ratings|recalls|driver-assistance)", "limit": 18},
-        {"topic": "owner_manual", "search": "vehicle maintenance recalls driver assistance technologies backup camera", "include": "^https://www\\.nhtsa\\.gov/(vehicle-safety|equipment|recalls|driver-assistance|technology|vehicle-manufacturers|road-safety/vehicle)", "limit": 14}
+        {
+          "topic": "climate",
+          "search": "",
+          "seeds": [
+            "https://www.nhtsa.gov/winter-driving-tips",
+            "https://www.nhtsa.gov/road-safety/driving-in-severe-weather",
+            "https://www.nhtsa.gov/summer-driving-tips",
+            "https://www.nhtsa.gov/campaign/heatstroke",
+            "https://www.nhtsa.gov/child-safety/you-can-help-prevent-hot-car-deaths",
+            "https://www.nhtsa.gov/press-releases/consumer-advisory-nhtsa-issues-alert-prevent-child-heatstroke-cars"
+          ],
+          "include": ".",
+          "limit": 6
+        },
+        {
+          "topic": "navigation",
+          "search": "road safety driving tips",
+          "include": "^https://www\\.nhtsa\\.gov/(road-safety|ten-tips|winter-driving|summer|press-releases/consumer|thanksgiving|driving)",
+          "limit": 18,
+          "seeds": []
+        },
+        {
+          "topic": "navigation",
+          "search": "distracted driving drowsy speeding work zone",
+          "include": "^https://www\\.nhtsa\\.gov/(road-safety|risky-driving|campaign)",
+          "limit": 10,
+          "seeds": []
+        },
+        {
+          "topic": "owner_manual",
+          "search": "tires air bags seat belts keyless ignition",
+          "include": "^https://www\\.nhtsa\\.gov/(vehicle-safety|equipment|seat-belts|car-seat|ratings|recalls|driver-assistance)",
+          "limit": 18,
+          "seeds": []
+        },
+        {
+          "topic": "owner_manual",
+          "search": "vehicle maintenance recalls driver assistance technologies backup camera",
+          "include": "^https://www\\.nhtsa\\.gov/(vehicle-safety|equipment|recalls|driver-assistance|technology|vehicle-manufacturers|road-safety/vehicle)",
+          "limit": 14,
+          "seeds": []
+        },
+        {
+          "topic": "owner_manual",
+          "search": "child seat installation tire pressure warning light",
+          "include": "^https://www\\.nhtsa\\.gov/(vehicle-safety|equipment|car-seats|seat-belts|driver-assistance|recalls|road-safety/vehicle)",
+          "limit": 8,
+          "seeds": []
+        },
+        {
+          "topic": "navigation",
+          "search": "school bus railroad crossing sharing the road motorcycles pedestrians",
+          "include": "^https://www\\.nhtsa\\.gov/(road-safety|risky-driving|campaign)",
+          "limit": 6,
+          "seeds": []
+        }
       ]
     }
-  ]
+  ],
+  "exclude": "budget|/lm/|/ne/|/ia/|/em/|/ceser/|/policy/|/cmei/buildings|/cmei/femp|announce|invests|funding|biden|grant|fuel-cells|evgrid-assist|permitting|conversions|natural-gas|biodiesel|electric-emissions-sources|ev-readiness|/vehicle-manufacturers$|/fotw-"
 }

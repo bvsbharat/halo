@@ -25,11 +25,12 @@ from pathlib import Path
 import modal
 
 HERE = Path(__file__).resolve()
-WT = HERE.parents[3]
+# The container imports this file from /root, where the checkout path does not exist.
+WT = HERE.parents[3] if modal.is_local() else Path("/workspace")
 APP = modal.App("speakllm-v2")
 MNT = "/mnt/speakllm"
 BASE_MODEL = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
-V1_ADAPTER = "BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA"
+V1_ADAPTER = "BharatBvs/SpeakLLM-3-8B-Instruct"
 RECIPE = "competition/speakllm/recipes/sft-ministral3-8b-lora-v2.yaml"
 V2_OUTPUT = f"{MNT}/checkpoints/speakllm-v2"
 SETS = ("eval_860", "eval_incar")
@@ -104,13 +105,25 @@ def _record(fn: str, args: dict, start: float, extra: dict | None = None) -> Non
 
 @APP.function(image=image, volumes={MNT: volume}, secrets=[hf_secret], timeout=3600, cpu=4, memory=16384)
 def prefetch() -> dict:
+    import os
+
     from huggingface_hub import HfApi, snapshot_download
+
+    def retry(call, *args, **kwargs):
+        for attempt in range(6):
+            try:
+                return call(*args, **kwargs)
+            except Exception as error:  # noqa: BLE001 - the Hub answers 429 under load; back off and retry
+                print(f"attempt {attempt + 1}: {error!r}", flush=True)
+                time.sleep(30 * (attempt + 1))
+        return call(*args, **kwargs)
 
     start = time.time()
     _setup()
-    snapshot_download(BASE_MODEL)
-    v1 = HfApi().model_info(V1_ADAPTER)
-    snapshot_download(V1_ADAPTER, local_dir=f"{MNT}/adapters/v1", revision=v1.sha)
+    print("HF token present:", bool(os.environ.get("HF_TOKEN")), flush=True)
+    retry(snapshot_download, BASE_MODEL)
+    v1 = retry(HfApi().model_info, V1_ADAPTER)
+    retry(snapshot_download, V1_ADAPTER, local_dir=f"{MNT}/adapters/v1", revision=v1.sha)
     info = {"base": BASE_MODEL, "v1_adapter": V1_ADAPTER, "v1_revision": v1.sha}
     Path(MNT, "results", "modal", "prefetch.json").write_text(json.dumps(info) + "\n", encoding="utf-8")
     _record("prefetch", {}, start, info)
@@ -132,7 +145,11 @@ def train() -> int:
     with log.open("w", encoding="utf-8") as handle:
         handle.write(f"# gpu: {gpu}\n# command: {command}\n")
         handle.flush()
-        process = subprocess.Popen(shlex.split(command), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        # The base model is on the volume (prefetch); offline mode keeps the rate-limited Hub out of the run.
+        env = {**os.environ, "HF_HUB_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1"}
+        process = subprocess.Popen(
+            shlex.split(command), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env
+        )
         last = time.time()
         for line in process.stdout:
             print(line, end="", flush=True)
@@ -164,6 +181,7 @@ def _adapter_dir(tag: str) -> str | None:
 @APP.function(image=image, gpu="H100!", volumes={MNT: volume}, secrets=[hf_secret], timeout=2 * 3600, memory=65536)
 def predict(tag: str, seed: int, limit: int = 0) -> dict:
     """Greedy completions for both eval sets with one model load, then evaluate.py on each."""
+    import os
     import random
     import subprocess
     import sys
@@ -173,6 +191,7 @@ def predict(tag: str, seed: int, limit: int = 0) -> dict:
     start = time.time()
     _setup()
     volume.reload()
+    os.environ["HF_HUB_OFFLINE"] = "1"  # base and v1 come from the volume; the Hub account is rate-limited
     sys.path.insert(0, "/workspace/competition/speakllm/scripts")
     sys.path.insert(0, "/workspace/competition/speakllm")
     import predict as speak_predict

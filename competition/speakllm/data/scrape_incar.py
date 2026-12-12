@@ -155,6 +155,7 @@ def approve_sites(config: dict, key: str, cache: Path) -> list[dict]:
 
 def collect(config: dict, approved: set[str], key: str, cache: Path) -> tuple[list[dict], dict]:
     sites = sorted(approved)
+    exclude = re.compile(config["exclude"]) if config.get("exclude") else None
     pages: list[dict] = []
     seen: set[str] = set()
     dropped: dict[str, int] = {}
@@ -164,14 +165,18 @@ def collect(config: dict, approved: set[str], key: str, cache: Path) -> tuple[li
         for query in entry["queries"]:
             include = re.compile(query["include"])
             candidates = [url.split("#")[0].rstrip("/") for url in query.get("seeds", [])]
-            candidates += [
-                url.split("#")[0].rstrip("/") for url in site_map(entry["site"], query["search"], key, cache)
-            ]
+            if query.get("search"):
+                candidates += [
+                    url.split("#")[0].rstrip("/") for url in site_map(entry["site"], query["search"], key, cache)
+                ]
             kept = 0
             for url in candidates:
                 if kept >= query["limit"]:
                     break
                 if url in seen or not include.search(url) or _SKIP_URL.search(url):
+                    continue
+                if exclude is not None and exclude.search(url):
+                    dropped["off_topic"] = dropped.get("off_topic", 0) + 1
                     continue
                 seen.add(url)
                 record = scrape(url, key, cache)

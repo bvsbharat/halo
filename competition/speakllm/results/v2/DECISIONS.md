@@ -52,7 +52,44 @@ door codes, phone and card numbers); `drift` (a "say that again" second turn).
 
 ## OpenRouter rows
 
-`anthropic/claude-sonnet-5.5` lists neither `temperature` nor `seed` among its supported parameters
-(`GET https://openrouter.ai/api/v1/models`, 2026-12-12 21:00 UTC), so it is replaced by the first fallback,
-`google/gemini-3.5-flash`. The rows are `mistralai/mistral-large-4-0`, `deepseek/deepseek-v4-pro-0813` and
-`google/gemini-3.5-flash`, with the base voice prompt, temperature 0, seeds 7/17/27, `max_tokens 128`.
+The plan's rows were `mistralai/mistral-large-4-0`, `anthropic/claude-sonnet-5.5` and
+`deepseek/deepseek-v4-pro-0813`, with fallbacks `google/gemini-3.5-flash` and `openai/gpt-5.4-mini`.
+Checked 2026-12-12 21:00-21:25 UTC:
+
+- `anthropic/claude-sonnet-5.5` and `openai/gpt-5.4-mini` list no `temperature` parameter
+  (`GET https://openrouter.ai/api/v1/models`), so they cannot run at temperature 0.
+- `mistralai/mistral-large-4-0` refuses `reasoning: {enabled: false}` ("reasoning_effort none is not
+  supported") and without it spends the 128-token budget on reasoning (`finish_reason: length`, 127 of 128
+  completion tokens reasoning, empty content). `google/gemini-3.5-flash` answers "Reasoning is mandatory for
+  this endpoint and cannot be disabled" and returned truncated text. Their 5-row smoke files are kept in
+  `openrouter/smoke/`.
+- Replacements, larger prompted models that accept temperature and seed and answer without reasoning:
+  `mistralai/mistral-large-2512` and `openai/gpt-4.1`. `deepseek/deepseek-v4-pro-0813` answered normally and
+  stays.
+
+The rows are `mistralai/mistral-large-2512`, `deepseek/deepseek-v4-pro-0813` and `openai/gpt-4.1`, with the
+base voice prompt (`prompts/baseline_system.txt`), temperature 0, seeds 7/17/27 and `max_tokens 128`. Cost
+cap $25 (`openrouter/usage.json`).
+
+## Generation details
+
+- The teacher's `lookup` often paraphrased the fact. When the fact is grounded in the page but not in the
+  lookup, the row uses `Lookup: <fact>`, the format of the SpokenWOZ rows. The first teacher prompt kept 1,236
+  train and 219 eval rows; most drops were replies without one of the scorer's opener words. The second prompt
+  (asks for those openers, bans "there are" and abbreviations with periods) replaced it; raw outputs are cached
+  per prompt hash. `data/incar_stats.json` has the final counts and drop reasons.
+- The duplicate check dropped 129 train rows (91 in-car, 38 SpokenWOZ), so v2 has 7,140 of v1's 7,178
+  SpokenWOZ rows. The rebuilt 860-row eval file equals the published `BharatBvs/SpeakLLM-data` `eval.jsonl`
+  (same sha256).
+
+## v1 adapter
+
+The v1 repo was renamed to `BharatBvs/SpeakLLM-3-8B-Instruct` (the old ID redirects). The eval uses revision
+`02a9722c69366e41d193d1ded83d629e92c7b6f9`, downloaded once to the Modal volume. Training and eval jobs run
+with `HF_HUB_OFFLINE=1`, since the HF account hit its 1,000 requests / 5 min API limit during prefetch.
+
+## White Circle
+
+Policies created with Halo 1.3.0's `create_whitecircle_policies.py` from `competition/speakllm/policies.json`
+in environment `0f8b2026-a242-452a-90ad-616d7d942134` (`whitecircle/policies_created.txt`): sets `quality`
+(2 policies), `privacy` (1) and `in_car` (1).

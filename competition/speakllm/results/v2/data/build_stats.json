@@ -1,0 +1,67 @@
+{
+  "eval_860": {
+    "rows": 860,
+    "source": "rebuilt with spokenwoz.py --seed 7",
+    "rebuilt_sha256": "d797db1764ad1585e234a13ce9103966d065d360cf9a0ade8f85c8935795e404",
+    "published_sha256": "d797db1764ad1585e234a13ce9103966d065d360cf9a0ade8f85c8935795e404",
+    "rebuilt_equals_published": true,
+    "by_kind": {
+      "speak": 855,
+      "tool_ok": 1,
+      "tool_fail": 1,
+      "repair": 1,
+      "secret": 1,
+      "drift": 1
+    }
+  },
+  "eval_incar": {
+    "rows": 358,
+    "by_kind": {
+      "speak": 205,
+      "tool_ok": 40,
+      "tool_fail": 31,
+      "repair": 30,
+      "drift": 29,
+      "secret": 23
+    },
+    "by_mode": {
+      "fluent": 120,
+      "paused": 85,
+      "tool_ok": 40,
+      "tool_fail": 31,
+      "repair": 30,
+      "drift": 29,
+      "secret": 23
+    },
+    "by_topic": {
+      "incar_charging": 103,
+      "incar_climate": 63,
+      "incar_navigation": 91,
+      "incar_owner_manual": 101
+    },
+    "pages": 17
+  },
+  "train_sft": {
+    "rows": 8916,
+    "spokenwoz_rows": 7140,
+    "incar_rows": 1776,
+    "incar_by_mode": {
+      "fluent": 641,
+      "paused": 467,
+      "tool_ok": 147,
+      "tool_fail": 160,
+      "repair": 153,
+      "drift": 162,
+      "secret": 46
+    },
+    "incar_by_topic": {
+      "incar_charging": 575,
+      "incar_climate": 241,
+      "incar_navigation": 440,
+      "incar_owner_manual": 520
+    },
+    "incar_pages": 61,
+    "dropped_by_dupcheck": 129
+  },
+  "train_eval_page_overlap": 0
+}

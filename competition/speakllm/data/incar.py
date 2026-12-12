@@ -11,6 +11,7 @@ from scrape_incar.py; a page feeds train or eval, never both. Stdlib only.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -60,10 +61,11 @@ in the car.
 
 Reply rules (every reply):
 - 4 to 32 words, one or two sentences, ending with . or ? or !. One line. Contractions.
-- It must contain one of these words: it's, that's, you're, i'll, i'm, don't, can't, couldn't, won't,
-  yeah, sorry, okay, yes, sure, alright, there's, we're, let's.
-- No markdown, no lists, no brackets, no asterisks, no "certainly", "absolutely", "of course", "here is",
-  "here are", "i'd be happy", "as an ai". No "uh" or "erm" in replies.
+- Start every reply with one of these words: Yeah, Okay, Sure, Alright, It's, That's, There's, You're,
+  Sorry, I'm, I'll (a tool_ok reply may start "Okay, I sent ..." or "Sure, I called ...").
+- Never write "there are", "here is", "here are", "certainly", "absolutely", "of course", "i'd be happy"
+  or "as an ai". No markdown, no lists, no brackets, no hashtags, no asterisks. No "uh" or "erm".
+- No abbreviations with periods (write "am", "pm", "US"): every period ends a sentence.
 - No brand or company names. Never mention any carmaker.
 - Safe while driving: never tell the driver to read, type, watch, or look away from the road.
 
@@ -97,6 +99,9 @@ PAGE TITLE: {{title}}
 PAGE:
 {{text}}
 """
+
+
+PROMPT_ID = hashlib.sha1(TEACHER.encode("utf-8")).hexdigest()[:8]
 
 
 def _chunks(text: str, n: int) -> list[str]:
@@ -174,8 +179,10 @@ def build_row(item: dict, page: dict, page_norm: str) -> tuple[dict | None, str]
     tool = "none"
     if mode in ("fluent", "paused", "drift"):
         fact, lookup = _text(item, "fact"), _text(item, "lookup")
+        if not fact:
+            return None, "missing_field"
         if not _has(lookup, fact):
-            return None, "fact_not_in_lookup"
+            lookup = fact  # the SpokenWOZ rows' format: "Lookup: <fact>"
         if normalize(fact) not in page_norm:
             return None, "ungrounded_fact"
         if mode == "paused" and BREAK not in reply:
@@ -291,7 +298,7 @@ def generate(model: str, workers: int) -> None:
 
     def run(task: tuple[dict, int, str]) -> dict:
         page, call, chunk = task
-        path = RAW / f"{page['sha1']}-{call}.json"
+        path = RAW / f"{page['sha1']}-{call}-{PROMPT_ID}.json"
         if path.exists():
             cached = json.loads(path.read_text(encoding="utf-8"))
             if cached.get("content"):
