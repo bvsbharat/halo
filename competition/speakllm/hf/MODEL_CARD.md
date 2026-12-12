@@ -37,7 +37,7 @@ model-index:
             name: Baseline (prompt-only)
 ---
 
-# SpeakLLM, a Ministral 3 8B voice agent model
+# SpeakLLM
 
 SpeakLLM is a language model for voice agents. It hears a speech-to-text transcript of a person talking
 and answers the way a person on a phone call would: one short spoken line that keeps the fact the caller
