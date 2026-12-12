@@ -74,3 +74,7 @@ LoRA hits the language-model layers only. Packing stays off. Halo's published fu
 ## What this does not include
 
 No audio is trained. The model never hears a waveform. No TTS-to-STT round trip has been measured. PhoneLLM's weights and PhoneBench are not used. The rule it contributes is that a claimed action needs a successful tool result. The long prompt used as the baseline follows [How to Make Voice Agents Sound Human](https://bvsbharat.com/posts/2026/prompting-voice-agents-realistic-speech).
+
+## Live demo on Modal
+
+For judges without HF PRO on the Space, deploy the Gradio app on Modal (L4): see [modal/README.md](modal/README.md).
