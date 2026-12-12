@@ -22,7 +22,7 @@ base_model: mistralai/Ministral-3-8B-Instruct-2512-BF16
 
 <p align="center">
   <a href="https://huggingface.co/spaces/BharatBvs/SpeakLLM"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space-yellow" alt="HF Space"></a>
-  <a href="https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-LoRA-blue" alt="HF Model"></a>
+  <a href="https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-LoRA-blue" alt="HF Model"></a>
   <a href="competition/speakllm/SPEC.md"><img src="https://img.shields.io/badge/Spec-SpeakLLM-green" alt="Spec"></a>
   <img src="https://img.shields.io/badge/task__success-0.331%20to%200.993-brightgreen" alt="task_success">
 </p>
@@ -42,7 +42,7 @@ Temperature 0, `max_new_tokens` 128. Measured score is SFT-only.
 ## Model
 
 - **Base:** [`mistralai/Ministral-3-8B-Instruct-2512-BF16`](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16)
-- **Adapter:** [`BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA`](https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA)
+- **Adapter:** [`BharatBvs/SpeakLLM-3-8B-Instruct`](https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct)
 - **Type:** PEFT LoRA on language-model layers (Halo recipe)
 - **License:** CC BY-NC 4.0 (SpokenWOZ-derived speak rows)
 - **Card:** [`competition/speakllm/hf/MODEL_CARD.md`](competition/speakllm/hf/MODEL_CARD.md)
@@ -69,7 +69,7 @@ from peft import PeftModel
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
 BASE = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
-ADAPTER = "BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA"
+ADAPTER = "BharatBvs/SpeakLLM-3-8B-Instruct"
 SYSTEM = (
     "You hear a speech-to-text transcript and you answer out loud in one short turn. "
     'Use at most one filler, written exactly as: um <break time="300ms"/> so. '
@@ -158,7 +158,7 @@ Set Space hardware to a GPU for live inference. Env overrides:
 | Variable | Default |
 |---|---|
 | `SPEAKLLM_BASE` | `mistralai/Ministral-3-8B-Instruct-2512-BF16` |
-| `SPEAKLLM_ADAPTER` | `BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA` |
+| `SPEAKLLM_ADAPTER` | `BharatBvs/SpeakLLM-3-8B-Instruct` |
 
 ## Upload adapter weights
 
@@ -166,7 +166,7 @@ When the training box is up:
 
 ```bash
 # on the GPU host, after SFT
-huggingface-cli upload BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA \
+huggingface-cli upload BharatBvs/SpeakLLM-3-8B-Instruct \
   /path/to/adapter-sft/checkpoint-880 \
   --repo-type model
 ```

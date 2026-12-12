@@ -14,7 +14,7 @@ import modal
 
 APP_NAME = "speakllm-ministral-demo"
 BASE_MODEL = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
-ADAPTER_ID = "BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA"
+ADAPTER_ID = "BharatBvs/SpeakLLM-3-8B-Instruct"
 
 image = (
     modal.Image.debian_slim(python_version="3.12")

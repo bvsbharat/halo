@@ -18,4 +18,4 @@ tags:
 Static writeup Space for the White Circle Halo Competition (`ft-mistral`).
 
 Open `index.html` for the benchmark page. Model card:
-https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA
+https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct

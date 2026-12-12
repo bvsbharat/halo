@@ -20,7 +20,7 @@ MODEL_CARD = ROOT / "MODEL_CARD.md"
 STATIC_README = ROOT / "space-static" / "README.md"
 
 USER = "BharatBvs"
-MODEL_REPO = f"{USER}/SpeakLLM-Ministral-3-8B-Instruct-LoRA"
+MODEL_REPO = f"{USER}/SpeakLLM-3-8B-Instruct"
 SPACE_REPO = f"{USER}/SpeakLLM"
 
 

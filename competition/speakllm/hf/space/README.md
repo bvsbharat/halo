@@ -11,7 +11,7 @@ license: cc-by-nc-4.0
 short_description: Voice-agent LoRA demo for Ministral 3 8B
 models:
   - mistralai/Ministral-3-8B-Instruct-2512-BF16
-  - BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA
+  - BharatBvs/SpeakLLM-3-8B-Instruct
 tags:
   - speakllm
   - voice-agent
@@ -26,7 +26,7 @@ Try the SpeakLLM voice-agent LoRA on Ministral 3 8B Instruct.
 - **Track:** Halo Competition `ft-mistral`
 - **Measured:** baseline `task_success` 0.331395 → adapter 0.993023 (n=860, RTX 6000 PRO)
 - **Team lead:** @bvsbharat
-- **Model card:** https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA
+- **Model card:** https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct
 - **Code:** https://github.com/bvsbharat/halo/tree/work/competition/speakllm
 
 This Space is for the White Circle Halo Competition.

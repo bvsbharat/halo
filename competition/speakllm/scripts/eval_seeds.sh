@@ -9,7 +9,7 @@ ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 cd "$ROOT"
 MODE="${1:?baseline or adapter}"
 MODEL="${MODEL:-mistralai/Ministral-3-8B-Instruct-2512-BF16}"
-ADAPTER="${ADAPTER:-BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA}"
+ADAPTER="${ADAPTER:-BharatBvs/SpeakLLM-3-8B-Instruct}"
 OUTDIR="${OUTDIR:-/tmp/speakllm-preds}"
 # BharatBvs/SpeakLLM-data, pinned to the revision that holds the 860-row eval.jsonl.
 EVAL_REVISION="ef7eb312a8ac5ab0014faa567aed6ef25f6f47d7"

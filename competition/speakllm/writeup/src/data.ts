@@ -129,7 +129,7 @@ export const limits = [
 ]
 
 export const deploy = {
-  model: "https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA",
+  model: "https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct",
   space: "https://huggingface.co/spaces/BharatBvs/SpeakLLM",
   dataset: "https://huggingface.co/datasets/BharatBvs/SpeakLLM-data",
   modal: "https://bbvsbharat--speakllm-ministral-demo-gradio-ui.us-east.modal.run",

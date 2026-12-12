@@ -5,7 +5,7 @@ Gradio UI for **Ministral 3 8B + SpeakLLM LoRA**, on an **L4** GPU (24 GB — en
 Weights load from Hugging Face:
 
 - Base: `mistralai/Ministral-3-8B-Instruct-2512-BF16`
-- Adapter: `BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA`
+- Adapter: `BharatBvs/SpeakLLM-3-8B-Instruct`
 
 ## One-time setup
 

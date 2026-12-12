@@ -32,7 +32,7 @@ case still fails on the adapter. The CPU smoke scores gold replies only and is n
 result. Training log, eval logs and the six prediction files are in
 `competition/speakllm/results/v1/`; `evaluate.py` rescores each file to the same value.
 Writeup Space: https://huggingface.co/spaces/BharatBvs/SpeakLLM · adapter:
-https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA · data (train and
+https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct · data (train and
 held-out eval, CC BY-NC 4.0): https://huggingface.co/datasets/BharatBvs/SpeakLLM-data
 
 ## How to reproduce
@@ -42,7 +42,7 @@ bash competition/speakllm/scripts/smoke_generate.sh data/speakllm-smoke
 # Inside the Halo image, one GPU. Train:
 bash competition/speakllm/scripts/train_sft.sh
 # Score: download eval.jsonl from the dataset, generate, and score seeds 7/17/27
-ADAPTER=BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA bash competition/speakllm/scripts/eval_seeds.sh adapter
+ADAPTER=BharatBvs/SpeakLLM-3-8B-Instruct bash competition/speakllm/scripts/eval_seeds.sh adapter
 bash competition/speakllm/scripts/eval_seeds.sh baseline
 ```
 
@@ -61,7 +61,7 @@ The smoke is CPU-only and scores the gold replies. Training is the LoRA recipe o
 
 - **Modal** (workspace `bbvsbharat`): deployed app `speakllm-ministral-demo` for a public
   Gradio inference demo on an L4 GPU (base `mistralai/Ministral-3-8B-Instruct-2512-BF16`
-  plus adapter `BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA`). Halo SFT training is
+  plus adapter `BharatBvs/SpeakLLM-3-8B-Instruct`). Halo SFT training is
   not on Modal. Live UI:
   https://bbvsbharat--speakllm-ministral-demo-gradio-ui.us-east.modal.run · deploy dashboard:
   https://modal.com/apps/bbvsbharat/main/deployed/speakllm-ministral-demo

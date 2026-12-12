@@ -17,7 +17,7 @@ datasets:
   - ssz1111/SpokenWOZ-Train-Text
 pipeline_tag: text-generation
 model-index:
-  - name: SpeakLLM-Ministral-3-8B-Instruct-LoRA
+  - name: SpeakLLM-3-8B-Instruct
     results:
       - task:
           type: text-generation
@@ -37,7 +37,7 @@ model-index:
             name: Baseline (prompt-only)
 ---
 
-# SpeakLLM
+# SpeakLLM-3-8B-Instruct
 
 SpeakLLM is a language model for voice agents. It hears a speech-to-text transcript of a person talking
 and answers the way a person on a phone call would: one short spoken line that keeps the fact the caller
@@ -165,7 +165,7 @@ from peft import PeftModel
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
 BASE = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
-ADAPTER = "BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA"
+ADAPTER = "BharatBvs/SpeakLLM-3-8B-Instruct"
 
 SYSTEM = (
     "You hear a speech-to-text transcript and you answer out loud in one short turn. "

@@ -14,7 +14,7 @@ BASE_MODEL = os.environ.get(
 )
 ADAPTER_ID = os.environ.get(
     "SPEAKLLM_ADAPTER",
-    "BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA",
+    "BharatBvs/SpeakLLM-3-8B-Instruct",
 )
 
 TRAIN_SYSTEM = (

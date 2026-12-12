@@ -33,7 +33,7 @@ configs:
 
 Training and held-out eval data for **SpeakLLM**, made for the **White Circle Halo Competition**
 (track `ft-mistral`). The adapter
-[`BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA`](https://huggingface.co/BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA)
+[`BharatBvs/SpeakLLM-3-8B-Instruct`](https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct)
 was trained on `train_sft.jsonl` with [Halo](https://github.com/whitecircle/halo) LoRA SFT, on top of
 `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 

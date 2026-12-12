@@ -113,14 +113,14 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "BharatBvs/SpeakLLM-3-8B-Instruct"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/speakllm/recipes/sft-ministral3-8b-lora.yaml"            # path of the Halo config you trained with
   command: "bash competition/speakllm/scripts/train_sft.sh"           # the training command you ran. Its seed goes in result.seed.
   dataset: "https://huggingface.co/datasets/BharatBvs/SpeakLLM-data"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/speakllm/data/spokenwoz.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "ADAPTER=BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA bash competition/speakllm/scripts/eval_seeds.sh adapter"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "ADAPTER=BharatBvs/SpeakLLM-3-8B-Instruct bash competition/speakllm/scripts/eval_seeds.sh adapter"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "https://huggingface.co/datasets/BharatBvs/SpeakLLM-data/resolve/ef7eb312a8ac5ab0014faa567aed6ef25f6f47d7/eval.jsonl"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
