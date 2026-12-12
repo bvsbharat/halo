@@ -49,6 +49,15 @@ This repository holds the LoRA adapter for
 trained with [Halo](https://github.com/whitecircle/halo) for the **White Circle Halo Competition**
 (track `ft-mistral`).
 
+Thanks to the teams whose work and platforms made this model:
+
+- [Mistral AI](https://mistral.ai) for the base model, Ministral 3 8B Instruct.
+- [White Circle](https://whitecircle.com) for [Halo](https://github.com/whitecircle/halo), which ran the LoRA SFT, and for running the competition.
+- [AWS](https://aws.amazon.com) for the GPU that trained and scored this adapter, one EC2 `g7e.2xlarge` with an RTX PRO 6000.
+- [Modal](https://modal.com) for the live demo, served on an L4 GPU.
+- [Hugging Face](https://huggingface.co) for hosting the model, the dataset and the writeup.
+- The [SpokenWOZ](https://arxiv.org/abs/2305.13040) authors (Si et al., NeurIPS 2023) for the recorded phone calls the model learned to speak from.
+
 ## The problem
 
 Almost every instruction model is trained for chat. Its training data is written text: answers that are
