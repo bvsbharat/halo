@@ -48,21 +48,6 @@ This repository holds the LoRA adapter for
 [`mistralai/Ministral-3-8B-Instruct-2512-BF16`](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16),
 trained with [Halo](https://github.com/whitecircle/halo) for the **White Circle Halo Competition**.
 
-Thanks to the teams whose work and platforms made this model:
-
-- [Mistral AI](https://mistral.ai) for the base model, Ministral 3 8B Instruct.
-- [White Circle](https://whitecircle.com) for [Halo](https://github.com/whitecircle/halo), which ran the LoRA SFT, and for running the competition.
-- [Modal](https://modal.com) for the GPUs behind the live demo.
-- [AWS](https://aws.amazon.com) for the GPU that trained and scored this adapter, one EC2 `g7e.2xlarge` with an RTX PRO 6000.
-- [Hugging Face](https://huggingface.co) for hosting the model, the dataset and the writeup.
-- [OpenAI](https://openai.com) for the credits behind the coding work.
-- The [SpokenWOZ](https://arxiv.org/abs/2305.13040) authors (Si et al., NeurIPS 2023) for the recorded phone calls the model learned to speak from.
-
-### Competition tracks
-
-- Best Mistral post-training
-- Best use of Modal
-
 ## The problem
 
 Almost every instruction model is trained for chat. Its training data is written text: answers that are
@@ -278,3 +263,20 @@ The results, the metric and the decode settings are under Results above. Rescore
 ```
 
 SpokenWOZ: Si et al., NeurIPS 2023, https://arxiv.org/abs/2305.13040
+
+## Acknowledgments
+
+Thanks to the teams whose work and platforms made this model:
+
+- [Mistral AI](https://mistral.ai) for the base model, Ministral 3 8B Instruct.
+- [White Circle](https://whitecircle.com) for [Halo](https://github.com/whitecircle/halo), which ran the LoRA SFT, and for running the competition.
+- [Modal](https://modal.com) for the GPUs behind the live demo.
+- [AWS](https://aws.amazon.com) for the GPU that trained and scored this adapter, one EC2 `g7e.2xlarge` with an RTX PRO 6000.
+- [Hugging Face](https://huggingface.co) for hosting the model, the dataset and the writeup.
+- [OpenAI](https://openai.com) for the credits behind the coding work.
+- The [SpokenWOZ](https://arxiv.org/abs/2305.13040) authors (Si et al., NeurIPS 2023) for the recorded phone calls the model learned to speak from.
+
+### Competition tracks
+
+- Best Mistral post-training
+- Best use of Modal
