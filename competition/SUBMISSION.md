@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`
 - Category (optimization tracks): n/a
 - Reference row (optimization tracks): n/a
-- Best-use tracks: none yet
+- Best-use tracks: `modal`
 - Team lead: `@bvsbharat`
 - Branch of the public fork that holds the final code: `work`
 
@@ -52,11 +52,19 @@ The smoke is CPU-only. Training is the LoRA recipe on 1× `RTX 6000 PRO`.
 - SpokenWOZ, Si et al., NeurIPS 2023. Spoken turns and word times. CC BY-NC 4.0. Audio is not used.
 - PhoneLLM's say/do rule only. Their weights and PhoneBench are not used.
 
+## Platforms used
+
+- **Modal** (workspace `bbvsbharat`): deployed app `speakllm-ministral-demo` for a public
+  Gradio inference demo on an L4 GPU (base `mistralai/Ministral-3-8B-Instruct-2512-BF16`
+  plus adapter `BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA`). Halo SFT training is
+  not on Modal. Live UI:
+  https://bbvsbharat--speakllm-ministral-demo-gradio-ui.us-east.modal.run · deploy dashboard:
+  https://modal.com/apps/bbvsbharat/main/deployed/speakllm-ministral-demo
+
 ## Limits
 
 No audio training and no TTS-to-STT round trip yet. SpokenWOZ rows are CC BY-NC 4.0. One-GPU LoRA memory is unmeasured.
-Halo's published full fine-tune of this checkpoint used 8× H200. Partner platforms are
-unused. Stage 2 starts from the base checkpoint until the SFT adapter load is confirmed
+Halo's published full fine-tune of this checkpoint used 8× H200. Stage 2 starts from the base checkpoint until the SFT adapter load is confirmed
 on the first GPU launch.
 
 ## Acknowledgment
