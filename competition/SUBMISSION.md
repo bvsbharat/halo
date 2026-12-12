@@ -33,7 +33,7 @@ result. Training log, eval logs and the six prediction files are in
 `competition/speakllm/results/v1/`; `evaluate.py` rescores each file to the same value.
 Writeup Space: https://huggingface.co/spaces/BharatBvs/SpeakLLM · adapter:
 https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct · data (train and
-held-out eval, CC BY-NC 4.0): https://huggingface.co/datasets/BharatBvs/SpeakLLM-data
+held-out eval, CC BY-NC 4.0): https://huggingface.co/datasets/BharatBvs/SpeakLLM-data · X post: https://x.com/bvsbharat/status/2131891052025966702
 
 ## How to reproduce
 
