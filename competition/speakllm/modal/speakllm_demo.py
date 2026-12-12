@@ -19,15 +19,26 @@ ADAPTER_ID = "BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA"
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install(
-        "torch==2.5.1",
-        "transformers>=4.51.0",
+        "transformers>=4.51.0,<5.28",
         "peft>=0.14.0",
         "accelerate>=1.4.0",
         "safetensors",
         "sentencepiece",
         "protobuf",
-        "gradio>=5.0.0",
+        "gradio>=5.0.0,<6",
+        "mistral-common>=1.5.0",
+    )
+    # Install CUDA torch last so nothing replaces it with a CPU wheel.
+    # PixtralProcessor (Ministral 3) needs torch>=2.6 + torchvision.
+    .pip_install(
+        "torch==2.6.0",
+        "torchvision==0.21.0",
         extra_index_url="https://download.pytorch.org/whl/cu124",
+    )
+    .run_commands(
+        "python -c \"import torch, torchvision; "
+        "assert torch.__version__.startswith('2.6'), torch.__version__; "
+        "print('torch', torch.__version__, 'tv', torchvision.__version__)\""
     )
     .env(
         {
@@ -122,6 +133,7 @@ def gradio_ui() -> None:
                 return "score 0 · missing fact"
         return "score 1 · spoken shape looks ok (demo checker)"
 
+    print(f"torch={torch.__version__} cuda={torch.cuda.is_available()}", flush=True)
     print(f"Loading processor from {BASE_MODEL}...", flush=True)
     processor = AutoProcessor.from_pretrained(BASE_MODEL)
     print(f"Loading base model {BASE_MODEL}...", flush=True)

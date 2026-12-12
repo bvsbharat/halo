@@ -1,6 +1,6 @@
 # SpeakLLM on Modal (live demo)
 
-Gradio UI for **Ministral 3 8B + SpeakLLM LoRA**, on an **L4** GPU (24 GB — enough for bf16 8B + adapter).
+Gradio UI for **Ministral 3 8B + SpeakLLM LoRA**, on an **L4** GPU (24 GB — enough for bf16 8B + adapter). Image pins **torch 2.6 + torchvision** (PixtralProcessor refuses older torch).
 
 Weights load from Hugging Face:
 
