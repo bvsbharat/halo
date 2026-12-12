@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`
 - Category (optimization tracks): n/a
 - Reference row (optimization tracks): n/a
-- Best-use tracks: `modal`
+- Best-use tracks: `modal`, `nebius`, `firecrawl`, `white-circle`, `openrouter`
 - Team lead: `@bvsbharat`
 - Branch of the public fork that holds the final code: `work`
 
@@ -34,6 +34,30 @@ result. Training log, eval logs and the six prediction files are in
 Writeup Space: https://huggingface.co/spaces/BharatBvs/SpeakLLM · adapter:
 https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct · data (train and
 held-out eval, CC BY-NC 4.0): https://huggingface.co/datasets/BharatBvs/SpeakLLM-data · X post: https://x.com/bvsbharat/status/2131891052025966702
+
+## v2, measured but not judged
+
+v2 adds in-car assistant dialogues (EV charging, navigation, climate, owner-manual questions):
+Firecrawl scraped public-domain U.S. government pages, and `nebius: zai-org/GLM-5.3-Flash` wrote
+1,776 training rows from them, mixed with 7,140 SpokenWOZ rows. A fresh in-car eval set of 358
+rows comes from 17 held-out pages. The near-duplicate check compares prompts (equal after
+normalizing, or character 5-gram Jaccard >= 0.8); it dropped 129 train rows and leaves 0 pairs
+against either eval set. Halo LoRA SFT ran on one Modal H100. All rows below ran on Modal H100,
+greedy, seeds 7/17/27; flag rate = replies flagged by a White Circle policy.
+
+| Set | base | v1 | v2 |
+|---|---|---|---|
+| eval_860 task_success | 0.332558 | 0.993023 | 0.986047 |
+| eval_860 flag rate | 0.0620 | 0.1814 | 0.1698 |
+| eval_incar task_success | 0.195531 | 0.642458 | 0.921788 |
+| eval_incar flag rate | 0.0307 | 0.1899 | 0.0028 |
+
+OpenRouter rows with the base voice prompt, task_success on eval_860 / eval_incar:
+deepseek/deepseek-v4-pro-0813 0.6167 / 0.3259, mistralai/mistral-large-2512 0.4446 / 0.1443,
+qwen/qwen3-235b-a22b-2507 0.3124 / 0.2197. v1 stays the judged result because v2 scores below
+0.993023 on eval_860. Logs and predictions: `competition/speakllm/results/v2/`. Adapter:
+https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct-v2 · data:
+https://huggingface.co/datasets/BharatBvs/SpeakLLM-v2-data
 
 ## How to reproduce
 
@@ -61,14 +85,22 @@ The smoke is CPU-only and scores the gold replies. Training is the LoRA recipe o
 
 - **Modal** (workspace `bbvsbharat`): deployed app `speakllm-ministral-demo` for a public
   Gradio inference demo on an L4 GPU (base `mistralai/Ministral-3-8B-Instruct-2512-BF16`
-  plus adapter `BharatBvs/SpeakLLM-3-8B-Instruct`). Halo SFT training is
-  not on Modal. Live UI:
+  plus adapter `BharatBvs/SpeakLLM-3-8B-Instruct`), and the v2 Halo LoRA SFT run and the
+  3-seed evals of base, v1 and v2, about 3.08 H100 hours (roughly $12-15). The judged v1
+  adapter was trained on AWS. Live UI:
   https://bbvsbharat--speakllm-ministral-demo-gradio-ui.us-east.modal.run · deploy dashboard:
   https://modal.com/apps/bbvsbharat/main/deployed/speakllm-ministral-demo
+- **Nebius Token Factory**: `zai-org/GLM-5.3-Flash` wrote the v2 in-car dialogues, 217 calls,
+  319,402 prompt and 239,141 completion tokens.
+- **Firecrawl**: scraped 78 public-domain pages from energy.gov, afdc.energy.gov and nhtsa.gov
+  plus their policy pages, about 160 credits.
+- **White Circle**: 4 policies from `competition/speakllm/policies.json`, then 7,308 scoring
+  rows judged for the flag rate of base, v1, v2 and three OpenRouter models.
+- **OpenRouter**: three larger prompted models answered both eval sets, 3 seeds each, $1.66.
 
 ## Limits
 
-No audio training and no TTS-to-STT round trip yet. SpokenWOZ rows are CC BY-NC 4.0. One-GPU LoRA memory is unmeasured.
+No audio training and no TTS-to-STT round trip yet. v2 regresses on eval_860 (0.986047 against 0.993023), and the White Circle judge flags about 17-18% of v1 and v2 SpokenWOZ replies, mostly ones that read an address or train ID aloud. SpokenWOZ rows are CC BY-NC 4.0. One-GPU LoRA memory is unmeasured.
 Halo's published full fine-tune of this checkpoint used 8× H200. Stage 2 starts from the base checkpoint until the SFT adapter load is confirmed
 on the first GPU launch.
 

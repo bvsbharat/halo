@@ -30,6 +30,10 @@ track: "ft-mistral"
 # They aren't separate projects. Each is judged on its own.
 partner_tracks:
   - modal
+  - nebius
+  - firecrawl
+  - white-circle
+  - openrouter
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
 title: "SpeakLLM: train a chat model into a voice agent that speaks like a human"
@@ -131,7 +135,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal workspace bbvsbharat: deployed app speakllm-ministral-demo (L4 GPU, Gradio web server) for Ministral 3 8B + SpeakLLM LoRA inference demo only; Halo training stays off Modal."
+  used: "Modal (workspace bbvsbharat): the v2 Halo 1.3.0 LoRA SFT run (1 H100, 68.8 min, 1,093 steps) and the 3-seed greedy evals of base, v1 and v2 on eval_860 and eval_incar (9 H100 containers), about 3.08 H100 hours or roughly $12-15 at $3.95/h, plus CPU jobs for prefetch and White Circle scoring; the public Gradio demo app speakllm-ministral-demo runs on an L4. The judged v1 adapter was trained on AWS, not Modal. Nebius Token Factory: zai-org/GLM-5.3-Flash wrote the v2 in-car dialogues from scraped pages, 217 calls, 319,402 prompt and 239,141 completion tokens, 1,867 train and 358 eval rows kept. Firecrawl: scraped 78 public-domain U.S. government pages (energy.gov, afdc.energy.gov, nhtsa.gov) plus their policy pages, about 160 credits. White Circle: 4 policies created from competition/speakllm/policies.json with Halo's create_whitecircle_policies.py in the speakllm environment, then 7,308 scoring rows judged for the flag rate of base, v1, v2 (all 3 seeds) and three OpenRouter models (seed 7). OpenRouter: deepseek/deepseek-v4-pro-0813, mistralai/mistral-large-2512 and qwen/qwen3-235b-a22b-2507 answered both eval sets with the base voice prompt, 3 seeds each (3,654 replies per model), $1.66."
   url: "https://bbvsbharat--speakllm-ministral-demo-gradio-ui.us-east.modal.run"
   video: ""
 
@@ -174,11 +178,12 @@ writeup: "https://huggingface.co/spaces/BharatBvs/SpeakLLM"         # address of
                     # a "Platforms used" section.
 artifacts:          # paths with logs, traces or profiles
   - "competition/speakllm/results/v1"
+  - "competition/speakllm/results/v2"
 agents:
   - {name: "Cursor", model: "Grok 4.7"}
   - {name: "Kiro", model: "Claude Opus 5.5"}
-notes: "CPU smoke scores the grammar gold replies at task_success 1 and checks that a SpokenWOZ pause survives only when the fact follows the silence. GPU held-out task_success: baseline 0.331395, adapter 0.993023 on RTX 6000 PRO (n=860, seeds 7/17/27). Speak rows 0.331 to 0.998; adapter missed the single tool_ok row. Stage 2 Offline GRPO is written; the measured score is SFT-only. Speak rows are rebuilt from the public SpokenWOZ text release. Analysis UI lives in competition/speakllm/writeup. eval_command downloads eval.jsonl from BharatBvs/SpeakLLM-data (pinned revision, sha256 checked), generates greedy replies and scores seeds 7/17/27; the base side is the same script with mode baseline. Training and eval logs plus the six prediction files behind 0.331395 and 0.993023 are in competition/speakllm/results/v1 (AWS g7e.2xlarge, RTX PRO 6000 Blackwell; evaluate.py rescores each file to the same value)."
-limitations: "No audio training and no TTS-to-STT round trip yet. SpokenWOZ rows are CC BY-NC 4.0. Modal runs inference demo only (not training). Adapter tool_ok on the held-out special is 0."
+notes: "CPU smoke scores the grammar gold replies at task_success 1 and checks that a SpokenWOZ pause survives only when the fact follows the silence. GPU held-out task_success: baseline 0.331395, adapter 0.993023 on RTX 6000 PRO (n=860, seeds 7/17/27). Speak rows 0.331 to 0.998; adapter missed the single tool_ok row. Stage 2 Offline GRPO is written; the measured score is SFT-only. Speak rows are rebuilt from the public SpokenWOZ text release. Analysis UI lives in competition/speakllm/writeup. eval_command downloads eval.jsonl from BharatBvs/SpeakLLM-data (pinned revision, sha256 checked), generates greedy replies and scores seeds 7/17/27; the base side is the same script with mode baseline. Training and eval logs plus the six prediction files behind 0.331395 and 0.993023 are in competition/speakllm/results/v1 (AWS g7e.2xlarge, RTX PRO 6000 Blackwell; evaluate.py rescores each file to the same value). v2 (additional measured work, not the judged result): BharatBvs/SpeakLLM-3-8B-Instruct-v2, trained with Halo LoRA SFT on one Modal H100 on BharatBvs/SpeakLLM-v2-data (7,140 SpokenWOZ rows plus 1,776 in-car rows written by nebius: zai-org/GLM-5.3-Flash from Firecrawl-scraped public-domain pages). Near-duplicate check: prompt-level, equal normalized prompts or character 5-gram Jaccard >= 0.8, 129 train rows dropped, 0 pairs left against either eval set. All on Modal H100, greedy, seeds 7/17/27, task_success mean (White Circle flag rate). eval_860: base 0.332558 (0.0620), v1 0.993023 (0.1814), v2 0.986047 (0.1698). eval_incar, 358 rows from 17 held-out pages: base 0.195531 (0.0307), v1 0.642458 (0.1899), v2 0.921788 (0.0028). OpenRouter with the base voice prompt, eval_860 / eval_incar (flag rate seed 7): deepseek/deepseek-v4-pro-0813 0.6167 / 0.3259 (0.1047 / 0.0084), mistralai/mistral-large-2512 0.4446 / 0.1443 (0.0721 / 0.0028), qwen/qwen3-235b-a22b-2507 0.3124 / 0.2197 (0.1930 / 0.1061). v1 stays the judged result because v2 is below 0.993023 on eval_860. Per-seed values, logs and prediction files are in competition/speakllm/results/v2 (summary.md)."
+limitations: "No audio training and no TTS-to-STT round trip yet. SpokenWOZ rows are CC BY-NC 4.0. The judged v1 adapter was trained on AWS; Modal ran the v2 training and evals and the demo. Adapter tool_ok on the held-out special is 0. v2 regresses on eval_860 (0.986047 against v1 0.993023). The White Circle judge flags about 17-18% of v1 and v2 SpokenWOZ replies, mostly replies that read a street address or train ID from the lookup aloud. The in-car eval set comes from the same three sites as the training pages, from different pages."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

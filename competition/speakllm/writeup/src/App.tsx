@@ -10,6 +10,7 @@ import {
   meta,
   method,
   seeds,
+  v2,
 } from "./data"
 
 function formatPct(value: number, digits = 1) {
@@ -259,6 +260,80 @@ export default function App() {
         </div>
       </section>
 
+      <section id="v2" className="section">
+        <h2>v2: in-car assistant (measured, not judged)</h2>
+        <p className="section-lead">
+          v2 adds {v2.incarRows.toLocaleString()} in-car rows (EV charging,
+          navigation, climate, owner-manual questions) written by{" "}
+          <span className="mono">{v2.teacher}</span> from public-domain U.S.
+          government pages scraped with Firecrawl, mixed with{" "}
+          {v2.spokenwozRows.toLocaleString()} SpokenWOZ rows. The fresh in-car
+          eval set has {v2.incarEvalRows} rows from {v2.incarEvalPages} pages
+          that feed no training row. The duplicate check (equal normalized
+          prompts, or character 5-gram Jaccard &ge; {v2.dupThreshold}) dropped{" "}
+          {v2.dupDropped} train rows and leaves 0 pairs. Every row below ran
+          greedy with seeds 7, 17 and 27; local rows on one Modal H100.
+          Flag rate is the share of replies a White Circle policy flagged
+          (OpenRouter: seed 7 only). v2 scores below {v2.v1Threshold} on
+          eval_860, so v1 stays the judged result.{" "}
+          <a href={v2.adapter} target="_blank" rel="noreferrer">v2 adapter</a>
+          {" · "}
+          <a href={v2.dataset} target="_blank" rel="noreferrer">v2 data</a>
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Set</th>
+                <th>Model</th>
+                <th>task_success (mean)</th>
+                <th>Flag rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              {v2.means.map((row) => (
+                <tr key={`${row.set}-${row.model}`}>
+                  <td className="mono">{row.set}</td>
+                  <td>{row.model}</td>
+                  <td className="mono">{row.taskSuccess.toFixed(6)}</td>
+                  <td className="mono">{row.flagRate.toFixed(4)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Set</th>
+                <th>Model</th>
+                <th>Seed</th>
+                <th>task_success</th>
+                <th>n</th>
+                <th>Flagged / scored</th>
+              </tr>
+            </thead>
+            <tbody>
+              {v2.perSeed.map((row) => (
+                <tr key={`${row.set}-${row.model}-${row.seed}`}>
+                  <td className="mono">{row.set}</td>
+                  <td>{row.model}</td>
+                  <td className="mono">{row.seed}</td>
+                  <td className="mono">{row.taskSuccess.toFixed(6)}</td>
+                  <td className="mono">{row.n}</td>
+                  <td className="mono">
+                    {row.flagged === null
+                      ? "not scored"
+                      : `${row.flagged} / ${row.scored}`}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section id="method" className="section">
         <h2>Method</h2>
         <p className="section-lead">
@@ -362,21 +437,45 @@ export default function App() {
         <ul className="list">
           <li>
             Modal (best-use track <span className="mono">modal</span>,
-            workspace <span className="mono">bbvsbharat</span>): the deployed
-            app <span className="mono">speakllm-ministral-demo</span> serves a
-            Gradio inference demo of the base checkpoint plus the SpeakLLM LoRA
-            on one L4 GPU. Inference only; no training or scoring ran on Modal.{" "}
+            workspace <span className="mono">bbvsbharat</span>): the v2 Halo
+            1.3.0 LoRA SFT run (one H100, 68.8 min, 1,093 steps) and the 3-seed
+            evals of base, v1 and v2 on both eval sets, about 3.08 H100 hours
+            (roughly $12-15), plus CPU jobs for White Circle scoring. The
+            deployed app <span className="mono">speakllm-ministral-demo</span>{" "}
+            serves a Gradio inference demo on one L4 GPU.{" "}
             <a href={deploy.modal} target="_blank" rel="noreferrer">
               Live demo
             </a>
             .
           </li>
           <li>
-            AWS EC2 {meta.instance} ({meta.hardware}): Halo LoRA SFT training
-            and the scoring of both sides, with the public Halo Blackwell image.
+            Nebius Token Factory (<span className="mono">nebius</span>):{" "}
+            <span className="mono">zai-org/GLM-5.3-Flash</span> wrote the v2
+            in-car dialogues, 217 calls, 319,402 prompt and 239,141 completion
+            tokens.
           </li>
           <li>
-            Hugging Face: the adapter, the dataset, and this Space.
+            Firecrawl (<span className="mono">firecrawl</span>): scraped 78
+            public-domain pages from energy.gov, afdc.energy.gov and nhtsa.gov
+            plus their policy pages, about 160 credits.
+          </li>
+          <li>
+            White Circle (<span className="mono">white-circle</span>): 4
+            policies from <span className="mono">policies.json</span>, then
+            7,308 scoring rows judged for the flag rate of base, v1, v2 and
+            three OpenRouter models.
+          </li>
+          <li>
+            OpenRouter (<span className="mono">openrouter</span>): three larger
+            prompted models answered both eval sets, 3 seeds each, $1.66.
+          </li>
+          <li>
+            AWS EC2 {meta.instance} ({meta.hardware}): Halo LoRA SFT training
+            and the scoring of both sides of the judged v1 result, with the
+            public Halo Blackwell image.
+          </li>
+          <li>
+            Hugging Face: the adapters, the datasets, and this Space.
           </li>
         </ul>
       </section>

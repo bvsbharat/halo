@@ -116,7 +116,14 @@ bash competition/speakllm/scripts/smoke_generate.sh data/speakllm-smoke
 8. Optional second number: TTS, then STT, on the tag-stripped reply.
 9. Writeup on a Hugging Face Space or Lovable, then the X post. `final_review: true` only when you say this is the submission.
 
-Modal fits step 2–5. Lovable fits the writeup or a transcript demo. Firecrawl does not have a job on this project.
+Modal fits step 2–5. Lovable fits the writeup or a transcript demo. Firecrawl had no job in v1; v2 uses it, see below.
+## v2
+- Data: Firecrawl scrapes in-car pages from public-domain U.S. government sites (`data/incar_sources.json`). A Nebius Token Factory teacher, `zai-org/GLM-5.3-Flash`, writes dialogues in seven speaking modes (`fluent`, `paused`, `tool_ok`, `tool_fail`, `repair`, `secret`, `drift`), each mapped to a `kind` that `schema.score_reply` already scores. A row is kept only when its gold reply scores 1.
+- Split: per topic by sorted SHA-1 of the URL; a page feeds train or eval, never both. The in-car eval set is built only from held-out pages.
+- Duplicates: prompt-level, equal after `schema.normalize` or character 5-gram Jaccard >= 0.8, every train row against both eval sets. Colliding train rows are dropped; eval sets are not edited.
+- Training: the v1 recipe with only `dataset` and `output_dir` changed, on one Modal H100 (`modal/v2_jobs.py`).
+- Eval: base, v1 and v2 on the 860-row set and the in-car set, seeds 7/17/27, greedy. A second metric is the White Circle flag rate under `policies.json`. OpenRouter rows run larger models with the base voice prompt.
+- v2 replaces v1 only if it scores at least v1's 860-row task_success. Results: `results/v2/summary.md`.
 
 ## Out of scope
 
