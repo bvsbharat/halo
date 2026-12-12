@@ -46,32 +46,22 @@ it talks comes from people talking, not from people writing.
 
 This repository holds the LoRA adapter for
 [`mistralai/Ministral-3-8B-Instruct-2512-BF16`](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16),
-trained with [Halo](https://github.com/whitecircle/halo) for the **White Circle Halo Competition**
-(track `ft-mistral`).
+trained with [Halo](https://github.com/whitecircle/halo) for the **White Circle Halo Competition**.
 
 Thanks to the teams whose work and platforms made this model:
 
 - [Mistral AI](https://mistral.ai) for the base model, Ministral 3 8B Instruct.
 - [White Circle](https://whitecircle.com) for [Halo](https://github.com/whitecircle/halo), which ran the LoRA SFT, and for running the competition.
-- [Modal](https://modal.com) for the GPUs behind the live demo, and for the H100 that will train SpeakLLM v2.
-- [AWS](https://aws.amazon.com) for the GPU that trained and scored this adapter (v1), one EC2 `g7e.2xlarge` with an RTX PRO 6000.
+- [Modal](https://modal.com) for the GPUs behind the live demo.
+- [AWS](https://aws.amazon.com) for the GPU that trained and scored this adapter, one EC2 `g7e.2xlarge` with an RTX PRO 6000.
 - [Hugging Face](https://huggingface.co) for hosting the model, the dataset and the writeup.
 - [OpenAI](https://openai.com) for the credits behind the coding work.
 - The [SpokenWOZ](https://arxiv.org/abs/2305.13040) authors (Si et al., NeurIPS 2023) for the recorded phone calls the model learned to speak from.
 
-SpeakLLM v2 is in progress and adds these platforms. Each line becomes a result on this card once its run is done:
-
-- [Firecrawl](https://firecrawl.dev) collects public in-car pages (charging, navigation, climate) as source facts.
-- [Nebius Token Factory](https://nebius.com/token-factory) writes in-car spoken dialogues from those facts.
-- [White Circle](https://whitecircle.com) checks every reply against driver-safety and honesty policies.
-- [OpenRouter](https://openrouter.ai) runs larger prompted models on the same eval for comparison.
-- [Lovable](https://lovable.dev) hosts the landing page and the voice demo app.
-
 ### Competition tracks
 
-- Entered: Best Mistral post-training (`ft-mistral`) and Best use of Modal.
-- Entered once the v2 run that uses each platform is done: Best use of Token Factory, Best use of Firecrawl,
-  Best use of White Circle, Best use of OpenRouter and Best use of Lovable.
+- Best Mistral post-training
+- Best use of Modal
 
 ## The problem
 
