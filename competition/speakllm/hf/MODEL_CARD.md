@@ -167,6 +167,12 @@ bash competition/speakllm/scripts/eval_seeds.sh baseline
 - Packing off; `use_liger_kernel: false`
 - Checkpoint used for scoring: `checkpoint-880`
 - Recipe: `competition/speakllm/recipes/sft-ministral3-8b-lora.yaml`
+#### Training Hyperparameters
+- LoRA rank 64, alpha 128, on the language model's attention (`q/k/v/o_proj`) and MLP (`gate/up/down_proj`)
+- Learning rate 1e-4, cosine schedule, 20 warmup steps
+- Batch size 1 per device, gradient accumulation 8, 1 epoch (880 steps), max length 1024
+- bf16, seed 7
+- Final train loss 1.619; 102,067 output tokens trained on
 
 ## Evaluation
 
@@ -188,6 +194,7 @@ Speak subset (855): 0.331 → 0.998.
 - **Hardware Type:** 1× RTX PRO 6000 Blackwell Server Edition
 - **Cloud Provider:** AWS EC2 `g7e.2xlarge` (us-east-1)
 - **Compute Region:** us-east-1
+- **Hours used:** 0.47 h of training (1,695 s, `train_runtime` in `competition/speakllm/results/v1/train-run.log`)
 
 ## Citation
 
