@@ -8,4 +8,7 @@ python3 competition/speakllm/data/spokenwoz.py --fixture
 python3 competition/speakllm/data/generate.py --out-dir "$OUT" --train-n 40 --eval-n 24 --grpo-groups 16 --seed 7
 python3 competition/speakllm/eval/evaluate.py --gold "$OUT/eval.jsonl" --seed 7
 python3 competition/speakllm/messages.py
+python3 competition/speakllm/data/scrape_incar.py --fixture
+python3 competition/speakllm/data/incar.py --fixture
+python3 competition/speakllm/data/dupcheck.py --fixture
 echo "smoke ok → $OUT"

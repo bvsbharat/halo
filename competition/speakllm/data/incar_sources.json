@@ -1,0 +1,43 @@
+{
+  "note": "Only U.S. federal government sites whose own policy page states public domain or free reuse. A site is used only when scrape_incar.py finds policy_statement on policy_url. Pages carrying a copyright mark are dropped.",
+  "sites": [
+    {
+      "site": "www.energy.gov",
+      "operator": "U.S. Department of Energy",
+      "policy_url": "https://www.energy.gov/web-policies",
+      "license": "Public domain (U.S. Government work; DOE web policy)",
+      "policy_statement": "Government information at DOE websites is in the public domain. Public domain information may be freely distributed and copied",
+      "queries": [
+        {"topic": "charging", "search": "electric vehicle charging", "include": "/(eere|cmei)/(electricvehicles|vehicles)/|/articles/", "limit": 12},
+        {"topic": "climate", "search": "cold weather electric vehicle range heating air conditioning", "include": "/(eere|cmei)/vehicles/|/articles/|/energysaver/", "limit": 10},
+        {"topic": "climate", "search": "fuel economy hot weather air conditioner idling", "include": "/(eere|cmei)/vehicles/|/articles/|/energysaver/", "limit": 8}
+      ]
+    },
+    {
+      "site": "afdc.energy.gov",
+      "operator": "U.S. Department of Energy, Alternative Fuels Data Center (a DOE website)",
+      "policy_url": "https://www.energy.gov/web-policies",
+      "license": "Public domain (U.S. Government work; DOE web policy covers DOE websites)",
+      "policy_statement": "Government information at DOE websites is in the public domain. Public domain information may be freely distributed and copied",
+      "queries": [
+        {"topic": "charging", "search": "electric vehicle charging stations", "include": "^https://afdc\\.energy\\.gov/(fuels/electricity|vehicles/|stations)", "limit": 18},
+        {"topic": "navigation", "search": "trip planning route stations map", "include": "^https://afdc\\.energy\\.gov/(stations|fuels/electricity-locations|fuels/electricity-stations)", "limit": 4},
+        {"topic": "climate", "search": "electric vehicle battery temperature cold climate", "include": "^https://afdc\\.energy\\.gov/(vehicles|fuels/electricity)", "limit": 4}
+      ]
+    },
+    {
+      "site": "www.nhtsa.gov",
+      "operator": "U.S. Department of Transportation, National Highway Traffic Safety Administration",
+      "policy_url": "https://www.nhtsa.gov/about-nhtsa/terms-use",
+      "license": "Public information, may be distributed or copied (U.S. Government work; NHTSA terms of use)",
+      "policy_statement": "Information presented on this web site is considered public information and may be distributed or copied",
+      "queries": [
+        {"topic": "navigation", "search": "road safety driving tips", "include": "^https://www\\.nhtsa\\.gov/(road-safety|ten-tips|winter-driving|summer|press-releases/consumer|thanksgiving|driving)", "limit": 18},
+        {"topic": "navigation", "search": "distracted driving drowsy speeding work zone", "include": "^https://www\\.nhtsa\\.gov/(road-safety|risky-driving|campaign)", "limit": 10},
+        {"topic": "climate", "search": "heatstroke hot car winter weather vehicle", "include": "^https://www\\.nhtsa\\.gov/(road-safety|winter-driving|campaign|press-releases/consumer|child-safety)", "limit": 10},
+        {"topic": "owner_manual", "search": "tires air bags seat belts keyless ignition", "include": "^https://www\\.nhtsa\\.gov/(vehicle-safety|equipment|seat-belts|car-seat|ratings|recalls|driver-assistance)", "limit": 18},
+        {"topic": "owner_manual", "search": "vehicle maintenance recalls driver assistance technologies backup camera", "include": "^https://www\\.nhtsa\\.gov/(vehicle-safety|equipment|recalls|driver-assistance|technology|vehicle-manufacturers|road-safety/vehicle)", "limit": 14}
+      ]
+    }
+  ]
+}
