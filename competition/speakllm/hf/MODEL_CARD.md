@@ -37,33 +37,98 @@ model-index:
             name: Baseline (prompt-only)
 ---
 
-# Model Card for SpeakLLM (Ministral 3 8B LoRA)
+# SpeakLLM, a Ministral 3 8B voice agent model
 
-**SpeakLLM** turns a chat instruction model into a **voice agent**. It takes a messy
-speech-to-text transcript (plus an optional lookup line) and answers in one short
-spoken turn a person would say.
+SpeakLLM is a language model for voice agents. It hears a speech-to-text transcript of a person talking
+and answers the way a person on a phone call would: one short spoken line that keeps the fact the caller
+asked for. It was trained on 7,174 real turns from 3,321 recorded human-to-human phone calls, so the way
+it talks comes from people talking, not from people writing.
 
-This repository holds the **LoRA adapter** only. Load it on top of
-[`mistralai/Ministral-3-8B-Instruct-2512-BF16`](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16).
+This repository holds the LoRA adapter for
+[`mistralai/Ministral-3-8B-Instruct-2512-BF16`](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16),
+trained with [Halo](https://github.com/whitecircle/halo) for the **White Circle Halo Competition**
+(track `ft-mistral`).
 
-This model is for the **White Circle Halo Competition** (track `ft-mistral`) and was trained with
-[Halo](https://github.com/whitecircle/halo) (LoRA SFT). Training and eval data:
-[`BharatBvs/SpeakLLM-data`](https://huggingface.co/datasets/BharatBvs/SpeakLLM-data).
+## The problem
 
-## Model Details
+Almost every instruction model is trained for chat. Its training data is written text: answers that are
+complete, polite and formatted for a screen. A voice agent puts that model between a speech recognizer
+and a speech synthesizer, and the mismatch shows on both sides.
 
-- **Developed by:** @bvsbharat
-- **Model type:** PEFT LoRA adapter (language-model layers)
-- **Language:** English
-- **License:** CC BY-NC 4.0 (training speak rows derive from SpokenWOZ, CC BY-NC 4.0)
-- **Finetuned from:** `mistralai/Ministral-3-8B-Instruct-2512-BF16`
-- **Framework:** Halo 1.3.0 LoRA SFT
-- **Hardware:** 1× NVIDIA RTX PRO 6000 (`RTX 6000 PRO`)
+- On the way in, people do not talk in clean sentences. The transcript has "um", restarts, half-finished
+  words and recognition errors, and a chat model often answers the noise or says it missed the question.
+- On the way out, the reply is read aloud. A chat reply sounds like a help-desk email read out loud:
+  "Certainly! Here is the status of your request...". It runs long, it can drop the one fact the caller
+  needs, and it does not pause where a person would.
+
+A long system prompt asking the model to sound human helps only part of the way. On our held-out calls,
+the same base model with a detailed voice prompt gets 0.331 of turns right. The style it needs is not in
+its weights.
+
+## The approach
+
+SpeakLLM learns spoken style from real speech instead of from instructions. The data comes from
+[SpokenWOZ](https://arxiv.org/abs/2305.13040) (Si et al., NeurIPS 2023), a corpus of phone calls between
+two people: a caller with a task (book a hotel, find a train, get an address) and a human agent. Its
+public text release has 4,700 calls with the recognizer's transcript and the timing of every word.
+
+Each training example is one moment of a real call:
+
+- **Input:** the caller's turn exactly as the speech recognizer wrote it, fillers and errors included,
+  plus a lookup line holding the fact the agent should give.
+- **Output:** a clause the human agent actually said on that call, cut so the fact is still in it.
+- **Pauses:** a pause tag (`um <break time="300ms"/> so`) is written only where the agent's word timings
+  show at least 300 ms of silence next to a filler, and the fact is spoken after it. 135 training
+  replies carry a measured pause like this. A speech synthesizer turns the tag into a real pause.
+
+Of the 7,178 training rows, 7,174 are these real turns. The other 4 come from a small grammar and teach
+rules a phone call cannot: say an action happened only when the tool result says success, ask the
+caller to repeat a transcript too broken to understand, and never read a code or password aloud. No
+other language model wrote any training reply.
+
+## Model details
+
+| | |
+|---|---|
+| Base model | `mistralai/Ministral-3-8B-Instruct-2512-BF16` |
+| Adapter | LoRA, rank 64, alpha 128, on the language model's attention and MLP layers |
+| Training | Halo LoRA SFT, 1 epoch, 880 steps, 0.47 h on 1× NVIDIA RTX PRO 6000 (AWS `g7e.2xlarge`) |
+| Training data | 7,174 real turns from 3,321 SpokenWOZ calls, plus 4 rule rows |
+| Eval data | 855 real turns from 390 held-out SpokenWOZ calls, plus 5 rule rows (860 total) |
+| Language | English |
+| License | CC BY-NC 4.0, following SpokenWOZ |
+| Developed by | @bvsbharat |
+
+## Results
+
+The score is `task_success`: the fraction of held-out turns where the reply is a single spoken line
+**and** still contains the looked-up fact. A reply that drops the fact, guesses at a broken transcript,
+claims a failed action worked, or reads a secret aloud scores 0. The eval calls never appear in training.
+
+| Model | `task_success` (860 turns) | Real speech turns (855) |
+|---|---|---|
+| Ministral 3 8B with a long voice prompt | 0.331395 | 0.331 |
+| SpeakLLM (this adapter) | **0.993023** | **0.998** |
+
+These come from seeds 7, 17 and 27 at temperature 0 with `max_new_tokens` 128, on one RTX PRO 6000. Greedy
+decoding made the three seeds identical. On seed 7 the average reply fell from 12.6 words to 8.8 words.
+The logs and all six prediction files are in
+[`competition/speakllm/results/v1`](https://github.com/bvsbharat/halo/tree/work/competition/speakllm/results/v1).
+
+Two held-out turns from seed 7:
+
+| The caller said | Lookup | Base model with voice prompt | SpeakLLM |
+|---|---|---|---|
+| okay and may i also know the address of the hotel | 53 to 57 length of road | Yeah, um ... so I missed that, could you say the hotel name again? | Sure the address is 53 to 57 length of road. |
+| uh sunday | 17 24 | Yeah, um ... so Sunday's the 17th. | Okay i have a train that arrives at 17:24. |
+
+The base model heard the request and still asked again, or turned the time into a date. SpeakLLM gave
+the fact in the agent's own words. One rule row still fails: on the held-out `tool_ok` turn the adapter
+does not confirm the successful action, so that row scores 0.
 
 ### Model Sources
 
 - **Code:** https://github.com/bvsbharat/halo/tree/work/competition/speakllm
-- **Private working copy:** https://github.com/bvsbharat/SpeakLLM
 - **Writeup Space:** https://huggingface.co/spaces/BharatBvs/SpeakLLM
 - **Dataset:** https://huggingface.co/datasets/BharatBvs/SpeakLLM-data
 - **Spec:** `competition/speakllm/SPEC.md` in the repo
@@ -72,7 +137,7 @@ This model is for the **White Circle Halo Competition** (track `ft-mistral`) and
 
 ### Direct Use
 
-STT → SpeakLLM → TTS pipelines where the LLM must:
+Voice pipelines (speech-to-text, then SpeakLLM, then text-to-speech) where the LLM must:
 
 1. Answer in one short spoken line (no markdown / chat filler)
 2. Keep the looked-up fact
@@ -157,7 +222,7 @@ bash competition/speakllm/scripts/eval_seeds.sh baseline
 
 - Published as [`BharatBvs/SpeakLLM-data`](https://huggingface.co/datasets/BharatBvs/SpeakLLM-data) (`train_sft.jsonl`; held-out `eval.jsonl`)
 - Speak rows: rebuilt from public SpokenWOZ train text + word times (`ssz1111/SpokenWOZ-Train-Text`, revision `d3aad10f2e5a37e7e1e84375f0db368b5872a044`)
-- 7,178 SFT rows after leak filter; 150 measured pause lines
+- 7,178 SFT rows after the leak filter: 7,174 SpokenWOZ turns from 3,321 calls (135 with a measured pause) and 4 rule rows
 - Tool / repair / secret / drift rows from a small grammar (not SpokenWOZ)
 - Hospital and police dialogues dropped; phone / postcode / email slots skipped
 
@@ -176,18 +241,8 @@ bash competition/speakllm/scripts/eval_seeds.sh baseline
 
 ## Evaluation
 
-| Setting | `task_success` |
-|---|---|
-| Baseline (same base + long voice prompt, no LoRA) | 0.331395 |
-| SpeakLLM adapter | 0.993023 |
-
-- **n:** 860 held-out turns (SpokenWOZ official dev dialogues + specials)
-- **Seeds:** 7, 17, 27 (identical under greedy decode)
-- **Decode:** temperature 0, `max_new_tokens` 128
-- **Hardware:** RTX 6000 PRO
-- **Metric:** fraction of turns that are spoken **and** still contain the required fact
-
-Speak subset (855): 0.331 → 0.998.
+The results, the metric and the decode settings are under Results above. Rescore any prediction file with
+`python3 competition/speakllm/eval/evaluate.py --gold eval.jsonl --pred preds.jsonl`.
 
 ## Environmental Impact
 
