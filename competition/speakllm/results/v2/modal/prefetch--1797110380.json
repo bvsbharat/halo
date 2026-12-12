@@ -1,0 +1,1 @@
+{"fn": "prefetch", "args": {}, "start": 1797110380.9428647, "end": 1797110662.631902, "gpu": "cpu", "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16", "v1_adapter": "BharatBvs/SpeakLLM-Ministral-3-8B-Instruct-LoRA", "v1_revision": "02a9722c69366e41d193d1ded83d629e92c7b6f9"}

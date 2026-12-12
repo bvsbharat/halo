@@ -1,0 +1,150 @@
+{
+  "files": {
+    "mistralai__mistral-large-4-0-eval_incar-seed7-limit5": {
+      "rows": 5,
+      "new_requests": 5,
+      "cost": 0.0027251000000000003,
+      "failed": []
+    },
+    "deepseek__deepseek-v4-pro-0813-eval_incar-seed7-limit5": {
+      "rows": 5,
+      "new_requests": 5,
+      "cost": 0.00168322216,
+      "failed": []
+    },
+    "google__gemini-3.5-flash-eval_incar-seed7-limit5": {
+      "rows": 5,
+      "new_requests": 5,
+      "cost": 0.008652,
+      "failed": []
+    },
+    "mistralai__mistral-large-2512-eval_860-seed7-limit5": {
+      "rows": 5,
+      "new_requests": 5,
+      "cost": 0.00105043,
+      "failed": []
+    },
+    "openai__gpt-4.1-eval_860-seed7-limit5": {
+      "rows": 5,
+      "new_requests": 5,
+      "cost": 0.004746,
+      "failed": []
+    },
+    "mistralai__mistral-large-2512-eval_860-seed7": {
+      "rows": 860,
+      "new_requests": 860,
+      "cost": 0.18142816999999978,
+      "failed": []
+    },
+    "mistralai__mistral-large-2512-eval_860-seed17": {
+      "rows": 860,
+      "new_requests": 860,
+      "cost": 0.17750578000000014,
+      "failed": []
+    },
+    "mistralai__mistral-large-2512-eval_860-seed27": {
+      "rows": 860,
+      "new_requests": 860,
+      "cost": 0.17870270999999985,
+      "failed": []
+    },
+    "mistralai__mistral-large-2512-eval_incar-seed7": {
+      "rows": 358,
+      "new_requests": 358,
+      "cost": 0.07793669999999993,
+      "failed": []
+    },
+    "mistralai__mistral-large-2512-eval_incar-seed17": {
+      "rows": 358,
+      "new_requests": 358,
+      "cost": 0.07483053,
+      "failed": []
+    },
+    "mistralai__mistral-large-2512-eval_incar-seed27": {
+      "rows": 358,
+      "new_requests": 358,
+      "cost": 0.07408305999999999,
+      "failed": []
+    },
+    "deepseek__deepseek-v4-pro-0813-eval_860-seed7": {
+      "rows": 860,
+      "new_requests": 860,
+      "cost": 0.162498475744,
+      "failed": []
+    },
+    "deepseek__deepseek-v4-pro-0813-eval_860-seed17": {
+      "rows": 860,
+      "new_requests": 860,
+      "cost": 0.15623506132800002,
+      "failed": []
+    },
+    "deepseek__deepseek-v4-pro-0813-eval_860-seed27": {
+      "rows": 860,
+      "new_requests": 860,
+      "cost": 0.15740779567999996,
+      "failed": []
+    },
+    "deepseek__deepseek-v4-pro-0813-eval_incar-seed7": {
+      "rows": 358,
+      "new_requests": 358,
+      "cost": 0.06876565201600003,
+      "failed": []
+    },
+    "deepseek__deepseek-v4-pro-0813-eval_incar-seed17": {
+      "rows": 358,
+      "new_requests": 358,
+      "cost": 0.06881714270400006,
+      "failed": []
+    },
+    "deepseek__deepseek-v4-pro-0813-eval_incar-seed27": {
+      "rows": 358,
+      "new_requests": 358,
+      "cost": 0.070290107952,
+      "failed": []
+    },
+    "qwen__qwen3-235b-a22b-2507-eval_860-seed7-limit5": {
+      "rows": 5,
+      "new_requests": 5,
+      "cost": 0.00027737500000000006,
+      "failed": []
+    },
+    "qwen__qwen3-235b-a22b-2507-eval_860-seed7": {
+      "rows": 860,
+      "new_requests": 860,
+      "cost": 0.04854911999999991,
+      "failed": []
+    },
+    "qwen__qwen3-235b-a22b-2507-eval_860-seed17": {
+      "rows": 860,
+      "new_requests": 860,
+      "cost": 0.04567349499999996,
+      "failed": []
+    },
+    "qwen__qwen3-235b-a22b-2507-eval_860-seed27": {
+      "rows": 860,
+      "new_requests": 860,
+      "cost": 0.04427787999999995,
+      "failed": []
+    },
+    "qwen__qwen3-235b-a22b-2507-eval_incar-seed7": {
+      "rows": 358,
+      "new_requests": 358,
+      "cost": 0.018939975000000022,
+      "failed": []
+    },
+    "qwen__qwen3-235b-a22b-2507-eval_incar-seed17": {
+      "rows": 358,
+      "new_requests": 358,
+      "cost": 0.01859153500000001,
+      "failed": []
+    },
+    "qwen__qwen3-235b-a22b-2507-eval_incar-seed27": {
+      "rows": 358,
+      "new_requests": 358,
+      "cost": 0.018648375000000016,
+      "failed": []
+    }
+  },
+  "total_cost_usd": 1.662316,
+  "cap_usd": 25.0
+}

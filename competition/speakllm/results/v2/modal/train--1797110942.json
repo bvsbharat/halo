@@ -1,0 +1,1 @@
+{"fn": "train", "args": {}, "start": 1797110942.1179872, "end": 1797115071.8665261, "gpu": "name, memory.total [MiB]\nNVIDIA H100 80GB HBM3, 81559 MiB", "exit_code": 0}

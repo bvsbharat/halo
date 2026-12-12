@@ -1,0 +1,1 @@
+{"fn": "wc_score", "args": {"name": "wc-test.jsonl"}, "start": 1797112700.1864426, "end": 1797112716.3905284, "gpu": "cpu", "exit_code": 0}

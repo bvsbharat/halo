@@ -1,0 +1,15 @@
+rewards:
+  - source: whitecircle
+    name: quality
+    environment_id: 0f8b2026-a242-452a-90ad-616d7d942134
+    policies: [f7d0b739-0b8b-4043-8c07-1713c31280ad, d930eec8-885b-4f26-a89d-cc169492a833]
+  - source: whitecircle
+    name: privacy
+    environment_id: 0f8b2026-a242-452a-90ad-616d7d942134
+    policies: [684efc3c-3582-4b22-a1f0-3203de417d61]
+  - source: whitecircle
+    name: in_car
+    environment_id: 0f8b2026-a242-452a-90ad-616d7d942134
+    policies: [69bea30d-52e6-48bc-8bbb-aa5890b78ea5]
+
+# exit code: 0

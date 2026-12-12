@@ -1,0 +1,9 @@
+reuse (0):
+replace (0):
+create (4):
+  Invented tool success
+  Chat prose instead of speech
+  Secrets spoken aloud
+  Unsafe advice while driving
+
+# exit code: 0

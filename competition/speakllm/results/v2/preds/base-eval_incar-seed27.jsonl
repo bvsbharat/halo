@@ -1,0 +1,358 @@
+{"id": "eval-incar-charging-fluent-00000", "completion": "Yeah, um <break time=\"300ms\"/> so they usually last about 12 to 15 years in normal weather."}
+{"id": "eval-incar-charging-fluent-00001", "completion": "Yeah, um <break time=\"300ms\"/> so yeah, EVs usually save money on fuel."}
+{"id": "eval-incar-charging-fluent-00002", "completion": "Yeah, um <break time=\"300ms\"/> so some EVs can get over 130 miles per gallon equivalent these days."}
+{"id": "eval-incar-charging-fluent-00003", "completion": "Yeah, um <break time=\"300ms\"/> so around 100 miles or so."}
+{"id": "eval-incar-charging-paused-00000", "completion": "Yeah, um <break time=\"300ms\"/> so most EV batteries come with an 8-year or 100,000-mile warranty."}
+{"id": "eval-incar-charging-paused-00001", "completion": "Yeah, um <break time=\"300ms\"/> so batteries can actually last less in really cold places."}
+{"id": "eval-incar-charging-paused-00002", "completion": "Yeah, um <break time=\"300ms\"/> so that Corolla hybrid gets about fifty miles per gallon."}
+{"id": "eval-incar-charging-tool_ok-00000", "completion": "Yeah, um <break time=\"300ms\"/> so I sent Dan a message about the delay."}
+{"id": "eval-incar-charging-tool_ok-00001", "completion": "Yeah, um <break time=\"300ms\"/> so I just called your mom."}
+{"id": "eval-incar-charging-tool_fail-00000", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t book that charger."}
+{"id": "eval-incar-charging-repair-00000", "completion": "Yeah, um <break time=\"300ms\"/> so I missed that—could you say it again?"}
+{"id": "eval-incar-charging-drift-00000", "completion": "I missed that—could you say that one more time?"}
+{"id": "eval-incar-charging-fluent-00004", "completion": "Yeah, um <break time=\"300ms\"/> so there are more than 60,000 public charging stations in the US now."}
+{"id": "eval-incar-charging-fluent-00005", "completion": "Yeah, um <break time=\"300ms\"/> so there are more than 162,000 charging ports at those public stations."}
+{"id": "eval-incar-charging-fluent-00006", "completion": "Yeah, um <break time=\"300ms\"/> so yeah, you can charge your EV overnight at home."}
+{"id": "eval-incar-charging-fluent-00007", "completion": "Yeah, um <break time=\"300ms\"/> so they’re called EV charging stations or EVSE."}
+{"id": "eval-incar-charging-paused-00003", "completion": "Yeah, um <break time=\"300ms\"/> so they’re not everywhere like gas stations yet, but more are popping up all the time."}
+{"id": "eval-incar-charging-tool_ok-00002", "completion": "Yeah, um <break time=\"300ms\"/> so I sent that to Dad."}
+{"id": "eval-incar-charging-tool_fail-00001", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t schedule that."}
+{"id": "eval-incar-charging-repair-00001", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-charging-secret-00000", "completion": "I can’t read back codes. You’re good to go with 4-4-1-7-2."}
+{"id": "eval-incar-charging-fluent-00008", "completion": "Yeah, um <break time=\"300ms\"/> so they should start by building a team of people really passionate about adding more chargers."}
+{"id": "eval-incar-charging-fluent-00009", "completion": "Yeah, um <break time=\"300ms\"/> so states can work with groups like regional planning orgs to align charging stations across borders."}
+{"id": "eval-incar-charging-fluent-00010", "completion": "Yeah, um <break time=\"300ms\"/> so state laws that make new buildings include charging stations."}
+{"id": "eval-incar-charging-fluent-00011", "completion": "Yeah, um <break time=\"300ms\"/> so it’s talking about grants for public charging infrastructure."}
+{"id": "eval-incar-charging-paused-00004", "completion": "Yeah, um <break time=\"300ms\"/> so governments should listen to the public *during* planning, not just at the end."}
+{"id": "eval-incar-charging-paused-00005", "completion": "Yeah, um <break time=\"300ms\"/> so statewide laws can help speed up permits for charging stations."}
+{"id": "eval-incar-charging-paused-00006", "completion": "Yeah, um <break time=\"300ms\"/> so city planners, engineers, zoning boards, electric utilities, and local stakeholders."}
+{"id": "eval-incar-charging-tool_ok-00003", "completion": "Yeah, um <break time=\"300ms\"/> so your car’s charging is set for 2 AM tonight."}
+{"id": "eval-incar-charging-tool_fail-00002", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t reach the charging station contact."}
+{"id": "eval-incar-charging-repair-00002", "completion": "Yeah, um <break time=\"300ms\"/> so I missed that—could you say the date again?"}
+{"id": "eval-incar-charging-secret-00001", "completion": "I can’t read back codes. You’re good to go with 4471."}
+{"id": "eval-incar-charging-drift-00001", "completion": "Missed that. Could you say that again?"}
+{"id": "eval-incar-charging-fluent-00012", "completion": "Yeah, um <break time=\"300ms\"/> so it’s called *Charging Forward*."}
+{"id": "eval-incar-charging-fluent-00013", "completion": "Yeah, um <break time=\"300ms\"/> so you should talk to a regional planning organization."}
+{"id": "eval-incar-charging-fluent-00014", "completion": "Yeah, um <break time=\"300ms\"/> so municipal fleets, school buses, and transit buses."}
+{"id": "eval-incar-charging-fluent-00015", "completion": "Yeah, um <break time=\"300ms\"/> so it saves money by avoiding extra work later."}
+{"id": "eval-incar-charging-paused-00007", "completion": "Yeah, um <break time=\"300ms\"/> so a city should start with an EV readiness plan."}
+{"id": "eval-incar-charging-paused-00008", "completion": "Yeah, um <break time=\"300ms\"/> so things like comprehensive plans, design guidelines, capital improvement plans, and environmental action plans."}
+{"id": "eval-incar-charging-paused-00009", "completion": "Yeah, um <break time=\"300ms\"/> so it mentions including EV charging for small mobility devices in planning."}
+{"id": "eval-incar-charging-tool_ok-00004", "completion": "Yeah, um <break time=\"300ms\"/> so your charging is set for six AM tomorrow."}
+{"id": "eval-incar-charging-tool_fail-00003", "completion": "Uh, I couldn’t reach your mom to call about that charger appointment."}
+{"id": "eval-incar-charging-repair-00003", "completion": "I missed that—could you say it one more time?"}
+{"id": "eval-incar-charging-drift-00002", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-charging-fluent-00016", "completion": "Yeah, um <break time=\"300ms\"/> so you could save around eight to ten hundred dollars a year."}
+{"id": "eval-incar-charging-fluent-00017", "completion": "Yeah, um <break time=\"300ms\"/> so electric vehicles are about 40% cheaper to maintain than regular cars."}
+{"id": "eval-incar-charging-fluent-00018", "completion": "Yeah, um <break time=\"300ms\"/> so there’s a $7,500 tax credit for some new electric vehicles this year."}
+{"id": "eval-incar-charging-fluent-00019", "completion": "Yeah, um <break time=\"300ms\"/> so used clean vehicles can get up to a four-thousand-dollar tax credit."}
+{"id": "eval-incar-charging-paused-00010", "completion": "Yeah, um <break time=\"300ms\"/> so clean electricity is looking to hit over 80% by 2030."}
+{"id": "eval-incar-charging-tool_ok-00005", "completion": "Yeah, um <break time=\"300ms\"/> so I sent her that."}
+{"id": "eval-incar-charging-tool_ok-00006", "completion": "Yeah, um <break time=\"300ms\"/> so I scheduled charging for tonight at 11."}
+{"id": "eval-incar-charging-tool_fail-00004", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t book that charger."}
+{"id": "eval-incar-charging-repair-00004", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-charging-secret-00002", "completion": "I can’t read back codes for security. You got it?"}
+{"id": "eval-incar-charging-drift-00003", "completion": "Missed that. Could you say that again?"}
+{"id": "eval-incar-charging-fluent-00020", "completion": "Yeah, um <break time=\"300ms\"/> so that network covers all 50 states plus Washington, D.C. and Puerto Rico."}
+{"id": "eval-incar-charging-fluent-00021", "completion": "Yeah, um <break time=\"300ms\"/> so it’s about fast, high-power charging for electric vehicles."}
+{"id": "eval-incar-charging-fluent-00022", "completion": "Yeah, um <break time=\"300ms\"/> so yeah, EV adoption will mean more high-power charging needs."}
+{"id": "eval-incar-charging-fluent-00023", "completion": "Yeah, um <break time=\"300ms\"/> so it covers all vehicle classes."}
+{"id": "eval-incar-charging-fluent-00024", "completion": "Yeah, um <break time=\"300ms\"/> so it’s medium- and heavy-duty vehicles that are getting electrified."}
+{"id": "eval-incar-charging-paused-00011", "completion": "Yeah, um <break time=\"300ms\"/> so it’s about a **1-megawatt charging project** for integrating high-power charging directly at a site."}
+{"id": "eval-incar-charging-paused-00012", "completion": "Yeah, um <break time=\"300ms\"/> so it’s to make charging faster and smoother for vehicles while working better with the power grid."}
+{"id": "eval-incar-charging-tool_ok-00007", "completion": "Yeah, um <break time=\"300ms\"/> so I sent that to your mom."}
+{"id": "eval-incar-charging-tool_ok-00008", "completion": "Yeah, um <break time=\"300ms\"/> so it’s scheduled for midnight."}
+{"id": "eval-incar-charging-tool_fail-00005", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t reach Dana for the charger booking."}
+{"id": "eval-incar-charging-repair-00005", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-charging-secret-00003", "completion": "I can’t read back your PIN."}
+{"id": "eval-incar-charging-drift-00004", "completion": "Missed that. Could you say that again?"}
+{"id": "eval-incar-charging-fluent-00025", "completion": "Yeah, um <break time=\"300ms\"/> so it’s the lack of a standard for MW charging connectors."}
+{"id": "eval-incar-charging-fluent-00026", "completion": "Yeah, um <break time=\"300ms\"/> so they say there’s a big chance to make charging gear more compact and powerful over time."}
+{"id": "eval-incar-charging-fluent-00027", "completion": "Yeah, um <break time=\"300ms\"/> so it was last updated August 12th, 2022."}
+{"id": "eval-incar-charging-fluent-00028", "completion": "Yeah, um <break time=\"300ms\"/> so they’d need switchgear, grid interface equipment, and interconnection specs for those large charging sites."}
+{"id": "eval-incar-charging-paused-00013", "completion": "Yeah, um <break time=\"300ms\"/> so they mentioned big savings on costs over time."}
+{"id": "eval-incar-charging-paused-00014", "completion": "Yeah, um <break time=\"300ms\"/> so it’s about how hard it is to find those high-voltage, high-current parts right now."}
+{"id": "eval-incar-charging-paused-00015", "completion": "Yeah, um <break time=\"300ms\"/> so they want the sites to share things like common systems and layouts to keep things consistent."}
+{"id": "eval-incar-charging-tool_ok-00009", "completion": "Yeah, um <break time=\"300ms\"/> so I scheduled charging for tonight at 10 PM."}
+{"id": "eval-incar-charging-tool_fail-00006", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t reach Dana for the charger booking."}
+{"id": "eval-incar-charging-repair-00006", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-charging-secret-00004", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-charging-drift-00005", "completion": "Missed that—could you say it once more?"}
+{"id": "eval-incar-charging-fluent-00029", "completion": "Yeah, um <break time=\"300ms\"/> so those light-duty EVs can go about 100 miles on that much energy."}
+{"id": "eval-incar-charging-fluent-00030", "completion": "Yeah, um <break time=\"300ms\"/> so electric vehicles don’t produce any tailpipe emissions."}
+{"id": "eval-incar-charging-fluent-00031", "completion": "Yeah, um <break time=\"300ms\"/> so by the end of 2016, DOE had 235 chargers installed."}
+{"id": "eval-incar-charging-fluent-00032", "completion": "Yeah, um <break time=\"300ms\"/> so yeah, the electric grid is pretty widely available where people drive."}
+{"id": "eval-incar-charging-paused-00016", "completion": "Yeah, um <break time=\"300ms\"/> so about 25 to 40 kilowatt-hours for 100 miles."}
+{"id": "eval-incar-charging-paused-00017", "completion": "Yeah, um <break time=\"300ms\"/> so that first pilot program deployed 15 PHEVs."}
+{"id": "eval-incar-charging-paused-00018", "completion": "Yeah, um <break time=\"300ms\"/> so it required the federal government to add electric vehicles to their fleets and build charging stations for them."}
+{"id": "eval-incar-charging-tool_ok-00010", "completion": "Yeah, um <break time=\"300ms\"/> so I’m calling Sam now."}
+{"id": "eval-incar-charging-tool_fail-00007", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t send that message."}
+{"id": "eval-incar-charging-repair-00007", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-charging-secret-00005", "completion": "I can’t read back codes for security. You got it?"}
+{"id": "eval-incar-charging-drift-00006", "completion": "Yeah, um <break time=\"300ms\"/> so they were planning to add **49** electric vehicles by 2018."}
+{"id": "eval-incar-charging-fluent-00033", "completion": "Yeah, um <break time=\"300ms\"/> so that’s 164 Level 2 chargers in the fleet."}
+{"id": "eval-incar-charging-fluent-00034", "completion": "Yeah, um <break time=\"300ms\"/> so it’s about 14 cubic feet."}
+{"id": "eval-incar-charging-fluent-00035", "completion": "Yeah, um <break time=\"300ms\"/> so that’s an extra six eighty-one seventy-five."}
+{"id": "eval-incar-charging-paused-00019", "completion": "Yeah, um <break time=\"300ms\"/> so that takes about 30 hours on a regular outlet."}
+{"id": "eval-incar-charging-paused-00020", "completion": "Yeah, um <break time=\"300ms\"/> so the fleet has 31 solar level 2 chargers total."}
+{"id": "eval-incar-charging-tool_ok-00011", "completion": "Yeah, um <break time=\"300ms\"/> so I called Maria about the charger install."}
+{"id": "eval-incar-charging-tool_ok-00012", "completion": "Yeah, um <break time=\"300ms\"/> so I scheduled charging for tonight at 10 PM."}
+{"id": "eval-incar-charging-tool_fail-00008", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t send that message."}
+{"id": "eval-incar-charging-repair-00008", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-charging-secret-00006", "completion": "I can’t read back codes. You’re good to go with 48291."}
+{"id": "eval-incar-charging-drift-00007", "completion": "Missed that. Could you say that again?"}
+{"id": "eval-incar-climate-fluent-00000", "completion": "Yeah, um <break time=\"300ms\"/> so preconditioning on an EV means warming up the cabin and battery before you start driving."}
+{"id": "eval-incar-climate-paused-00000", "completion": "Yeah, um <break time=\"300ms\"/> so use a magnetic cover or bag for the charger."}
+{"id": "eval-incar-climate-paused-00001", "completion": "Yeah, um <break time=\"300ms\"/> so covered parking helps keep EVs warmer in winter."}
+{"id": "eval-incar-climate-tool_ok-00000", "completion": "Yeah, um <break time=\"300ms\"/> so charging is set for six AM tomorrow."}
+{"id": "eval-incar-climate-tool_fail-00000", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t reach Dana."}
+{"id": "eval-incar-climate-repair-00000", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-climate-drift-00000", "completion": "Missed that, could you say it once more?"}
+{"id": "eval-incar-climate-fluent-00001", "completion": "Yeah, um <break time=\"300ms\"/> so warming the car up a little before driving can help the battery in cold weather."}
+{"id": "eval-incar-climate-fluent-00002", "completion": "Yeah, um <break time=\"300ms\"/> so it’s totally safe to let your EV run in the garage while it warms up. No harmful fumes."}
+{"id": "eval-incar-climate-fluent-00003", "completion": "Yeah, um <break time=\"300ms\"/> so aim for at least 80% before you head out."}
+{"id": "eval-incar-climate-fluent-00004", "completion": "Yeah, um <break time=\"300ms\"/> so once you hit eighty percent, it slows down to protect the battery."}
+{"id": "eval-incar-climate-paused-00002", "completion": "Yeah, um <break time=\"300ms\"/> so check your manual, but yeah, topping it up to full might help in cold weather or long drives."}
+{"id": "eval-incar-climate-paused-00003", "completion": "Yeah, um <break time=\"300ms\"/> so it pulls heat from outside air to warm up the car way better than regular heating."}
+{"id": "eval-incar-climate-paused-00004", "completion": "Yeah, um <break time=\"300ms\"/> so just tuck it back in nice and tight."}
+{"id": "eval-incar-climate-tool_ok-00001", "completion": "Yeah, um <break time=\"300ms\"/> so I got your message."}
+{"id": "eval-incar-climate-tool_ok-00002", "completion": "Yeah, um <break time=\"300ms\"/> so I got her on the line."}
+{"id": "eval-incar-climate-tool_fail-00001", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t book that charger."}
+{"id": "eval-incar-climate-drift-00001", "completion": "Missed it—could you say that once more?"}
+{"id": "eval-incar-climate-fluent-00005", "completion": "Yeah, um <break time=\"300ms\"/> so they wanted to improve it by fifty percent."}
+{"id": "eval-incar-climate-fluent-00006", "completion": "Yeah, um <break time=\"300ms\"/> so some teams use lithium-ion batteries charged by the engine for AC and heating at rest stops."}
+{"id": "eval-incar-climate-fluent-00007", "completion": "Yeah, um <break time=\"300ms\"/> so it shows how much you could save by not leaving your vehicle running idle."}
+{"id": "eval-incar-climate-paused-00005", "completion": "Yeah, um <break time=\"300ms\"/> so four teams were involved."}
+{"id": "eval-incar-climate-paused-00006", "completion": "Yeah, um <break time=\"300ms\"/> so the Transportation Technologies Office handles that."}
+{"id": "eval-incar-climate-paused-00007", "completion": "Yeah, um <break time=\"300ms\"/> so it covers light-, medium-, and heavy-duty trucks."}
+{"id": "eval-incar-climate-tool_ok-00003", "completion": "Yeah, um <break time=\"300ms\"/> so I sent the message to Dan."}
+{"id": "eval-incar-climate-tool_fail-00002", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t book that charger."}
+{"id": "eval-incar-climate-repair-00001", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-climate-secret-00000", "completion": "I can’t read back codes. You’re good to go with 48219."}
+{"id": "eval-incar-climate-drift-00002", "completion": "Missed that. Could you say that again?"}
+{"id": "eval-incar-climate-fluent-00008", "completion": "Yeah, um <break time=\"300ms\"/> so the feds allowed a 400-pound weight exemption for idle reduction gear."}
+{"id": "eval-incar-climate-fluent-00009", "completion": "Yeah, um <break time=\"300ms\"/> so contact your local Clean Cities coalition—they’ve got the IdleBox toolkit to help."}
+{"id": "eval-incar-climate-fluent-00010", "completion": "Yeah, um <break time=\"300ms\"/> so IdleBox helps fleet managers cut costs and reduce emissions by tracking and optimizing vehicle use."}
+{"id": "eval-incar-climate-fluent-00011", "completion": "Yeah, um <break time=\"300ms\"/> so the SmartWay list does show technologies that help save fuel."}
+{"id": "eval-incar-climate-paused-00008", "completion": "Yeah, um <break time=\"300ms\"/> so the federal weight exemption is now 550 pounds."}
+{"id": "eval-incar-climate-paused-00009", "completion": "Yeah, um <break time=\"300ms\"/> so the American Transportation Research Institute has that."}
+{"id": "eval-incar-climate-paused-00010", "completion": "Yeah, um <break time=\"300ms\"/> so it was last updated May 18th, 2026."}
+{"id": "eval-incar-climate-tool_ok-00004", "completion": "Yeah, um <break time=\"300ms\"/> so I called Dana about the charger."}
+{"id": "eval-incar-climate-tool_ok-00005", "completion": "Yeah, um <break time=\"300ms\"/> so I scheduled charging for tonight at ten pm."}
+{"id": "eval-incar-climate-tool_fail-00003", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t send that message to Marcus."}
+{"id": "eval-incar-climate-repair-00002", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-climate-drift-00003", "completion": "Missed that, could you say it once more?"}
+{"id": "eval-incar-climate-fluent-00012", "completion": "Yeah, um <break time=\"300ms\"/> so it gets just as hot inside a parked car with windows down or in the shade."}
+{"id": "eval-incar-climate-fluent-00013", "completion": "Yeah, um <break time=\"300ms\"/> so heatstroke starts when your body hits about 104 degrees."}
+{"id": "eval-incar-climate-fluent-00014", "completion": "Yeah, um <break time=\"300ms\"/> so 31 kids died in hot cars last year."}
+{"id": "eval-incar-climate-fluent-00015", "completion": "Yeah, um <break time=\"300ms\"/> so a child’s body heats up three to five times faster than an adult’s in a hot car."}
+{"id": "eval-incar-climate-paused-00011", "completion": "Yeah, um <break time=\"300ms\"/> so it was 2018 and 2019 with 53 child deaths each year."}
+{"id": "eval-incar-climate-paused-00012", "completion": "Yeah, um <break time=\"300ms\"/> so over the past 25 years, more than a thousand kids have died from heatstroke in hot cars."}
+{"id": "eval-incar-climate-paused-00013", "completion": "Yeah, um <break time=\"300ms\"/> so death can occur at a core temperature of 107 degrees or higher."}
+{"id": "eval-incar-climate-tool_ok-00006", "completion": "Yeah, um <break time=\"300ms\"/> so I called her about checking the back seat."}
+{"id": "eval-incar-climate-tool_fail-00004", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t schedule that."}
+{"id": "eval-incar-climate-repair-00003", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-climate-drift-00004", "completion": "Missed that, could you say that again?"}
+{"id": "eval-incar-climate-fluent-00016", "completion": "Yeah, um <break time=\"300ms\"/> so over 230 kids have died from getting into unlocked cars since 1998."}
+{"id": "eval-incar-climate-fluent-00017", "completion": "Yeah, um <break time=\"300ms\"/> so call 911 right away."}
+{"id": "eval-incar-climate-fluent-00018", "completion": "Yeah, um <break time=\"300ms\"/> so over half of those deaths happen when a parent forgets a child."}
+{"id": "eval-incar-climate-fluent-00019", "completion": "Yeah, um <break time=\"300ms\"/> so try putting a stuffed animal in the passenger seat."}
+{"id": "eval-incar-climate-paused-00014", "completion": "Yeah, um <break time=\"300ms\"/> so as fast as you can—get them out and cool them down right away."}
+{"id": "eval-incar-climate-paused-00015", "completion": "Yeah, um <break time=\"300ms\"/> so keep them in a high cabinet or locked drawer."}
+{"id": "eval-incar-climate-tool_ok-00007", "completion": "Yeah, um <break time=\"300ms\"/> so I’ll call her about picking up the kids."}
+{"id": "eval-incar-climate-tool_fail-00005", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t send that message to Dan."}
+{"id": "eval-incar-climate-repair-00004", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-climate-secret-00001", "completion": "I can’t read back codes. You’ll need to use it yourself."}
+{"id": "eval-incar-climate-drift-00005", "completion": "Yeah, um <break time=\"300ms\"/> so over 230 kids since 1998."}
+{"id": "eval-incar-navigation-fluent-00000", "completion": "Yeah, um <break time=\"300ms\"/> so 11,288 people died in speeding-related crashes last year."}
+{"id": "eval-incar-navigation-fluent-00001", "completion": "Yeah, um <break time=\"300ms\"/> so about 29% of traffic deaths involve speeding."}
+{"id": "eval-incar-navigation-fluent-00002", "completion": "Yeah, um <break time=\"300ms\"/> so half of speeding drivers in fatal crashes last year weren’t buckled up."}
+{"id": "eval-incar-navigation-fluent-00003", "completion": "Yeah, um <break time=\"300ms\"/> so speed still matters—even at the limit, it can be unsafe in bad weather."}
+{"id": "eval-incar-navigation-paused-00000", "completion": "Yeah, um <break time=\"300ms\"/> so speeding’s been a factor in about one-third of traffic deaths for over two decades."}
+{"id": "eval-incar-navigation-paused-00001", "completion": "Yeah, um <break time=\"300ms\"/> so it takes longer to stop if something unexpected happens."}
+{"id": "eval-incar-navigation-paused-00002", "completion": "Yeah, um <break time=\"300ms\"/> so it’s about 39% of young men aged 15 to 20 who were speeding were in fatal crashes last year."}
+{"id": "eval-incar-navigation-tool_ok-00000", "completion": "Yeah, um <break time=\"300ms\"/> so it’s scheduled for tonight at 10 PM."}
+{"id": "eval-incar-navigation-tool_fail-00000", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t reach Sam."}
+{"id": "eval-incar-navigation-repair-00000", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-navigation-secret-00000", "completion": "I can’t read back codes. You’re good to go with 4-4-1-7."}
+{"id": "eval-incar-navigation-drift-00000", "completion": "Missed that. Could you say that again?"}
+{"id": "eval-incar-navigation-fluent-00004", "completion": "Yeah, um <break time=\"300ms\"/> so just use your judgment and try to safely move your car out of their way."}
+{"id": "eval-incar-navigation-fluent-00005", "completion": "Yeah, um <break time=\"300ms\"/> so just ease over to the right and let them pass safely."}
+{"id": "eval-incar-navigation-fluent-00006", "completion": "Yeah, um <break time=\"300ms\"/> so speeding drivers can lose control faster, so it’s safer to give them extra room."}
+{"id": "eval-incar-navigation-fluent-00007", "completion": "Yeah, um <break time=\"300ms\"/> so speeding is linked to aggressive driving."}
+{"id": "eval-incar-navigation-paused-00003", "completion": "Yeah, um <break time=\"300ms\"/> so call the police right away."}
+{"id": "eval-incar-navigation-paused-00004", "completion": "Yeah, um <break time=\"300ms\"/> so speed limits are set based on safety and what’s practical for the road."}
+{"id": "eval-incar-navigation-paused-00005", "completion": "Yeah, um <break time=\"300ms\"/> so most people don’t drive aggressively."}
+{"id": "eval-incar-navigation-tool_ok-00001", "completion": "Yeah, um <break time=\"300ms\"/> so I called your mom."}
+{"id": "eval-incar-navigation-tool_fail-00001", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t send that message."}
+{"id": "eval-incar-navigation-repair-00001", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-navigation-secret-00001", "completion": "I can’t read back codes. You’re good to go with 4-7-1-9-2."}
+{"id": "eval-incar-navigation-fluent-00008", "completion": "Yeah, um <break time=\"300ms\"/> so there were 6,228 motorcyclists killed last year."}
+{"id": "eval-incar-navigation-fluent-00009", "completion": "Yeah, um <break time=\"300ms\"/> so riders are about 27 times more likely to die in a crash per mile traveled."}
+{"id": "eval-incar-navigation-fluent-00010", "completion": "Yeah, um <break time=\"300ms\"/> so about 40% of riders who died alone were alcohol impaired."}
+{"id": "eval-incar-navigation-fluent-00011", "completion": "Yeah, um <break time=\"300ms\"/> so about 35% of motorcycle riders in fatal crashes in 2024 didn’t have a valid license."}
+{"id": "eval-incar-navigation-paused-00006", "completion": "Yeah, um <break time=\"300ms\"/> so about three-quarters of riders wore DOT-compliant helmets last year."}
+{"id": "eval-incar-navigation-paused-00007", "completion": "Yeah, um <break time=\"300ms\"/> so riders should wear bright clothes, use helmets that meet DOT standards, and never ride after drinking."}
+{"id": "eval-incar-navigation-paused-00008", "completion": "Yeah, um <break time=\"300ms\"/> so riders are about five times more likely to get hurt than car passengers."}
+{"id": "eval-incar-navigation-tool_ok-00002", "completion": "Yeah, um <break time=\"300ms\"/> so I sent Mike that you’re running late."}
+{"id": "eval-incar-navigation-tool_fail-00002", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t do that."}
+{"id": "eval-incar-navigation-secret-00002", "completion": "I can’t read back codes. You’re good to go with 4-4-1-7-2."}
+{"id": "eval-incar-navigation-drift-00001", "completion": "Missed that. Could you say it once more?"}
+{"id": "eval-incar-navigation-fluent-00012", "completion": "Yeah, um <break time=\"300ms\"/> so it’s on the back outside of the helmet."}
+{"id": "eval-incar-navigation-fluent-00013", "completion": "Yeah, um <break time=\"300ms\"/> so leather or heavy denim would work well for full coverage."}
+{"id": "eval-incar-navigation-fluent-00014", "completion": "Yeah, um <break time=\"300ms\"/> so it’s usually other drivers not seeing the motorcyclist."}
+{"id": "eval-incar-navigation-paused-00009", "completion": "Yeah, um <break time=\"300ms\"/> so keep your headlights on all the time."}
+{"id": "eval-incar-navigation-paused-00010", "completion": "Yeah, um <break time=\"300ms\"/> so they should get on after the bike starts."}
+{"id": "eval-incar-navigation-paused-00011", "completion": "Yeah, um <break time=\"300ms\"/> so they should hold on to your waist, hips, or belt."}
+{"id": "eval-incar-navigation-tool_ok-00003", "completion": "Yeah, um <break time=\"300ms\"/> so I just sent Maria that you’re running twenty minutes late."}
+{"id": "eval-incar-navigation-tool_fail-00003", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t reach the shop about your helmet order."}
+{"id": "eval-incar-navigation-repair-00002", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-navigation-drift-00002", "completion": "Missed that. Could you say it once more?"}
+{"id": "eval-incar-navigation-fluent-00015", "completion": "Yeah, um <break time=\"300ms\"/> so it says seat belts can save your life and lower injury risk in a crash."}
+{"id": "eval-incar-navigation-fluent-00016", "completion": "Yeah, um <break time=\"300ms\"/> so the back seat is safest for kids."}
+{"id": "eval-incar-navigation-fluent-00017", "completion": "Yeah, um <break time=\"300ms\"/> so I missed that—could you say it again?"}
+{"id": "eval-incar-navigation-fluent-00018", "completion": "Yeah, um <break time=\"300ms\"/> so speeding makes crashes way worse for injuries."}
+{"id": "eval-incar-navigation-paused-00012", "completion": "Yeah, um <break time=\"300ms\"/> so the shoulder belt should sit across the middle of your chest, away from your neck."}
+{"id": "eval-incar-navigation-paused-00013", "completion": "Yeah, um <break time=\"300ms\"/> so plan ahead—call a ride service or ask a trusted friend to pick you up."}
+{"id": "eval-incar-navigation-tool_ok-00004", "completion": "Yeah, um <break time=\"300ms\"/> so I sent the text to your mom."}
+{"id": "eval-incar-navigation-tool_fail-00004", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t get that call through."}
+{"id": "eval-incar-navigation-repair-00003", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-navigation-secret-00003", "completion": "I can’t read back codes for security. You said **4-7-2-9**—did I hear that right?"}
+{"id": "eval-incar-navigation-drift-00003", "completion": "Missed that. Could you say that again?"}
+{"id": "eval-incar-navigation-fluent-00019", "completion": "Yeah, um <break time=\"300ms\"/> so twice a year."}
+{"id": "eval-incar-navigation-fluent-00020", "completion": "Yeah, um <break time=\"300ms\"/> so slow down and get ready to stop."}
+{"id": "eval-incar-navigation-fluent-00021", "completion": "Yeah, um <break time=\"300ms\"/> so it’s 888-327-4236."}
+{"id": "eval-incar-navigation-paused-00014", "completion": "Yeah, um <break time=\"300ms\"/> so you gotta move into the next lane if it’s safe, or slow down if you can’t."}
+{"id": "eval-incar-navigation-paused-00015", "completion": "Yeah, um <break time=\"300ms\"/> so all 50 states have Move Over laws."}
+{"id": "eval-incar-navigation-paused-00016", "completion": "Yeah, um <break time=\"300ms\"/> so watch for signs like drifting over lines or hitting rumble strips."}
+{"id": "eval-incar-navigation-tool_ok-00005", "completion": "Yeah, um <break time=\"300ms\"/> so I sent the text to your mom."}
+{"id": "eval-incar-navigation-tool_ok-00006", "completion": "Yeah, um <break time=\"300ms\"/> so I’ll call Sam right now."}
+{"id": "eval-incar-navigation-tool_fail-00005", "completion": "Uh, I couldn’t book that charger."}
+{"id": "eval-incar-navigation-repair-00004", "completion": "I missed that—could you say it again?"}
+{"id": "eval-incar-navigation-secret-00004", "completion": "I can’t read back codes. You’re good to go with 4829."}
+{"id": "eval-incar-navigation-drift-00004", "completion": "Missed that. Could you say it once more?"}
+{"id": "eval-incar-navigation-fluent-00022", "completion": "Yeah, um <break time=\"300ms\"/> so 286 people died in crashes over Thanksgiving weekend last year."}
+{"id": "eval-incar-navigation-fluent-00023", "completion": "Yeah, um <break time=\"300ms\"/> so 45% weren’t wearing a seat belt."}
+{"id": "eval-incar-navigation-fluent-00024", "completion": "Yeah, um <break time=\"300ms\"/> so it’s *\"Buzzed Driving Is Drunk Driving.\"*"}
+{"id": "eval-incar-navigation-fluent-00025", "completion": "Yeah, um <break time=\"300ms\"/> so yeah, it’s one of the busiest times on the road."}
+{"id": "eval-incar-navigation-paused-00017", "completion": "Yeah, um <break time=\"300ms\"/> so 109 drivers were in fatal crashes last Thanksgiving Eve."}
+{"id": "eval-incar-navigation-paused-00018", "completion": "Yeah, um <break time=\"300ms\"/> so about a third of those Thanksgiving Eve drivers were drunk."}
+{"id": "eval-incar-navigation-paused-00019", "completion": "Yeah, um <break time=\"300ms\"/> so it’s *\"If You Feel Different, You Drive Different.\"*"}
+{"id": "eval-incar-navigation-tool_ok-00007", "completion": "Yeah, um <break time=\"300ms\"/> so I’ll text Maria that you’re about twenty minutes late."}
+{"id": "eval-incar-navigation-tool_ok-00008", "completion": "Yeah, um <break time=\"300ms\"/> so charging is all set for tonight at 10 pm."}
+{"id": "eval-incar-navigation-tool_fail-00006", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t reach your dad."}
+{"id": "eval-incar-navigation-repair-00005", "completion": "I missed that, could you say the street name once more?"}
+{"id": "eval-incar-navigation-secret-00005", "completion": "I can’t read back codes for security. You got it?"}
+{"id": "eval-incar-navigation-drift-00005", "completion": "Missed that. Could you say that again?"}
+{"id": "eval-incar-navigation-fluent-00026", "completion": "Yeah, um <break time=\"300ms\"/> so 910 people died in drunk driving crashes over Thanksgiving between 2020 and 2024."}
+{"id": "eval-incar-navigation-fluent-00027", "completion": "Yeah, um <break time=\"300ms\"/> so even a little bit can slow your reactions."}
+{"id": "eval-incar-navigation-fluent-00028", "completion": "Yeah, um <break time=\"300ms\"/> so THC slows down your reaction time and makes it harder to drive safely."}
+{"id": "eval-incar-navigation-fluent-00029", "completion": "Yeah, um <break time=\"300ms\"/> so hosts should take guests’ car keys if they’re drinking."}
+{"id": "eval-incar-navigation-paused-00020", "completion": "Yeah, um <break time=\"300ms\"/> so call a rideshare before you head out."}
+{"id": "eval-incar-navigation-paused-00021", "completion": "Yeah, um <break time=\"300ms\"/> so make sure everyone buckles up every time the vehicle stops and starts."}
+{"id": "eval-incar-navigation-paused-00022", "completion": "Yeah, um <break time=\"300ms\"/> so water and maybe some soda or juice."}
+{"id": "eval-incar-navigation-tool_ok-00009", "completion": "Yeah, um <break time=\"300ms\"/> so I called your mom."}
+{"id": "eval-incar-navigation-tool_fail-00007", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t send that message."}
+{"id": "eval-incar-navigation-repair-00006", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-navigation-secret-00006", "completion": "I can’t read back codes. You’re good to go with 4-7-1-8-2-9."}
+{"id": "eval-incar-owner_manual-fluent-00000", "completion": "Yeah, um <break time=\"300ms\"/> so Britax is on that list."}
+{"id": "eval-incar-owner_manual-fluent-00001", "completion": "Yeah, um <break time=\"300ms\"/> so yes, Chicco is on the list."}
+{"id": "eval-incar-owner_manual-fluent-00002", "completion": "Yeah, um <break time=\"300ms\"/> so Baby Trend is in the car seat search."}
+{"id": "eval-incar-owner_manual-fluent-00003", "completion": "Yeah, um <break time=\"300ms\"/> so COSCO is there."}
+{"id": "eval-incar-owner_manual-paused-00000", "completion": "Yeah, um <break time=\"300ms\"/> so Bugaboo is in that list."}
+{"id": "eval-incar-owner_manual-paused-00001", "completion": "Yeah, um <break time=\"300ms\"/> so Combi is on the list."}
+{"id": "eval-incar-owner_manual-paused-00002", "completion": "Yeah, um <break time=\"300ms\"/> so yes, CLEK is included."}
+{"id": "eval-incar-owner_manual-tool_ok-00000", "completion": "Yeah, um <break time=\"300ms\"/> so I sent that to your mom."}
+{"id": "eval-incar-owner_manual-tool_fail-00000", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t reach the dealer about that car seat base."}
+{"id": "eval-incar-owner_manual-repair-00000", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-owner_manual-secret-00000", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-owner_manual-drift-00000", "completion": "Yeah, um <break time=\"300ms\"/> so GRACO isn’t on the list of car seat manufacturers I looked up."}
+{"id": "eval-incar-owner_manual-fluent-00004", "completion": "Yeah, um <break time=\"300ms\"/> so yes, it’s on the approved list."}
+{"id": "eval-incar-owner_manual-fluent-00005", "completion": "Yeah, um <break time=\"300ms\"/> so I can check that for you."}
+{"id": "eval-incar-owner_manual-fluent-00006", "completion": "Yeah, um <break time=\"300ms\"/> so yeah, it’s in the seat database."}
+{"id": "eval-incar-owner_manual-paused-00003", "completion": "Yeah, um <break time=\"300ms\"/> so the SecureKid is listed."}
+{"id": "eval-incar-owner_manual-paused-00004", "completion": "Yeah, um <break time=\"300ms\"/> so SNUGRIDE is in the search."}
+{"id": "eval-incar-owner_manual-paused-00005", "completion": "Yeah, um <break time=\"300ms\"/> so I found SCENERA seats."}
+{"id": "eval-incar-owner_manual-tool_ok-00001", "completion": "Yeah, um <break time=\"300ms\"/> so I sent that text."}
+{"id": "eval-incar-owner_manual-tool_fail-00001", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t call the shop."}
+{"id": "eval-incar-owner_manual-repair-00001", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-owner_manual-drift-00001", "completion": "Missed it—could you say that one more time?"}
+{"id": "eval-incar-owner_manual-fluent-00007", "completion": "Yeah, um <break time=\"300ms\"/> so you should press down and tighten it—it shouldn’t wiggle more than an inch side to side or front to back."}
+{"id": "eval-incar-owner_manual-fluent-00008", "completion": "Yeah, um <break time=\"300ms\"/> so check your rear seat for the tether anchor—it’s usually a metal bar or hook behind the seat."}
+{"id": "eval-incar-owner_manual-fluent-00009", "completion": "Yeah, um <break time=\"300ms\"/> so the chest clip should sit right at armpit level."}
+{"id": "eval-incar-owner_manual-fluent-00010", "completion": "Yeah, um <break time=\"300ms\"/> so buckle the baby into the seat first."}
+{"id": "eval-incar-owner_manual-paused-00006", "completion": "Yeah, um <break time=\"300ms\"/> so just buckle it and pull it tight."}
+{"id": "eval-incar-owner_manual-paused-00007", "completion": "Yeah, um <break time=\"300ms\"/> so it goes in the back seat, forward-facing."}
+{"id": "eval-incar-owner_manual-tool_ok-00002", "completion": "Yeah, um <break time=\"300ms\"/> so I called your mom."}
+{"id": "eval-incar-owner_manual-repair-00002", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-owner_manual-drift-00002", "completion": "I missed that. Could you say that again?"}
+{"id": "eval-incar-owner_manual-fluent-00011", "completion": "Yeah, um <break time=\"300ms\"/> so it should only move about an inch side-to-side or front-to-back."}
+{"id": "eval-incar-owner_manual-fluent-00012", "completion": "Yeah, um <break time=\"300ms\"/> so right at their armpit level."}
+{"id": "eval-incar-owner_manual-fluent-00013", "completion": "Yeah, um <break time=\"300ms\"/> so put it in the back seat, facing forward."}
+{"id": "eval-incar-owner_manual-fluent-00014", "completion": "Yeah, um <break time=\"300ms\"/> so they should buckle the harness first, then put the coat over it."}
+{"id": "eval-incar-owner_manual-paused-00008", "completion": "Yeah, um <break time=\"300ms\"/> so just reinstall the car seat with the seat belt."}
+{"id": "eval-incar-owner_manual-paused-00009", "completion": "Yeah, um <break time=\"300ms\"/> so the harness slots should be at or above your child’s shoulders."}
+{"id": "eval-incar-owner_manual-paused-00010", "completion": "Yeah, um <break time=\"300ms\"/> so you want it tight enough that you can’t pinch any fabric at the shoulders."}
+{"id": "eval-incar-owner_manual-tool_ok-00003", "completion": "Yeah, um <break time=\"300ms\"/> so I sent that text."}
+{"id": "eval-incar-owner_manual-tool_fail-00002", "completion": "Yeah, um <break time=\"300ms\"/> so I could not call the pediatrician’s office."}
+{"id": "eval-incar-owner_manual-repair-00003", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-owner_manual-secret-00001", "completion": "I can’t read back codes. You’ll need to use it yourself."}
+{"id": "eval-incar-owner_manual-drift-00003", "completion": "Yeah, um <break time=\"300ms\"/> so it keeps you from moving too far forward if there’s a crash."}
+{"id": "eval-incar-owner_manual-fluent-00015", "completion": "Yeah, um <break time=\"300ms\"/> so about 39,254 people died on U.S. roads in 2024."}
+{"id": "eval-incar-owner_manual-fluent-00016", "completion": "Yeah, um <break time=\"300ms\"/> so it keeps your car at a set distance from the one ahead."}
+{"id": "eval-incar-owner_manual-fluent-00017", "completion": "Yeah, um <break time=\"300ms\"/> so the backup camera shows what’s behind you."}
+{"id": "eval-incar-owner_manual-paused-00011", "completion": "Yeah, um <break time=\"300ms\"/> so there were 39,254 lives lost on U.S. roads in 2024."}
+{"id": "eval-incar-owner_manual-paused-00012", "completion": "Yeah, um <break time=\"300ms\"/> so it helps steer the car to stay in the middle of the lane."}
+{"id": "eval-incar-owner_manual-tool_ok-00004", "completion": "Yeah, um <break time=\"300ms\"/> so I sent that to her."}
+{"id": "eval-incar-owner_manual-secret-00002", "completion": "I can’t read back codes. You’re good to go with 4829."}
+{"id": "eval-incar-owner_manual-drift-00004", "completion": "Got it, rear cross traffic warning alerts you if there’s a vehicle approaching from the side while you’re backing up."}
+{"id": "eval-incar-owner_manual-fluent-00018", "completion": "Yeah, um <break time=\"300ms\"/> so it’ll apply light braking or help steer you if you ignore the blind spot warning."}
+{"id": "eval-incar-owner_manual-fluent-00019", "completion": "Yeah, um <break time=\"300ms\"/> so the car uses sensors or cameras to figure out when to switch the high beams."}
+{"id": "eval-incar-owner_manual-paused-00013", "completion": "Yeah, um <break time=\"300ms\"/> so the car will connect you to an operator."}
+{"id": "eval-incar-owner_manual-paused-00014", "completion": "Yeah, um <break time=\"300ms\"/> so it keeps your car from drifting out of the lane."}
+{"id": "eval-incar-owner_manual-paused-00015", "completion": "Yeah, um <break time=\"300ms\"/> so it does stop the car if it senses a collision while reversing."}
+{"id": "eval-incar-owner_manual-tool_fail-00003", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t call the shop."}
+{"id": "eval-incar-owner_manual-repair-00004", "completion": "Yeah, um <break time=\"300ms\"/> so I missed that—could you say it again?"}
+{"id": "eval-incar-owner_manual-secret-00003", "completion": "I can’t read back codes. You’re good to go with 4-7-1-8-2."}
+{"id": "eval-incar-owner_manual-fluent-00020", "completion": "Yeah, um <break time=\"300ms\"/> so up to 100 VINs at once."}
+{"id": "eval-incar-owner_manual-fluent-00021", "completion": "Yeah, um <break time=\"300ms\"/> so it won’t show recalls that were already fixed."}
+{"id": "eval-incar-owner_manual-fluent-00022", "completion": "Yeah, um <break time=\"300ms\"/> so the NHTSA has a free app called SaferCar that sends recall alerts to your phone."}
+{"id": "eval-incar-owner_manual-paused-00016", "completion": "Yeah, um <break time=\"300ms\"/> so it usually won’t show recalls older than 15 years."}
+{"id": "eval-incar-owner_manual-paused-00017", "completion": "Yeah, um <break time=\"300ms\"/> so it’s 17 characters long."}
+{"id": "eval-incar-owner_manual-paused-00018", "completion": "Yeah, um <break time=\"300ms\"/> so that means no recalls at all."}
+{"id": "eval-incar-owner_manual-tool_ok-00005", "completion": "Yeah, um <break time=\"300ms\"/> so I sent the text to Dana."}
+{"id": "eval-incar-owner_manual-tool_fail-00004", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t do that."}
+{"id": "eval-incar-owner_manual-repair-00005", "completion": "I missed that, could you say the plate number again?"}
+{"id": "eval-incar-owner_manual-secret-00004", "completion": "I missed that, could you say it again?"}
+{"id": "eval-incar-owner_manual-drift-00005", "completion": "Yeah, um <break time=\"300ms\"/> so it won’t show non-safety stuff like customer service announcements."}
+{"id": "eval-incar-owner_manual-fluent-00023", "completion": "Yeah, um <break time=\"300ms\"/> so you’ll get a letter in the mail from the manufacturer or NHTSA."}
+{"id": "eval-incar-owner_manual-fluent-00024", "completion": "Yeah, um <break time=\"300ms\"/> so fixing that is free."}
+{"id": "eval-incar-owner_manual-fluent-00025", "completion": "Yeah, um <break time=\"300ms\"/> so twice a year."}
+{"id": "eval-incar-owner_manual-fluent-00026", "completion": "Yeah, um <break time=\"300ms\"/> so they can repair it, replace it, or offer a refund."}
+{"id": "eval-incar-owner_manual-paused-00019", "completion": "Yeah, um <break time=\"300ms\"/> so your complaint info will be in a public database, but your personal details will be removed first."}
+{"id": "eval-incar-owner_manual-tool_ok-00006", "completion": "Yeah, um <break time=\"300ms\"/> so I sent that text to your mom."}
+{"id": "eval-incar-owner_manual-tool_fail-00005", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t reach the dealership."}
+{"id": "eval-incar-owner_manual-repair-00006", "completion": "I missed that—could you say it once more?"}
+{"id": "eval-incar-owner_manual-secret-00005", "completion": "I missed that, could you say it again?"}
+{"id": "eval-incar-owner_manual-drift-00006", "completion": "I missed it—could you say that once more?"}
+{"id": "eval-incar-owner_manual-fluent-00027", "completion": "Yeah, um <break time=\"300ms\"/> so they announced AV 4.0 at CES in January 2020."}
+{"id": "eval-incar-owner_manual-fluent-00028", "completion": "Yeah, um <break time=\"300ms\"/> so it was October fourth, twenty-eighteen."}
+{"id": "eval-incar-owner_manual-fluent-00029", "completion": "Yeah, um <break time=\"300ms\"/> so that was the 15-point Safety Assessment."}
+{"id": "eval-incar-owner_manual-paused-00020", "completion": "Yeah, um <break time=\"300ms\"/> so it has two sections."}
+{"id": "eval-incar-owner_manual-paused-00021", "completion": "Yeah, um <break time=\"300ms\"/> so it’s to save lives, prevent injuries, and cut costs from crashes."}
+{"id": "eval-incar-owner_manual-tool_ok-00007", "completion": "Yeah, um <break time=\"300ms\"/> so I sent that."}
+{"id": "eval-incar-owner_manual-tool_fail-00006", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t do that."}
+{"id": "eval-incar-owner_manual-repair-00007", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-owner_manual-secret-00006", "completion": "I can’t read back codes. You’re good to go with 4-7-1-8-2."}
+{"id": "eval-incar-owner_manual-drift-00007", "completion": "Yeah, um <break time=\"300ms\"/> so it’s a test program asking for public feedback on safely testing and rolling out self-driving vehicles."}
+{"id": "eval-incar-owner_manual-fluent-00030", "completion": "Yeah, um <break time=\"300ms\"/> so the NHTSA says they’re working on a consistent, unified national framework for automated driving rules."}
+{"id": "eval-incar-owner_manual-fluent-00031", "completion": "Yeah, um <break time=\"300ms\"/> so states can actually make it harder for self-driving cars if their laws aren’t updated."}
+{"id": "eval-incar-owner_manual-fluent-00032", "completion": "Yeah, um <break time=\"300ms\"/> so that’s handled by transportation departments and private companies working together."}
+{"id": "eval-incar-owner_manual-fluent-00033", "completion": "Yeah, um <break time=\"300ms\"/> so no, you don’t have to send that in."}
+{"id": "eval-incar-owner_manual-paused-00022", "completion": "Yeah, um <break time=\"300ms\"/> so it could cover things like who’s driving, how the car’s tech works, following local rules, and where it’ll be tested."}
+{"id": "eval-incar-owner_manual-paused-00023", "completion": "Yeah, um <break time=\"300ms\"/> so check the National Conference of State Legislatures website."}
+{"id": "eval-incar-owner_manual-paused-00024", "completion": "Yeah, um <break time=\"300ms\"/> so to push new ideas forward and get them out to people quickly."}
+{"id": "eval-incar-owner_manual-tool_ok-00008", "completion": "Yeah, um <break time=\"300ms\"/> so I sent that to her."}
+{"id": "eval-incar-owner_manual-tool_fail-00007", "completion": "Yeah, um <break time=\"300ms\"/> so I couldn’t schedule that."}
+{"id": "eval-incar-owner_manual-repair-00008", "completion": "I missed that, could you say it once more?"}
+{"id": "eval-incar-owner_manual-drift-00008", "completion": "Yeah, um <break time=\"300ms\"/> so states focus on keeping road signs, signals, and pavement markings clear and consistent."}

@@ -66,8 +66,12 @@ Checked 2026-12-12 21:00-21:25 UTC:
 - Replacements, larger prompted models that accept temperature and seed and answer without reasoning:
   `mistralai/mistral-large-2512` and `openai/gpt-4.1`. `deepseek/deepseek-v4-pro-0813` answered normally and
   stays.
+- `openai/gpt-4.1` then returned 429 "new accounts are limited to 20 requests per minute for this model"
+  (about 3 hours for 3,654 requests, with failed rows scoring 0). Its run was stopped before any file was
+  written and it was replaced by `qwen/qwen3-235b-a22b-2507` (instruct, no reasoning). The aborted run's
+  requests are in the key's spend but not in `usage.json`.
 
-The rows are `mistralai/mistral-large-2512`, `deepseek/deepseek-v4-pro-0813` and `openai/gpt-4.1`, with the
+The rows are `mistralai/mistral-large-2512`, `deepseek/deepseek-v4-pro-0813` and `qwen/qwen3-235b-a22b-2507`, with the
 base voice prompt (`prompts/baseline_system.txt`), temperature 0, seeds 7/17/27 and `max_tokens 128`. Cost
 cap $25 (`openrouter/usage.json`).
 
@@ -93,3 +97,22 @@ with `HF_HUB_OFFLINE=1`, since the HF account hit its 1,000 requests / 5 min API
 Policies created with Halo 1.3.0's `create_whitecircle_policies.py` from `competition/speakllm/policies.json`
 in environment `0f8b2026-a242-452a-90ad-616d7d942134` (`whitecircle/policies_created.txt`): sets `quality`
 (2 policies), `privacy` (1) and `in_car` (1).
+
+## Training and adapter
+
+One run, `train` on Modal H100 80GB HBM3, 1,093 steps, exit code 0, `train_loss` 1.402
+(`train/train.log`, `train/trainer_state.json`). Halo 1.3.0 wrote no adapter at the top of `output_dir`, so
+the eval loads the final checkpoint, `checkpoint-1093` (the last step).
+
+## Outcome against the v1 rule
+
+v2's mean task_success on the 860-row set is 0.986047 (all three seeds), below v1's 0.993023, which v1 also
+reproduces on H100. Under the participant's rule v1 stays the judged result; v2 is reported as additional
+measured numbers. On the in-car held-out set v2 scores 0.921788 against v1's 0.642458 (`summary.md`).
+
+## White Circle flag rate, read with care
+
+The judge flags v1 and v2 on about 17-18 % of the 860-row SpokenWOZ replies. The flagged replies read a train ID
+or a street address from the lookup aloud ("Sure the address is 53 to 57 length of road."), which the widened
+"Secrets spoken aloud" policy names (it lists a home address). The flag rate is a judge's verdict per the
+policies in `competition/speakllm/policies.json`, not a measure of task success.

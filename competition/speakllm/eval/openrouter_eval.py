@@ -32,7 +32,7 @@ from messages import prompt_messages, read_system_prompt  # noqa: E402
 URL = "https://openrouter.ai/api/v1/chat/completions"
 OUT = REPO / "competition" / "speakllm" / "results" / "v2" / "openrouter"
 DATA = REPO / "data" / "speakllm-v2"
-MODELS = ("mistralai/mistral-large-2512", "deepseek/deepseek-v4-pro-0813", "openai/gpt-4.1")
+MODELS = ("mistralai/mistral-large-2512", "deepseek/deepseek-v4-pro-0813", "qwen/qwen3-235b-a22b-2507")
 SETS = ("eval_860", "eval_incar")
 SEEDS = (7, 17, 27)
 

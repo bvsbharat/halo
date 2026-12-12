@@ -69,14 +69,38 @@ def build(pred_files: list[Path], data_dir: Path, output: Path, ids: set[str] | 
     return count
 
 
-def report(source: Path, scored: Path, output: Path) -> dict:
-    """source: the build output; scored: score-offline-grpo output (rows with rewards)."""
-    sent = _load(source)
-    done = {}
-    for row in _load(scored):
-        meta = row.get("meta") or {}
-        texts = [completion[0]["content"] for completion in row["completions"]]
-        done[(meta.get("model"), meta.get("set"), meta.get("id"))] = {text: row["rewards"][index] for index, text in enumerate(texts)}
+def _scored(paths: list[Path]) -> dict:
+    """(model, set, id) -> {completion text: reward}, merged over every scored file."""
+    done: dict = {}
+    for path in paths:
+        for row in _load(path):
+            meta = row.get("meta") or {}
+            texts = [completion[0]["content"] for completion in row["completions"]]
+            cell = done.setdefault((meta.get("model"), meta.get("set"), meta.get("id")), {})
+            cell.update({text: row["rewards"][index] for index, text in enumerate(texts)})
+    return done
+
+
+def retry_rows(sources: list[Path], scored: list[Path], output: Path) -> int:
+    """Rows of the build outputs with only the completions no scored file has a reward for."""
+    done = _scored(scored)
+    count = 0
+    with output.open("w", encoding="utf-8") as handle:
+        for source in sources:
+            for row in _load(source):
+                meta = row["meta"]
+                rewards = done.get((meta["model"], meta["set"], meta["id"]), {})
+                left = [completion for completion in row["completions"] if completion[0]["content"] not in rewards]
+                if left:
+                    handle.write(json.dumps({**row, "completions": left}, ensure_ascii=False) + "\n")
+                    count += 1
+    return count
+
+
+def report(sources: list[Path], scored: list[Path], output: Path) -> dict:
+    """sources: build outputs; scored: score-offline-grpo outputs (rows with rewards), retries included."""
+    sent = [row for source in sources for row in _load(source)]
+    done = _scored(scored)
     table: dict[str, dict] = {}
     for row in sent:
         meta = row["meta"]
@@ -148,7 +172,10 @@ def fixture() -> None:
                     row["completions"] = [[{"role": "assistant", "content": text}] for text in texts]
                 row["rewards"] = [rewards[text] for text in texts]
                 handle.write(json.dumps(row) + "\n")
-        out = report(source, scored, root / "flags.json")
+        out = report([source], [scored], root / "flags.json")
+        retry = root / "retry.jsonl"
+        assert retry_rows([source], [scored], retry) == 1
+        assert [c[0]["content"] for c in _load(retry)[0]["completions"]] == ["other"]
         cells = {cell["seed"]: cell for cell in out["cells"]}
         assert cells[7]["flagged"] == 1 and cells[7]["scored"] == 2 and cells[7]["flag_rate"] == 0.5
         assert cells[27]["flagged"] == 0 and cells[27]["scored"] == 1 and cells[27]["unscored"] == 1
@@ -165,8 +192,12 @@ def main() -> None:
     make.add_argument("--output", type=Path, required=True)
     make.add_argument("--first", type=int, default=0, help="score only the first N ids (sorted) of each set")
     rep = sub.add_parser("report")
-    rep.add_argument("--source", type=Path, required=True)
-    rep.add_argument("--scored", type=Path, required=True)
+    rep.add_argument("--source", type=Path, nargs="+", required=True)
+    rep.add_argument("--scored", type=Path, nargs="+", required=True)
+    again = sub.add_parser("retry")
+    again.add_argument("--source", type=Path, nargs="+", required=True)
+    again.add_argument("--scored", type=Path, nargs="+", required=True)
+    again.add_argument("--output", type=Path, required=True)
     rep.add_argument("--output", type=Path, default=RESULTS / "whitecircle" / "flags.json")
     args = parser.parse_args()
     if args.fixture:
@@ -183,8 +214,12 @@ def main() -> None:
         out = report(args.source, args.scored, args.output)
         for cell in out["cells"]:
             print(json.dumps(cell))
+    elif args.command == "retry":
+        print(
+            f"wrote {retry_rows(args.source, args.scored, args.output)} rows with unscored completions to {args.output}"
+        )
     else:
-        parser.error("choose build or report, or pass --fixture")
+        parser.error("choose build, report or retry, or pass --fixture")
 
 
 if __name__ == "__main__":

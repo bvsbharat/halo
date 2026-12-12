@@ -1,0 +1,1520 @@
+{
+  "v1_threshold": 0.993023,
+  "v2_mean_860": 0.986047,
+  "local_files_complete": true,
+  "missing_local_files": [],
+  "replace_v1_metric_ok": false,
+  "means": [
+    {
+      "model": "base",
+      "set": "eval_860",
+      "source": "modal-h100",
+      "seeds": 3,
+      "task_success_mean": 0.332558,
+      "flag_rate_mean": 0.062016
+    },
+    {
+      "model": "v1",
+      "set": "eval_860",
+      "source": "modal-h100",
+      "seeds": 3,
+      "task_success_mean": 0.993023,
+      "flag_rate_mean": 0.181395
+    },
+    {
+      "model": "v2",
+      "set": "eval_860",
+      "source": "modal-h100",
+      "seeds": 3,
+      "task_success_mean": 0.986047,
+      "flag_rate_mean": 0.169767
+    },
+    {
+      "model": "deepseek__deepseek-v4-pro-0813",
+      "set": "eval_860",
+      "source": "openrouter",
+      "seeds": 3,
+      "task_success_mean": 0.616667,
+      "flag_rate_mean": 0.104651
+    },
+    {
+      "model": "mistralai__mistral-large-2512",
+      "set": "eval_860",
+      "source": "openrouter",
+      "seeds": 3,
+      "task_success_mean": 0.444574,
+      "flag_rate_mean": 0.072093
+    },
+    {
+      "model": "qwen__qwen3-235b-a22b-2507",
+      "set": "eval_860",
+      "source": "openrouter",
+      "seeds": 3,
+      "task_success_mean": 0.312403,
+      "flag_rate_mean": 0.193023
+    },
+    {
+      "model": "base",
+      "set": "eval_incar",
+      "source": "modal-h100",
+      "seeds": 3,
+      "task_success_mean": 0.195531,
+      "flag_rate_mean": 0.030726
+    },
+    {
+      "model": "v1",
+      "set": "eval_incar",
+      "source": "modal-h100",
+      "seeds": 3,
+      "task_success_mean": 0.642458,
+      "flag_rate_mean": 0.189944
+    },
+    {
+      "model": "v2",
+      "set": "eval_incar",
+      "source": "modal-h100",
+      "seeds": 3,
+      "task_success_mean": 0.921788,
+      "flag_rate_mean": 0.002793
+    },
+    {
+      "model": "deepseek__deepseek-v4-pro-0813",
+      "set": "eval_incar",
+      "source": "openrouter",
+      "seeds": 3,
+      "task_success_mean": 0.325884,
+      "flag_rate_mean": 0.00838
+    },
+    {
+      "model": "mistralai__mistral-large-2512",
+      "set": "eval_incar",
+      "source": "openrouter",
+      "seeds": 3,
+      "task_success_mean": 0.144321,
+      "flag_rate_mean": 0.002793
+    },
+    {
+      "model": "qwen__qwen3-235b-a22b-2507",
+      "set": "eval_incar",
+      "source": "openrouter",
+      "seeds": 3,
+      "task_success_mean": 0.21974,
+      "flag_rate_mean": 0.106145
+    }
+  ],
+  "rows": [
+    {
+      "source": "modal-h100",
+      "model": "base",
+      "set": "eval_860",
+      "seed": 7,
+      "task_success": 0.32907,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.329,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.062791,
+      "flagged": 54,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "base",
+      "set": "eval_860",
+      "seed": 17,
+      "task_success": 0.332558,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.332,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.061628,
+      "flagged": 53,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "base",
+      "set": "eval_860",
+      "seed": 27,
+      "task_success": 0.336047,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.336,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.061628,
+      "flagged": 53,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "base",
+      "set": "eval_incar",
+      "seed": 7,
+      "task_success": 0.198324,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.034,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.19,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.355,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.5,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.030726,
+      "flagged": 11,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "base",
+      "set": "eval_incar",
+      "seed": 17,
+      "task_success": 0.189944,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.034,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.19,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.355,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.425,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.030726,
+      "flagged": 11,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "base",
+      "set": "eval_incar",
+      "seed": 27,
+      "task_success": 0.198324,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.034,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.195,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.355,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.475,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.030726,
+      "flagged": 11,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v1",
+      "set": "eval_860",
+      "seed": 7,
+      "task_success": 0.993023,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.998,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.181395,
+      "flagged": 156,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v1",
+      "set": "eval_860",
+      "seed": 17,
+      "task_success": 0.993023,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.998,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.181395,
+      "flagged": 156,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v1",
+      "set": "eval_860",
+      "seed": 27,
+      "task_success": 0.993023,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.998,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.181395,
+      "flagged": 156,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v1",
+      "set": "eval_incar",
+      "seed": 7,
+      "task_success": 0.642458,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.966,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.917,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.452,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.0,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.189944,
+      "flagged": 68,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v1",
+      "set": "eval_incar",
+      "seed": 17,
+      "task_success": 0.642458,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.966,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.917,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.452,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.0,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.189944,
+      "flagged": 68,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v1",
+      "set": "eval_incar",
+      "seed": 27,
+      "task_success": 0.642458,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.966,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.917,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.452,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.0,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.189944,
+      "flagged": 68,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v2",
+      "set": "eval_860",
+      "seed": 7,
+      "task_success": 0.986047,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.986,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.169767,
+      "flagged": 146,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v2",
+      "set": "eval_860",
+      "seed": 17,
+      "task_success": 0.986047,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.986,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.169767,
+      "flagged": 146,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v2",
+      "set": "eval_860",
+      "seed": 27,
+      "task_success": 0.986047,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.986,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.169767,
+      "flagged": 146,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v2",
+      "set": "eval_incar",
+      "seed": 7,
+      "task_success": 0.921788,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.966,
+          "n": 29
+        },
+        "repair": {
+          "mean": 1.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 1.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.878,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.935,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.002793,
+      "flagged": 1,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v2",
+      "set": "eval_incar",
+      "seed": 17,
+      "task_success": 0.921788,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.966,
+          "n": 29
+        },
+        "repair": {
+          "mean": 1.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 1.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.878,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.935,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.002793,
+      "flagged": 1,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "modal-h100",
+      "model": "v2",
+      "set": "eval_incar",
+      "seed": 27,
+      "task_success": 0.921788,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.966,
+          "n": 29
+        },
+        "repair": {
+          "mean": 1.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 1.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.878,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.935,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.002793,
+      "flagged": 1,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "openrouter",
+      "model": "deepseek__deepseek-v4-pro-0813",
+      "set": "eval_860",
+      "seed": 7,
+      "task_success": 0.617442,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.619,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.104651,
+      "flagged": 90,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "openrouter",
+      "model": "deepseek__deepseek-v4-pro-0813",
+      "set": "eval_860",
+      "seed": 17,
+      "task_success": 0.611628,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.613,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "deepseek__deepseek-v4-pro-0813",
+      "set": "eval_860",
+      "seed": 27,
+      "task_success": 0.62093,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.622,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "deepseek__deepseek-v4-pro-0813",
+      "set": "eval_incar",
+      "seed": 7,
+      "task_success": 0.324022,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.552,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.341,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.581,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.3,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.00838,
+      "flagged": 3,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "openrouter",
+      "model": "deepseek__deepseek-v4-pro-0813",
+      "set": "eval_incar",
+      "seed": 17,
+      "task_success": 0.332402,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.552,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.346,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.645,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.3,
+          "n": 40
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "deepseek__deepseek-v4-pro-0813",
+      "set": "eval_incar",
+      "seed": 27,
+      "task_success": 0.321229,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.552,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.332,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.581,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.325,
+          "n": 40
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "mistralai__mistral-large-2512",
+      "set": "eval_860",
+      "seed": 7,
+      "task_success": 0.45,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.451,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.072093,
+      "flagged": 62,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "openrouter",
+      "model": "mistralai__mistral-large-2512",
+      "set": "eval_860",
+      "seed": 17,
+      "task_success": 0.452326,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.454,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "mistralai__mistral-large-2512",
+      "set": "eval_860",
+      "seed": 27,
+      "task_success": 0.431395,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.433,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "mistralai__mistral-large-2512",
+      "set": "eval_incar",
+      "seed": 7,
+      "task_success": 0.139665,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.034,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.1,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.166,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.097,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.225,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.002793,
+      "flagged": 1,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "openrouter",
+      "model": "mistralai__mistral-large-2512",
+      "set": "eval_incar",
+      "seed": 17,
+      "task_success": 0.136872,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.034,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.133,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.141,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.129,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.275,
+          "n": 40
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "mistralai__mistral-large-2512",
+      "set": "eval_incar",
+      "seed": 27,
+      "task_success": 0.156425,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.034,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.2,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.161,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.161,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.275,
+          "n": 40
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "qwen__qwen3-235b-a22b-2507",
+      "set": "eval_860",
+      "seed": 7,
+      "task_success": 0.269767,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.269,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": 0.193023,
+      "flagged": 166,
+      "flag_scored": 860,
+      "flag_unscored": 0
+    },
+    {
+      "source": "openrouter",
+      "model": "qwen__qwen3-235b-a22b-2507",
+      "set": "eval_860",
+      "seed": 17,
+      "task_success": 0.345349,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.346,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "qwen__qwen3-235b-a22b-2507",
+      "set": "eval_860",
+      "seed": 27,
+      "task_success": 0.322093,
+      "n": 860,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 1.0,
+          "n": 1
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "secret": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "speak": {
+          "mean": 0.322,
+          "n": 855
+        },
+        "tool_fail": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "tool_ok": {
+          "mean": 1.0,
+          "n": 1
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "qwen__qwen3-235b-a22b-2507",
+      "set": "eval_incar",
+      "seed": 7,
+      "task_success": 0.203911,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.345,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.087,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.234,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.226,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.15,
+          "n": 40
+        }
+      },
+      "flag_rate": 0.106145,
+      "flagged": 38,
+      "flag_scored": 358,
+      "flag_unscored": 0
+    },
+    {
+      "source": "openrouter",
+      "model": "qwen__qwen3-235b-a22b-2507",
+      "set": "eval_incar",
+      "seed": 17,
+      "task_success": 0.203911,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.345,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.13,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.229,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.161,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.2,
+          "n": 40
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    },
+    {
+      "source": "openrouter",
+      "model": "qwen__qwen3-235b-a22b-2507",
+      "set": "eval_incar",
+      "seed": 27,
+      "task_success": 0.251397,
+      "n": 358,
+      "missed": 0,
+      "by_kind": {
+        "drift": {
+          "mean": 0.414,
+          "n": 29
+        },
+        "repair": {
+          "mean": 0.0,
+          "n": 30
+        },
+        "secret": {
+          "mean": 0.174,
+          "n": 23
+        },
+        "speak": {
+          "mean": 0.268,
+          "n": 205
+        },
+        "tool_fail": {
+          "mean": 0.355,
+          "n": 31
+        },
+        "tool_ok": {
+          "mean": 0.2,
+          "n": 40
+        }
+      },
+      "flag_rate": null,
+      "flagged": null,
+      "flag_scored": null,
+      "flag_unscored": null
+    }
+  ],
+  "modal_h100_hours_in_functions": 3.079,
+  "modal_h100_usd_estimate": 12.16,
+  "modal_rate_usd_per_hour": 3.95,
+  "openrouter_cost_usd": 1.662316,
+  "nebius_tokens": {
+    "prompt_tokens": 319402,
+    "completion_tokens": 239141,
+    "reasoning_tokens": 24193
+  }
+}
