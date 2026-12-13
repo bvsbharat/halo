@@ -11,10 +11,10 @@ MODE="${1:?baseline or adapter}"
 MODEL="${MODEL:-mistralai/Ministral-3-8B-Instruct-2512-BF16}"
 ADAPTER="${ADAPTER:-BharatBvs/SpeakLLM-3-8B-Instruct}"
 OUTDIR="${OUTDIR:-/tmp/speakllm-preds}"
-# BharatBvs/SpeakLLM-data, pinned to the revision that holds the 860-row eval.jsonl.
-EVAL_REVISION="ef7eb312a8ac5ab0014faa567aed6ef25f6f47d7"
+# BharatBvs/SpeakLLM-data, pinned to the revision that holds the 860-row eval_860.jsonl.
+EVAL_REVISION="94f8b80d3ff45dd271a25f7e21ae4a0f91d7ca93"
 EVAL_SHA256="d797db1764ad1585e234a13ce9103966d065d360cf9a0ade8f85c8935795e404"
-EVAL_URL="https://huggingface.co/datasets/BharatBvs/SpeakLLM-data/resolve/${EVAL_REVISION}/eval.jsonl"
+EVAL_URL="https://huggingface.co/datasets/BharatBvs/SpeakLLM-data/resolve/${EVAL_REVISION}/eval_860.jsonl"
 mkdir -p "$OUTDIR"
 GOLD="${GOLD:-$OUTDIR/eval.jsonl}"
 if [[ ! -f "$GOLD" ]]; then
