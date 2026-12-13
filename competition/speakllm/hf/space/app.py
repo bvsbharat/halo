@@ -177,9 +177,9 @@ def build() -> gr.Blocks:
                   <h1>SpeakLLM</h1>
                   <p>Chat model → voice agent. Ministral 3 8B LoRA for the White Circle Halo Competition.</p>
                   <div class="metric">
-                    <div><span>Baseline</span><b>0.331</b></div>
-                    <div><span>SpeakLLM</span><b>0.993</b></div>
-                    <div><span>Hardware</span><b>RTX 6000 PRO</b></div>
+                    <div><span>Base, phone calls</span><b>0.332558</b></div>
+                    <div><span>SpeakLLM, phone calls</span><b>0.986047</b></div>
+                    <div><span>Trained on</span><b>Modal H100</b></div>
                     <div><span>Held-out n</span><b>860</b></div>
                   </div>
                 </div>

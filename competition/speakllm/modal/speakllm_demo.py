@@ -190,8 +190,8 @@ def gradio_ui() -> None:
                   <h1>SpeakLLM on Modal</h1>
                   <p>Voice-agent LoRA on Ministral 3 8B · Halo Competition ft-mistral</p>
                   <div class="metric">
-                    <div><span>Baseline</span><b>0.331</b></div>
-                    <div><span>SpeakLLM</span><b>0.993</b></div>
+                    <div><span>Base, phone calls</span><b>0.332558</b></div>
+                    <div><span>SpeakLLM, phone calls</span><b>0.986047</b></div>
                     <div><span>GPU</span><b>L4</b></div>
                   </div>
                 </div>

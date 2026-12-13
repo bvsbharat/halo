@@ -71,10 +71,10 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: "ADAPTER=BharatBvs/SpeakLLM-3-8B-Instruct bash competition/speakllm/scripts/eval_seeds.sh adapter"       # ONE command that reproduces your result
-  config: "competition/speakllm/recipes/sft-ministral3-8b-lora-v2.yaml"        # path of the configuration it uses, if any
+  config: "competition/speakllm/recipes/sft-ministral3-8b-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 27     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -122,10 +122,10 @@ optimization:
 finetune:
   checkpoint: "BharatBvs/SpeakLLM-3-8B-Instruct"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "competition/speakllm/recipes/sft-ministral3-8b-lora-v2.yaml"            # path of the Halo config you trained with
-  command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run --detach competition/speakllm/modal/v2_jobs.py::launch --tags base,v1 --with-train"           # the training command you ran. Its seed goes in result.seed.
+  recipe: "competition/speakllm/recipes/sft-ministral3-8b-lora.yaml"            # path of the Halo config you trained with
+  command: "MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run --detach competition/speakllm/modal/speakllm_jobs.py::launch --tags base --with-train"           # the training command you ran. Its seed goes in result.seed.
   dataset: "https://huggingface.co/datasets/BharatBvs/SpeakLLM-data"           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "competition/speakllm/data/build_v2.py"      # path of the code that generated it
+  dataset_code: "competition/speakllm/data/build.py"      # path of the code that generated it
   generated_with:
     - "nebius: zai-org/GLM-5.3-Flash"    # models that generated the data, each as "<service>: <model>"
   eval_command: "ADAPTER=BharatBvs/SpeakLLM-3-8B-Instruct bash competition/speakllm/scripts/eval_seeds.sh adapter"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
@@ -181,11 +181,11 @@ writeup: "https://huggingface.co/spaces/BharatBvs/SpeakLLM"         # address of
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts:          # paths with logs, traces or profiles
-  - "competition/speakllm/results/v2"
+  - "competition/speakllm/results"
 agents:
   - {name: "Cursor", model: "Grok 4.7"}
   - {name: "Kiro", model: "Claude Opus 5.5"}
-notes: "Judged model: BharatBvs/SpeakLLM-3-8B-Instruct, Halo LoRA SFT on one Modal H100 (1,093 steps), data BharatBvs/SpeakLLM-data: 8,916 rows, 7,140 SpokenWOZ phone-call turns plus 1,776 in-car turns. Near-duplicate check: equal normalized prompts or character 5-gram Jaccard >= 0.8 between every train and eval prompt; 129 train rows dropped, 0 pairs left. All numbers are means over seeds 7/17/27, greedy, task_success (White Circle flag rate). Phone-call set, 860 turns: SpeakLLM 0.986047 (0.1698), deepseek/deepseek-v4-pro-0813 0.616667 (0.1047), mistralai/mistral-large-2512 0.444574 (0.0721), base Ministral 3 8B with voice prompt 0.332558 (0.0620), qwen/qwen3-235b-a22b-2507 0.312403 (0.1930). In-car set, 358 turns from 17 held-out pages: SpeakLLM 0.921788 (0.0028), deepseek 0.325884 (0.0084), qwen 0.21974 (0.1061), base 0.195531 (0.0307), mistral-large 0.144321 (0.0028). OpenRouter flag rates are seed 7 only. eval_command downloads eval_860.jsonl from BharatBvs/SpeakLLM-data at a pinned revision (sha256 checked), generates greedy replies and scores seeds 7/17/27; the base side is the same script with mode baseline. Logs, per-seed scores and prediction files are in competition/speakllm/results/v2 (summary.md)."
+notes: "Judged model: BharatBvs/SpeakLLM-3-8B-Instruct, Halo LoRA SFT on one Modal H100 (1,093 steps), data BharatBvs/SpeakLLM-data: 8,916 rows, 7,140 SpokenWOZ phone-call turns plus 1,776 in-car turns. Near-duplicate check: equal normalized prompts or character 5-gram Jaccard >= 0.8 between every train and eval prompt; 129 train rows dropped, 0 pairs left. All numbers are means over seeds 7/17/27, greedy, task_success (White Circle flag rate). Phone-call set, 860 turns: SpeakLLM 0.986047 (0.1698), deepseek/deepseek-v4-pro-0813 0.616667 (0.1047), mistralai/mistral-large-2512 0.444574 (0.0721), base Ministral 3 8B with voice prompt 0.332558 (0.0620), qwen/qwen3-235b-a22b-2507 0.312403 (0.1930). In-car set, 358 turns from 17 held-out pages: SpeakLLM 0.921788 (0.0028), deepseek 0.325884 (0.0084), qwen 0.21974 (0.1061), base 0.195531 (0.0307), mistral-large 0.144321 (0.0028). OpenRouter flag rates are seed 7 only. eval_command downloads eval_860.jsonl from BharatBvs/SpeakLLM-data at a pinned revision (sha256 checked), generates greedy replies and scores seeds 7/17/27; the base side is the same script with mode baseline. Logs, per-seed scores and prediction files are in competition/speakllm/results (summary.md). run.minutes is from competition/speakllm/results/reproduce/eval_command.log: eval_command rerun on one Modal H100 on 2026-12-13, 04:51:40 to 05:18:12 UTC, task_success=0.986047 on all three seeds."
 limitations: "No audio training and no TTS-to-STT round trip. English only. SpokenWOZ rows are CC BY-NC 4.0. One training run, seed 7, no sweep. The White Circle judge flags about 17% of SpeakLLM phone-call replies, mostly replies that read a street address or train ID from the lookup aloud. Some replies to failed tool calls add a reason the tool result did not give. The in-car eval set comes from the same three sites as the training pages, from different pages."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

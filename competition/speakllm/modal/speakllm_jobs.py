@@ -1,16 +1,16 @@
 # ruff: noqa: PLC0415, T201 - Modal functions import container-only packages inside the function.
-"""SpeakLLM v2 jobs on Modal: prefetch, LoRA SFT on one H100, greedy eval, White Circle scoring.
+"""SpeakLLM jobs on Modal: prefetch, LoRA SFT on one H100, greedy eval, White Circle scoring.
 
 Every job runs the Halo 1.3.0 inside public.ecr.aws/whitecircle/halo:hopper-1.3.0, with the
-SpeakLLM scripts and the v2 data mounted at /workspace. Results go to the volume `speakllm-v2`
-under /results; download them with `modal volume get speakllm-v2 /results <dir>`.
+SpeakLLM scripts and the data from data/build.py mounted at /workspace. Results go to the volume
+`speakllm-runs` under /results; download them with `modal volume get speakllm-runs /results <dir>`.
 
     export MODAL_IMAGE_BUILDER_VERSION=2025.06
-    modal run competition/speakllm/modal/v2_jobs.py::smoke
-    modal run --detach competition/speakllm/modal/v2_jobs.py::launch --tags base,v1 --with-train
-    modal run --detach competition/speakllm/modal/v2_jobs.py::launch --tags v2
-    modal run competition/speakllm/modal/v2_jobs.py::policies --dry-run
-    modal run competition/speakllm/modal/v2_jobs.py::score --name flags-input.jsonl
+    modal run competition/speakllm/modal/speakllm_jobs.py::smoke
+    modal run --detach competition/speakllm/modal/speakllm_jobs.py::launch --tags base --with-train
+    modal run --detach competition/speakllm/modal/speakllm_jobs.py::launch --tags speakllm
+    modal run competition/speakllm/modal/speakllm_jobs.py::policies --dry-run
+    modal run competition/speakllm/modal/speakllm_jobs.py::score --name flags-input.jsonl
 
 `gpu="H100!"` keeps every GPU job on an H100: Modal may otherwise move an H100 request to an
 H200, which would change the GPU type the result is ranked under.
@@ -27,12 +27,11 @@ import modal
 HERE = Path(__file__).resolve()
 # The container imports this file from /root, where the checkout path does not exist.
 WT = HERE.parents[3] if modal.is_local() else Path("/workspace")
-APP = modal.App("speakllm-v2")
+APP = modal.App("speakllm-jobs")
 MNT = "/mnt/speakllm"
 BASE_MODEL = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
-V1_ADAPTER = "BharatBvs/SpeakLLM-3-8B-Instruct"
-RECIPE = "competition/speakllm/recipes/sft-ministral3-8b-lora-v2.yaml"
-V2_OUTPUT = f"{MNT}/checkpoints/speakllm-v2"
+RECIPE = "competition/speakllm/recipes/sft-ministral3-8b-lora.yaml"
+OUTPUT = f"{MNT}/checkpoints/speakllm"
 SETS = ("eval_860", "eval_incar")
 SEEDS = (7, 17, 27)
 
@@ -55,12 +54,12 @@ image = (
         ignore=["writeup", "results", "**/__pycache__"],
     )
     .add_local_dir(
-        WT / "data" / "speakllm-v2",
-        "/workspace/data/speakllm-v2",
+        WT / "data" / "speakllm",
+        "/workspace/data/speakllm",
         ignore=["raw", "pages", "spokenwoz", "published_eval.jsonl"],
     )
 )
-volume = modal.Volume.from_name("speakllm-v2", create_if_missing=True, version=2)
+volume = modal.Volume.from_name("speakllm-runs", create_if_missing=True, version=2)
 hf_secret = modal.Secret.from_name("huggingface-secret")
 wc_secret = modal.Secret.from_name("speakllm-whitecircle")
 
@@ -70,7 +69,6 @@ def _setup() -> None:
         "hf/datasets",
         "tmp",
         "checkpoints",
-        "adapters",
         "results/train",
         "results/preds",
         "results/eval",
@@ -107,7 +105,7 @@ def _record(fn: str, args: dict, start: float, extra: dict | None = None) -> Non
 def prefetch() -> dict:
     import os
 
-    from huggingface_hub import HfApi, snapshot_download
+    from huggingface_hub import snapshot_download
 
     def retry(call, *args, **kwargs):
         for attempt in range(6):
@@ -122,9 +120,7 @@ def prefetch() -> dict:
     _setup()
     print("HF token present:", bool(os.environ.get("HF_TOKEN")), flush=True)
     retry(snapshot_download, BASE_MODEL)
-    v1 = retry(HfApi().model_info, V1_ADAPTER)
-    retry(snapshot_download, V1_ADAPTER, local_dir=f"{MNT}/adapters/v1", revision=v1.sha)
-    info = {"base": BASE_MODEL, "v1_adapter": V1_ADAPTER, "v1_revision": v1.sha}
+    info = {"base": BASE_MODEL}
     Path(MNT, "results", "modal", "prefetch.json").write_text(json.dumps(info) + "\n", encoding="utf-8")
     _record("prefetch", {}, start, info)
     return info
@@ -167,15 +163,13 @@ def train() -> int:
 def _adapter_dir(tag: str) -> str | None:
     if tag == "base":
         return None
-    if tag == "v1":
-        return f"{MNT}/adapters/v1"
-    root = Path(V2_OUTPUT)
+    root = Path(OUTPUT)
     if (root / "adapter_model.safetensors").exists():
         return str(root)
     checkpoints = sorted(root.glob("checkpoint-*"), key=lambda path: int(path.name.split("-")[1]))
     if checkpoints and (checkpoints[-1] / "adapter_model.safetensors").exists():
         return str(checkpoints[-1])
-    raise FileNotFoundError(f"no v2 adapter under {root}")
+    raise FileNotFoundError(f"no SpeakLLM adapter under {root}")
 
 
 @APP.function(image=image, gpu="H100!", volumes={MNT: volume}, secrets=[hf_secret], timeout=2 * 3600, memory=65536)
@@ -191,7 +185,7 @@ def predict(tag: str, seed: int, limit: int = 0) -> dict:
     start = time.time()
     _setup()
     volume.reload()
-    os.environ["HF_HUB_OFFLINE"] = "1"  # base and v1 come from the volume; the Hub account is rate-limited
+    os.environ["HF_HUB_OFFLINE"] = "1"  # the base model comes from the volume; the Hub account is rate-limited
     sys.path.insert(0, "/workspace/competition/speakllm/scripts")
     sys.path.insert(0, "/workspace/competition/speakllm")
     import predict as speak_predict
@@ -210,7 +204,7 @@ def predict(tag: str, seed: int, limit: int = 0) -> dict:
     suffix = f"-limit{limit}" if limit else ""
     summary = {"tag": tag, "seed": seed, "adapter": adapter, "gpu": _gpu_name()}
     for name in SETS:
-        gold = Path(f"/workspace/data/speakllm-v2/{name}.jsonl")
+        gold = Path(f"/workspace/data/speakllm/{name}.jsonl")
         rows = speak_predict._load_jsonl(gold)
         if limit:
             rows = rows[:limit]
@@ -333,7 +327,7 @@ def smoke(limit: int = 20) -> None:
 
 
 @APP.local_entrypoint()
-def launch(tags: str = "base,v1", with_train: bool = False) -> None:
+def launch(tags: str = "base", with_train: bool = False) -> None:
     handles = []
     if with_train:
         handles.append(("train", train.spawn()))

@@ -4,7 +4,7 @@
 # keeps the fact is 0.35, a second um or a dropped fact is 0.
 # This file starts from the base checkpoint. Loading the SFT adapter as the
 # start of this run is confirmed on the first GPU launch, then written here.
-# Launch (inside the image, after train_sft.sh):
+# Not run; not part of the submitted model. Launch (inside the image, after spokenwoz.py --out-dir data/speakllm):
 #   PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 #     python scripts/training/grpo/offline.py \
 #       competition/speakllm/recipes/offline-grpo-ministral3-8b-lora.yaml --report_to=none

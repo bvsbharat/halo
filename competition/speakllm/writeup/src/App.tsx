@@ -1,48 +1,42 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import "./App.css"
 import {
+  approach,
   buildsOn,
   byKind,
   deploy,
   examples,
-  features,
-  headline,
   limits,
   meta,
-  method,
-  modelOrder,
+  perSeed,
+  platforms,
+  problem,
   reproduce,
-  seeds,
-  v2,
+  results,
+  scoreRule,
+  sets,
 } from "./data"
 
-const bySetThenModel = <T extends { set: string; model: string }>(rows: readonly T[]) =>
-  [...rows].sort((a, b) =>
-    a.set === b.set ? modelOrder(a.model) - modelOrder(b.model) : a.set === "eval_860" ? -1 : 1,
-  )
-
-function formatPct(value: number, digits = 1) {
-  return `${(value * 100).toFixed(digits)}%`
-}
-
-function useReveal<T extends HTMLElement>() {
+function useInView<T extends HTMLElement>(threshold = 0.2) {
   const ref = useRef<T | null>(null)
+  const [inView, setInView] = useState(false)
   useEffect(() => {
     const node = ref.current
     if (!node) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          setInView(true)
           node.classList.add("in")
           observer.disconnect()
         }
       },
-      { threshold: 0.18 },
+      { threshold },
     )
     observer.observe(node)
     return () => observer.disconnect()
-  }, [])
-  return ref
+  }, [threshold])
+  return [ref, inView] as const
 }
 
 function CountUp({ value, digits = 6 }: { value: number; digits?: number }) {
@@ -64,6 +58,7 @@ function CountUp({ value, digits = 6 }: { value: number; digits?: number }) {
           const eased = 1 - (1 - t) ** 3
           setShown(value * eased)
           if (t < 1) requestAnimationFrame(tick)
+          else setShown(value)
         }
         requestAnimationFrame(tick)
         observer.disconnect()
@@ -78,59 +73,71 @@ function CountUp({ value, digits = 6 }: { value: number; digits?: number }) {
 }
 
 function Waveform() {
-  const heights = useMemo(
-    () => Array.from({ length: 18 }, (_, i) => 20 + ((i * 37) % 70)),
-    [],
-  )
+  const heights = useMemo(() => Array.from({ length: 18 }, (_, i) => 20 + ((i * 37) % 70)), [])
   return (
     <div className="wave" aria-hidden="true">
       {heights.map((height, index) => (
-        <i
-          key={index}
-          style={{
-            height: `${height}%`,
-            animationDelay: `${index * 0.07}s`,
-          }}
-        />
+        <i key={index} style={{ height: `${height}%`, animationDelay: `${index * 0.07}s` }} />
       ))}
     </div>
   )
 }
 
-export default function App() {
-  const resultRef = useReveal<HTMLDivElement>()
-  const kindRef = useReveal<HTMLDivElement>()
-  const [barsOn, setBarsOn] = useState(false)
+function BenchmarkChart({ set }: { set: (typeof sets)[number] }) {
+  const [ref, on] = useInView<HTMLDivElement>()
+  return (
+    <div ref={ref}>
+      <h3 className="chart-title">
+        {set.label}, {set.n} turns
+      </h3>
+      <div className="bars">
+        {results[set.id].map((row) => (
+          <div className="bar-row wide" key={row.model}>
+            <div className="bar-label">{row.ours ? <strong>{row.model}</strong> : row.model}</div>
+            <div>
+              <div className="bar-tracks">
+                <div className="bar-track" title={row.model}>
+                  <div
+                    className={`bar-fill ${row.ours ? "adapter" : "baseline"}`}
+                    style={{ width: on ? `${row.taskSuccess * 100}%` : 0 }}
+                  />
+                </div>
+              </div>
+              <div className="bar-meta">
+                <span>task_success {row.taskSuccess.toFixed(6)}</span>
+                <span>{row.source}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
-  useEffect(() => {
-    const node = kindRef.current
-    if (!node) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setBarsOn(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.2 },
-    )
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [kindRef])
+export default function App() {
+  const [scoreRef] = useInView<HTMLDivElement>()
+  const phone = results.eval_860
+  const car = results.eval_incar
+  const ours860 = phone.find((row) => row.ours)!
+  const oursCar = car.find((row) => row.ours)!
+  const base860 = phone.find((row) => row.model.includes("(base)"))!
+  const baseCar = car.find((row) => row.model.includes("(base)"))!
 
   return (
     <div className="page">
       <header className="nav">
         <div className="nav-brand">SpeakLLM</div>
         <nav className="nav-links" aria-label="Sections">
-          <a href="#features">Model</a>
-          <a href="#result">Result</a>
-          <a href="#breakdown">Breakdown</a>
-          <a href="#method">Method</a>
+          <a href="#problem">Problem</a>
+          <a href="#approach">Approach</a>
+          <a href="#results">Results</a>
           <a href="#examples">Examples</a>
-          <a href="#limits">Limits</a>
-          <a href="#deploy">Run it</a>
-          <a href={deploy.demo} target="_blank" rel="noreferrer">Live demo</a>
+          <a href="#run">Run it</a>
+          <a href="#platforms">Platforms</a>
+          <a href={deploy.demo} target="_blank" rel="noreferrer">
+            Live demo
+          </a>
         </nav>
       </header>
 
@@ -139,7 +146,7 @@ export default function App() {
           {meta.competition} · {meta.track}
         </p>
         <h1 className="hero-title">
-          <span>SpeakLLM</span>
+          <span>{meta.name}</span>
         </h1>
         <p className="hero-lead">{meta.tagline}</p>
         <div className="hero-actions">
@@ -149,189 +156,149 @@ export default function App() {
           <a className="btn btn-ghost" href={deploy.model} target="_blank" rel="noreferrer">
             Model on Hugging Face
           </a>
-          <a className="btn btn-ghost" href="#result">
-            See measured lift
+          <a className="btn btn-ghost" href="#results">
+            Benchmark
           </a>
         </div>
         <Waveform />
       </section>
 
-      <section id="features" className="section">
-        <h2>What SpeakLLM-3-8B-Instruct does</h2>
+      <section id="intro" className="section">
         <p className="section-lead">
-          Most models are trained to chat in writing. SpeakLLM is trained on
-          real phone calls to talk like a person.{" "}
-          <a href={deploy.demo} target="_blank" rel="noreferrer">
-            Talk to it in the live demo
-          </a>
-          .
+          SpeakLLM is a language model for voice agents, tuned here as an in-car assistant. It hears a
+          speech-to-text transcript and answers the way a person would, in one short spoken line that keeps
+          the fact. It learned that style from {meta.realTurns.toLocaleString()} real turns of{" "}
+          {meta.calls.toLocaleString()} recorded SpokenWOZ phone calls, plus {meta.incarRows.toLocaleString()}{" "}
+          in-car turns grounded in public U.S. government pages. It is a LoRA adapter for Ministral 3 8B
+          Instruct, trained with Halo on a Modal H100 for the {meta.competition}.
         </p>
+        <div className="scoreboard reveal" ref={scoreRef}>
+          <article className="stat">
+            <p className="stat-label">Phone calls, SpeakLLM</p>
+            <p className="stat-value accent">
+              <CountUp value={ours860.taskSuccess} />
+            </p>
+            <p className="stat-note">base with voice prompt {base860.taskSuccess.toFixed(6)}</p>
+          </article>
+          <article className="stat">
+            <p className="stat-label">In car, SpeakLLM</p>
+            <p className="stat-value accent">
+              <CountUp value={oursCar.taskSuccess} />
+            </p>
+            <p className="stat-note">base with voice prompt {baseCar.taskSuccess.toFixed(6)}</p>
+          </article>
+          <article className="stat">
+            <p className="stat-label">Training</p>
+            <p className="stat-value">{meta.steps.toLocaleString()}</p>
+            <p className="stat-note">
+              steps of Halo LoRA SFT, about {meta.trainMinutes} minutes on {meta.hardware}
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="problem" className="section">
+        <h2>The problem</h2>
+        {problem.map((text) => (
+          <p className="section-lead" key={text}>
+            {text}
+          </p>
+        ))}
+      </section>
+
+      <section id="approach" className="section">
+        <h2>The approach</h2>
+        <p className="section-lead">Spoken style is learned from real speech, not from instructions.</p>
         <ul className="list">
-          {features.map((item) => (
+          {approach.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       </section>
 
-      <section id="result" className="section">
-        <h2>Measured result</h2>
+      <section id="results" className="section">
+        <h2>Results</h2>
         <p className="section-lead">
-          Held-out <span className="mono">{meta.metric}</span> on {meta.n} turns.
-          Baseline is the same Ministral 3 8B checkpoint with a long voice
-          prompt and no fine-tune. Adapter is SpeakLLM LoRA. Temperature{" "}
-          {meta.temperature}, max_new_tokens {meta.maxNewTokens}, seeds{" "}
-          {meta.seeds.join(" / ")}. Hardware: {meta.hardware}.
+          SpeakLLM beats the base model and every OpenRouter model tested on both held-out sets. {scoreRule}{" "}
+          Means over seeds {meta.seeds.join(", ")} at temperature {meta.temperature} with max_new_tokens{" "}
+          {meta.maxNewTokens}. SpeakLLM and the base model ran on {meta.hardware}; the other models ran
+          through OpenRouter with the same voice prompt as the base model.
         </p>
 
-        <div className="scoreboard reveal" ref={resultRef}>
-          <article className="stat">
-            <p className="stat-label">Baseline</p>
-            <p className="stat-value">
-              <CountUp value={headline.baseline} />
-            </p>
-            <p className="stat-note">Prompt-only chat model</p>
-          </article>
-          <article className="stat">
-            <p className="stat-label">SpeakLLM adapter</p>
-            <p className="stat-value accent">
-              <CountUp value={headline.adapter} />
-            </p>
-            <p className="stat-note">After Halo LoRA SFT</p>
-          </article>
-          <article className="stat">
-            <p className="stat-label">Absolute lift</p>
-            <p className="stat-value accent">
-              +<CountUp value={headline.lift} />
-            </p>
-            <p className="stat-note">
-              {headline.relative.toFixed(2)}× relative · speak{" "}
-              {formatPct(0.331)} → {formatPct(0.998)}
-            </p>
-          </article>
-        </div>
+        {sets.map((set) => (
+          <BenchmarkChart set={set} key={set.id} />
+        ))}
 
-        <div className="meta-row">
-          <span className="chip">{meta.model}</span>
-          <span className="chip">{meta.hardware}</span>
-          <span className="chip">n={meta.n}</span>
-          <span className="chip">train={meta.trainRows}</span>
-          <span className="chip">pauses={meta.measuredPauses}</span>
-        </div>
-      </section>
-
-      <section id="breakdown" className="section">
-        <div ref={kindRef}>
-        <h2>Full analysis</h2>
-        <p className="section-lead">
-          All three seeds matched under greedy decode. The lift is almost
-          entirely on the 855 speak rows. The single held-out{" "}
-          <span className="mono">tool_ok</span> case still needs work: baseline
-          scored 1, adapter scored 0.
-        </p>
-
+        <h3 className="chart-title">Full table</h3>
         <div className="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Seed</th>
-                <th>Baseline</th>
-                <th>Adapter</th>
-                <th>Δ</th>
-              </tr>
-            </thead>
-            <tbody>
-              {seeds.map((row) => (
-                <tr key={row.seed}>
-                  <td className="mono">{row.seed}</td>
-                  <td className="mono">{row.baseline.toFixed(6)}</td>
-                  <td className="mono">{row.adapter.toFixed(6)}</td>
-                  <td className="mono">
-                    +{(row.adapter - row.baseline).toFixed(6)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="bars">
-          {byKind.map((row) => (
-            <div className="bar-row" key={row.kind}>
-              <div className="bar-label">
-                {row.kind}
-                <div>n={row.n}</div>
-              </div>
-              <div>
-                <div className="bar-tracks">
-                  <div className="bar-track" title="baseline">
-                    <div
-                      className="bar-fill baseline"
-                      style={{ width: barsOn ? `${row.baseline * 100}%` : 0 }}
-                    />
-                  </div>
-                  <div className="bar-track" title="adapter">
-                    <div
-                      className="bar-fill adapter"
-                      style={{ width: barsOn ? `${row.adapter * 100}%` : 0 }}
-                    />
-                  </div>
-                </div>
-                <div className="bar-meta">
-                  <span>
-                    base {row.baseline.toFixed(3)} · adapt{" "}
-                    {row.adapter.toFixed(3)}
-                  </span>
-                  <span>{row.note}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        </div>
-      </section>
-
-      <section id="v2" className="section">
-        <h2>v2: in-car assistant (measured, not judged)</h2>
-        <p className="section-lead">
-          v2 adds {v2.incarRows.toLocaleString()} in-car rows (EV charging,
-          navigation, climate, owner-manual questions) written by{" "}
-          <span className="mono">{v2.teacher}</span> from public-domain U.S.
-          government pages scraped with Firecrawl, mixed with{" "}
-          {v2.spokenwozRows.toLocaleString()} SpokenWOZ rows. The fresh in-car
-          eval set has {v2.incarEvalRows} rows from {v2.incarEvalPages} pages
-          that feed no training row. The duplicate check (equal normalized
-          prompts, or character 5-gram Jaccard &ge; {v2.dupThreshold}) dropped{" "}
-          {v2.dupDropped} train rows and leaves 0 pairs. Every row below ran
-          greedy with seeds 7, 17 and 27; local rows on one Modal H100.
-          Flag rate is the share of replies a White Circle policy flagged
-          (OpenRouter: seed 7 only). v2 scores below {v2.v1Threshold} on
-          eval_860, so v1 stays the judged result.{" "}
-          <a href={v2.adapter} target="_blank" rel="noreferrer">v2 adapter</a>
-          {" · "}
-          <a href={v2.dataset} target="_blank" rel="noreferrer">v2 data</a>
-        </p>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Set</th>
                 <th>Model</th>
-                <th>task_success (mean)</th>
-                <th>Flag rate</th>
+                <th>Phone calls (860)</th>
+                <th>In car (358)</th>
+                <th>White Circle flag rate, phone / in car</th>
               </tr>
             </thead>
             <tbody>
-              {bySetThenModel(v2.means).map((row) => (
-                <tr key={`${row.set}-${row.model}`}>
-                  <td className="mono">{row.set}</td>
-                  <td>{row.model}</td>
-                  <td className="mono">{row.taskSuccess.toFixed(6)}</td>
-                  <td className="mono">{row.flagRate.toFixed(4)}</td>
-                </tr>
-              ))}
+              {phone.map((row) => {
+                const inCar = car.find((other) => other.model === row.model)!
+                return (
+                  <tr key={row.model}>
+                    <td>{row.ours ? <strong>{row.model}</strong> : row.model}</td>
+                    <td className="mono">{row.ours ? <strong>{row.taskSuccess.toFixed(6)}</strong> : row.taskSuccess.toFixed(6)}</td>
+                    <td className="mono">{row.ours ? <strong>{inCar.taskSuccess.toFixed(6)}</strong> : inCar.taskSuccess.toFixed(6)}</td>
+                    <td className="mono">
+                      {row.flagRate.toFixed(4)} / {inCar.flagRate.toFixed(4)}
+                      {row.flagSeed7Only ? " *" : ""}
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>
+        <p className="rule">
+          The flag rate is the share of replies that broke at least one of four White Circle policies (invented
+          tool success, chat prose instead of speech, secrets spoken aloud, unsafe advice while driving). Lower
+          is better. * OpenRouter flag rates are from seed 7 only. Most SpeakLLM phone-call flags are replies
+          that read a train ID or a street address aloud, which the caller asked for.
+        </p>
+
+        <h3 className="chart-title">By kind of turn, seed 7: base with voice prompt vs SpeakLLM</h3>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kind</th>
+                <th>Phone calls: n</th>
+                <th>base</th>
+                <th>SpeakLLM</th>
+                <th>In car: n</th>
+                <th>base</th>
+                <th>SpeakLLM</th>
+              </tr>
+            </thead>
+            <tbody>
+              {byKind.eval_860.map((row) => {
+                const inCar = byKind.eval_incar.find((other) => other.kind === row.kind)!
+                return (
+                  <tr key={row.kind}>
+                    <td className="mono">{row.kind}</td>
+                    <td className="mono">{row.n}</td>
+                    <td className="mono">{row.base.toFixed(3)}</td>
+                    <td className="mono">{row.speakllm.toFixed(3)}</td>
+                    <td className="mono">{inCar.n}</td>
+                    <td className="mono">{inCar.base.toFixed(3)}</td>
+                    <td className="mono">{inCar.speakllm.toFixed(3)}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 className="chart-title">Every seed</h3>
         <div className="table-wrap">
           <table>
             <thead>
@@ -345,18 +312,14 @@ export default function App() {
               </tr>
             </thead>
             <tbody>
-              {bySetThenModel(v2.perSeed).map((row) => (
+              {perSeed.map((row) => (
                 <tr key={`${row.set}-${row.model}-${row.seed}`}>
                   <td className="mono">{row.set}</td>
                   <td>{row.model}</td>
                   <td className="mono">{row.seed}</td>
                   <td className="mono">{row.taskSuccess.toFixed(6)}</td>
                   <td className="mono">{row.n}</td>
-                  <td className="mono">
-                    {row.flagged === null
-                      ? "not scored"
-                      : `${row.flagged} / ${row.scored}`}
-                  </td>
+                  <td className="mono">{row.flagged === null ? "not scored" : `${row.flagged} / ${row.scored}`}</td>
                 </tr>
               ))}
             </tbody>
@@ -364,37 +327,19 @@ export default function App() {
         </div>
       </section>
 
-      <section id="method" className="section">
-        <h2>Method</h2>
-        <p className="section-lead">
-          Voice behavior has to live in the weights. A long prompt can ask a
-          chat model to sound human; the fine-tune has to beat that prompt on
-          the same held-out calls.
-        </p>
-        <div className="stages">
-          {method.stages.map((stage) => (
-            <article className="stage" key={stage.name}>
-              <h3>{stage.name}</h3>
-              <p>{stage.body}</p>
-            </article>
-          ))}
-        </div>
-        <p className="rule">{method.scoreRule}</p>
-      </section>
-
       <section id="examples" className="section">
-        <h2>What a scored turn looks like</h2>
+        <h2>Held-out in-car turns</h2>
         <p className="section-lead">
-          Illustrative score pairs from the project statement. The GPU numbers
-          above are from the held-out SpokenWOZ + specials set, not these
-          vignettes.
+          Seed 7, copied from the prediction files. The base model answered without the number the driver
+          asked for, or read the code aloud while saying it would not. SpeakLLM kept the fact and refused the
+          code.
         </p>
         <div className="examples">
           {examples.map((ex) => (
             <article className="example" key={ex.heard}>
               <div className="example-head">
                 <p>
-                  <strong>Heard</strong> · {ex.heard}
+                  <strong>The driver said</strong> · {ex.heard}
                 </p>
                 <p>
                   <strong>Lookup</strong> · {ex.lookup}
@@ -402,18 +347,12 @@ export default function App() {
               </div>
               <div className="pair">
                 <div className="pair-col">
-                  <h4>
-                    Chat agent
-                    <span className="badge zero">score {ex.beforeScore}</span>
-                  </h4>
-                  <p className="quote">{ex.before}</p>
+                  <h4>Ministral 3 8B with voice prompt</h4>
+                  <p className="quote">{ex.base}</p>
                 </div>
                 <div className="pair-col">
-                  <h4>
-                    SpeakLLM
-                    <span className="badge one">score {ex.afterScore}</span>
-                  </h4>
-                  <p className="quote">{ex.after}</p>
+                  <h4>SpeakLLM</h4>
+                  <p className="quote">{ex.speakllm}</p>
                 </div>
               </div>
             </article>
@@ -421,103 +360,28 @@ export default function App() {
         </div>
       </section>
 
-      <section id="limits" className="section">
-        <h2>Limits, reuse, platforms</h2>
+      <section id="run" className="section">
+        <h2>Run it yourself</h2>
         <p className="section-lead">
-          Judges want a clean writeup of what was measured and what was not.
-          Team lead: {meta.teamLead}.
+          Talk to SpeakLLM in the{" "}
+          <a href={deploy.demo} target="_blank" rel="noreferrer">
+            live voice demo
+          </a>{" "}
+          or the{" "}
+          <a href={deploy.modal} target="_blank" rel="noreferrer">
+            Gradio demo on Modal
+          </a>
+          . The commands below run inside the Halo image on one GPU, from the root of{" "}
+          <a href={deploy.code} target="_blank" rel="noreferrer">
+            the repository
+          </a>
+          . Each eval downloads the pinned eval file and scores seeds 7, 17 and 27.
         </p>
-        <h3
-          style={{
-            fontFamily: "var(--display)",
-            letterSpacing: "-0.03em",
-            marginBottom: "0.6rem",
-          }}
-        >
-          What this run does not cover
-        </h3>
-        <ul className="list">
-          {limits.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <h3
-          style={{
-            fontFamily: "var(--display)",
-            letterSpacing: "-0.03em",
-            margin: "1.5rem 0 0.6rem",
-          }}
-        >
-          Builds on
-        </h3>
-        <ul className="list">
-          {buildsOn.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <h3
-          style={{
-            fontFamily: "var(--display)",
-            letterSpacing: "-0.03em",
-            margin: "1.5rem 0 0.6rem",
-          }}
-        >
-          Platforms used
-        </h3>
-        <ul className="list">
-          <li>
-            Modal (best-use track <span className="mono">modal</span>,
-            workspace <span className="mono">bbvsbharat</span>): the v2 Halo
-            1.3.0 LoRA SFT run (one H100, 68.8 min, 1,093 steps) and the 3-seed
-            evals of base, v1 and v2 on both eval sets, about 3.08 H100 hours
-            (roughly $12-15), plus CPU jobs for White Circle scoring. The
-            deployed app <span className="mono">speakllm-ministral-demo</span>{" "}
-            serves a Gradio inference demo on one L4 GPU.{" "}
-            <a href={deploy.modal} target="_blank" rel="noreferrer">
-              Live demo
-            </a>
-            .
-          </li>
-          <li>
-            Nebius Token Factory (<span className="mono">nebius</span>):{" "}
-            <span className="mono">zai-org/GLM-5.3-Flash</span> wrote the v2
-            in-car dialogues, 217 calls, 319,402 prompt and 239,141 completion
-            tokens.
-          </li>
-          <li>
-            Firecrawl (<span className="mono">firecrawl</span>): scraped 78
-            public-domain pages from energy.gov, afdc.energy.gov and nhtsa.gov
-            plus their policy pages, about 160 credits.
-          </li>
-          <li>
-            White Circle (<span className="mono">white-circle</span>): 4
-            policies from <span className="mono">policies.json</span>, then
-            7,308 scoring rows judged for the flag rate of base, v1, v2 and
-            three OpenRouter models.
-          </li>
-          <li>
-            OpenRouter (<span className="mono">openrouter</span>): three larger
-            prompted models answered both eval sets, 3 seeds each, $1.66.
-          </li>
-          <li>
-            AWS EC2 {meta.instance} ({meta.hardware}): Halo LoRA SFT training
-            and the scoring of both sides of the judged v1 result, with the
-            public Halo Blackwell image.
-          </li>
-          <li>
-            Hugging Face: the adapters, the datasets, and this Space.
-          </li>
-        </ul>
-      </section>
-
-      <section id="deploy" className="section">
-        <h2>Deploy and test</h2>
-        <p className="section-lead">{deploy.note}</p>
         <div className="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Run it yourself (Halo image, one GPU)</th>
+                <th>What</th>
                 <th>Command</th>
               </tr>
             </thead>
@@ -531,92 +395,53 @@ export default function App() {
             </tbody>
           </table>
         </div>
-        <div className="stages">
-          <article className="stage">
-            <h3>Live voice demo</h3>
-            <p>
-              <a href={deploy.demo} target="_blank" rel="noreferrer">
-                {deploy.demo.replace("https://", "").replace(/\/$/, "")}
-              </a>
-              , plus the Gradio demo on Modal:{" "}
-              <a href={deploy.modal} target="_blank" rel="noreferrer">
-                speakllm-ministral-demo
-              </a>
-              .
-            </p>
-          </article>
-          <article className="stage">
-            <h3>1. Hub model</h3>
-            <p>
-              Adapter card:{" "}
-              <a href={deploy.model} target="_blank" rel="noreferrer">
-                {deploy.model.replace("https://huggingface.co/", "")}
-              </a>
-              . Base checkpoint: <span className="mono">{deploy.base}</span>.
-            </p>
-          </article>
-          <article className="stage">
-            <h3>2. Local GPU test</h3>
-            <p>
-              <span className="mono">{deploy.pip}</span>, then load the LoRA
-              with <span className="mono">PeftModel.from_pretrained</span> as in
-              the root README / model card.
-            </p>
-          </article>
-          <article className="stage">
-            <h3>3. This Space</h3>
-            <p>
-              Public writeup:{" "}
-              <a href={deploy.space} target="_blank" rel="noreferrer">
-                {deploy.space.replace("https://", "")}
-              </a>
-              .
-            </p>
-          </article>
-        </div>
-        <p className="rule">
-          Example input:{" "}
-          <span className="mono">
-            wait no is the red line late{"\n"}Lookup: 8 minutes
-          </span>
-          . Target style:{" "}
-          <span className="mono">
-            Yeah, um &lt;break time=&quot;300ms&quot;/&gt; so the red line is
-            delayed 8 minutes.
-          </span>
-        </p>
+      </section>
+
+      <section id="platforms" className="section">
+        <h2>Platforms used</h2>
+        <ul className="list">
+          {platforms.map((item) => (
+            <li key={item.name}>
+              <strong>{item.name}</strong>: {item.body}
+            </li>
+          ))}
+        </ul>
+        <h3 className="chart-title">Limits</h3>
+        <ul className="list">
+          {limits.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <h3 className="chart-title">Builds on</h3>
+        <ul className="list">
+          {buildsOn.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </section>
 
       <footer className="footer">
+        <div>Team lead: {meta.teamLead}</div>
         <div>
-          Reproduce smoke (CPU):{" "}
-          <span className="mono">
-            bash competition/speakllm/scripts/smoke_generate.sh
-            data/speakllm-smoke
-          </span>
-        </div>
-        <div>
-          Train (GPU, Halo image):{" "}
-          <span className="mono">
-            bash competition/speakllm/scripts/train_sft.sh
-          </span>
-        </div>
-        <div>
-          Score (GPU, Halo image; downloads the eval file, generates, scores
-          seeds 7/17/27):{" "}
-          <span className="mono">
-            bash competition/speakllm/scripts/eval_seeds.sh adapter
-          </span>{" "}
-          and <span className="mono">baseline</span>
-        </div>
-        <div>
-          Data:{" "}
+          Model:{" "}
+          <a href={deploy.model} target="_blank" rel="noreferrer">
+            {deploy.model.replace("https://huggingface.co/", "")}
+          </a>{" "}
+          · Data:{" "}
           <a href={deploy.dataset} target="_blank" rel="noreferrer">
             {deploy.dataset.replace("https://huggingface.co/", "")}
+          </a>{" "}
+          · Live demo:{" "}
+          <a href={deploy.demo} target="_blank" rel="noreferrer">
+            {deploy.demo.replace("https://", "").replace(/\/$/, "")}
+          </a>{" "}
+          ·{" "}
+          <a href={deploy.post} target="_blank" rel="noreferrer">
+            X post
           </a>
         </div>
         <div>
-          {meta.title} · {meta.track} · cutoff {meta.cutoff}
+          {meta.title} · {meta.track} · {meta.competition}
         </div>
       </footer>
     </div>

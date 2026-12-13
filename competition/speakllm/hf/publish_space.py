@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent
 REPO_ROOT = ROOT.parents[2]
 WRITEUP = REPO_ROOT / "competition" / "speakllm" / "writeup"
 MODEL_CARD = ROOT / "MODEL_CARD.md"
+CHART = ROOT / "speakllm_benchmark.png"
 STATIC_README = ROOT / "space-static" / "README.md"
 
 USER = "BharatBvs"
@@ -44,6 +45,13 @@ def main() -> None:
         repo_type="model",
         commit_message="SpeakLLM model card for Halo Competition ft-mistral",
     )
+    api.upload_file(
+        path_or_fileobj=str(CHART),
+        path_in_repo=CHART.name,
+        repo_id=MODEL_REPO,
+        repo_type="model",
+        commit_message="SpeakLLM benchmark chart",
+    )
     print(f"model -> https://huggingface.co/{MODEL_REPO}")
 
     subprocess.run(["npm", "run", "build"], cwd=str(WRITEUP), check=True)
@@ -58,9 +66,9 @@ def main() -> None:
             repo_id=SPACE_REPO,
             repo_type="space",
             commit_message="Publish SpeakLLM static writeup Space",
+            delete_patterns=["assets/*"],
         )
     print(f"space -> https://huggingface.co/spaces/{SPACE_REPO}")
-    print("Adapter weights: upload checkpoint-880 when the GPU disk is available.")
     print("Gradio live demo sources: competition/speakllm/hf/space/ (needs HF PRO GPU).")
 
 

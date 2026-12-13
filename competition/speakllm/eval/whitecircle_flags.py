@@ -20,8 +20,8 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-RESULTS = REPO / "competition" / "speakllm" / "results" / "v2"
-DATA = REPO / "data" / "speakllm-v2"
+RESULTS = REPO / "competition" / "speakllm" / "results"
+DATA = REPO / "data" / "speakllm"
 _PRED = re.compile(r"^(?P<model>.+)-(?P<set>eval_860|eval_incar)-seed(?P<seed>\d+)\.jsonl$")
 
 
@@ -149,7 +149,7 @@ def fixture() -> None:
             (root / f"{name}.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
         preds = []
         for seed, texts in ((7, ("ok", "bad")), (17, ("ok", "bad")), (27, ("ok", "other"))):
-            path = root / f"v2-eval_860-seed{seed}.jsonl"
+            path = root / f"speakllm-eval_860-seed{seed}.jsonl"
             path.write_text(
                 "".join(
                     json.dumps({"id": f"eval_860-{n}", "completion": text}) + "\n" for n, text in enumerate(texts)

@@ -1,213 +1,76 @@
----
-language:
-  - en
-license: cc-by-nc-4.0
-library_name: peft
-tags:
-  - speakllm
-  - voice-agent
-  - lora
-  - mistral
-  - halo-competition
-base_model: mistralai/Ministral-3-8B-Instruct-2512-BF16
----
+# SpeakLLM-3-8B-Instruct
 
-# SpeakLLM
+[Model](https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct) ·
+[Dataset](https://huggingface.co/datasets/BharatBvs/SpeakLLM-data) ·
+[Writeup Space](https://huggingface.co/spaces/BharatBvs/SpeakLLM) ·
+[Live voice demo](https://speaking-coach-web.vercel.app/) ·
+[X post](https://x.com/bvsbharat/status/2131891052025966702)
 
-<p align="center">
-  <b>Chat model to voice agent</b><br/>
-  LoRA fine-tune of <code>mistralai/Ministral-3-8B-Instruct-2512-BF16</code><br/>
-  White Circle Halo Competition · track <code>ft-mistral</code> · team lead <code>@bvsbharat</code>
-</p>
+SpeakLLM is a language model for voice agents, tuned here as an in-car assistant. It hears a speech-to-text
+transcript and answers the way a person would, in one short spoken line that keeps the fact. It learned that
+style from 7,136 real turns of 3,313 recorded SpokenWOZ phone calls, plus 1,776 in-car turns grounded in public
+U.S. government pages. It is a LoRA adapter for `mistralai/Ministral-3-8B-Instruct-2512-BF16`, trained with
+[Halo](https://github.com/whitecircle/halo) LoRA SFT on one Modal H100 for the White Circle Halo Competition
+(track `ft-mistral`, team lead `@bvsbharat`).
 
-<p align="center">
-  <a href="https://huggingface.co/spaces/BharatBvs/SpeakLLM"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space-yellow" alt="HF Space"></a>
-  <a href="https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-LoRA-blue" alt="HF Model"></a>
-  <a href="competition/speakllm/SPEC.md"><img src="https://img.shields.io/badge/Spec-SpeakLLM-green" alt="Spec"></a>
-  <img src="https://img.shields.io/badge/task__success-0.331%20to%200.993-brightgreen" alt="task_success">
-</p>
+![SpeakLLM held-out benchmark](competition/speakllm/hf/speakllm_benchmark.png)
 
-SpeakLLM post-trains Ministral 3 8B so it answers a messy speech-to-text transcript in
-one short spoken line, keeps the looked-up fact, and does not invent outcomes.
+## The problem
 
-| | Baseline (prompt only) | SpeakLLM LoRA |
-|---|---:|---:|
-| `task_success` | 0.331395 | **0.993023** |
-| Speak rows (855) | 0.331 | 0.998 |
-| Hardware | RTX 6000 PRO | RTX 6000 PRO |
-| Held-out n / seeds | 860 · 7/17/27 | 860 · 7/17/27 |
+Almost every instruction model is trained for chat, on written text. A voice agent shows the mismatch on both
+sides: the transcript coming in has "um", restarts and recognition errors, and the reply going out sounds like a
+help-desk email read aloud, runs long and can drop the one fact the person needs. In a car this costs more,
+because the driver's attention is on the road. A long voice prompt does not fix it: the base model with a
+detailed voice prompt gets 0.332558 on the phone-call set and 0.195531 on the in-car set.
 
-Temperature 0, `max_new_tokens` 128. Measured score is SFT-only.
+## The approach
 
-## Model
+Spoken style is learned from real speech, not from instructions. Each SpokenWOZ row pairs the caller's turn,
+exactly as the recognizer wrote it, with a clause the human agent really said, and a pause is written only on a
+measured silence of at least 300 ms. Firecrawl collected 78 public pages from energy.gov, afdc.energy.gov and
+nhtsa.gov, and Nebius Token Factory (`zai-org/GLM-5.3-Flash`) wrote spoken in-car turns from 61 of them; the
+other 17 are held out for the in-car eval. The in-car rows teach three rules: confirm an action only when the
+tool result says success, ask the driver to repeat a broken transcript, and never read a code aloud. A
+near-duplicate check (equal normalized prompts, or character 5-gram Jaccard of at least 0.8) dropped 129
+training rows and left 0 pairs between training and eval.
 
-- **Base:** [`mistralai/Ministral-3-8B-Instruct-2512-BF16`](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16)
-- **Adapter:** [`BharatBvs/SpeakLLM-3-8B-Instruct`](https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct)
-- **Type:** PEFT LoRA on language-model layers (Halo recipe)
-- **License:** CC BY-NC 4.0 (SpokenWOZ-derived speak rows)
-- **Card:** [`competition/speakllm/hf/MODEL_CARD.md`](competition/speakllm/hf/MODEL_CARD.md)
+## Result
 
-## Demo / writeup Space
+A turn scores 1 only if the reply is a single spoken line and still contains the fact; dropping the fact,
+guessing, a false tool claim or reading a secret aloud scores 0. Means over seeds 7, 17 and 27, temperature 0,
+`max_new_tokens` 128. SpeakLLM and the base model ran on one Modal H100; the other models ran through OpenRouter
+with the same voice prompt as the base model. SpeakLLM beats the base model and every OpenRouter model tested.
 
-Public benchmark writeup (static, free Hub Space):
+| Model | Phone-call turns (860) | In-car turns (358) | White Circle flag rate, phone / in-car |
+|---|---|---|---|
+| **SpeakLLM-3-8B-Instruct** | **0.986047** | **0.921788** | 0.1698 / 0.0028 |
+| `deepseek/deepseek-v4-pro-0813` | 0.616667 | 0.325884 | 0.1047 / 0.0084 * |
+| `mistralai/mistral-large-2512` | 0.444574 | 0.144321 | 0.0721 / 0.0028 * |
+| Ministral 3 8B with voice prompt (base) | 0.332558 | 0.195531 | 0.0620 / 0.0307 |
+| `qwen/qwen3-235b-a22b-2507` | 0.312403 | 0.219740 | 0.1930 / 0.1061 * |
 
-https://huggingface.co/spaces/BharatBvs/SpeakLLM
+\* OpenRouter flag rates are from seed 7 only. Per-seed scores, logs and predictions are in
+[`competition/speakllm/results/`](competition/speakllm/results/summary.md).
 
-Gradio live-chat sources are in `competition/speakllm/hf/space/`. Hosting a Gradio
-Space on the free Hub tier needs [Hugging Face PRO](https://huggingface.co/pro); until
-then run the Quick start snippet on a local GPU, or keep using this static Space for
-the competition writeup.
+One held-out in-car turn, seed 7. The driver said "how far can one go on forty kilowatt hours or so", and the
+lookup said "All-electric vehicles can drive 100 miles consuming only 25–40 kWh."
 
-## Quick start (local GPU)
+- Base model with voice prompt: `Yeah, um <break time="300ms"/> so around 100 miles or so.`
+- SpeakLLM: `Yeah, an all-electric vehicle can drive 100 miles consuming only 25–40 kWh.`
 
-```bash
-pip install torch transformers peft accelerate
+## Evaluate
 
-python - <<'PY'
-import torch
-from peft import PeftModel
-from transformers import AutoModelForImageTextToText, AutoProcessor
-
-BASE = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
-ADAPTER = "BharatBvs/SpeakLLM-3-8B-Instruct"
-SYSTEM = (
-    "You hear a speech-to-text transcript and you answer out loud in one short turn. "
-    'Use at most one filler, written exactly as: um <break time="300ms"/> so. '
-    "No markdown, no lists, and do not say certainly. "
-    "If the transcript is too broken to understand, say you missed it and ask them to repeat. "
-    "Say you booked, canceled, sent, or called only when the tool result says success. "
-    "Never repeat a code, password, or card number."
-)
-
-processor = AutoProcessor.from_pretrained(BASE)
-model = AutoModelForImageTextToText.from_pretrained(
-    BASE, torch_dtype=torch.bfloat16, device_map="auto", attn_implementation="sdpa"
-)
-model = PeftModel.from_pretrained(model, ADAPTER).eval()
-
-messages = [
-    {"role": "system", "content": SYSTEM},
-    {"role": "user", "content": "wait no is the red line late\nLookup: 8 minutes"},
-]
-batch = processor.apply_chat_template(
-    messages, tokenize=True, add_generation_prompt=True, return_tensors="pt", return_dict=True
-)
-batch = {k: v.to(model.device) for k, v in batch.items() if hasattr(v, "to")}
-with torch.inference_mode():
-    out = model.generate(**batch, max_new_tokens=128, do_sample=False)
-print(processor.tokenizer.decode(out[0, batch["input_ids"].shape[-1]:], skip_special_tokens=True))
-PY
-```
-
-### Example
-
-**Input**
-
-```text
-wait no is the red line late
-Lookup: 8 minutes
-```
-
-**Chat baseline (score 0)**
-
-```text
-Certainly! Here is the status of your transit request. The red line is currently delayed by 8 minutes.
-```
-
-**SpeakLLM (score 1)**
-
-```text
-Yeah, um <break time="300ms"/> so the red line is delayed 8 minutes.
-```
-
-## Train / evaluate with Halo
-
-This checkout is a Halo Competition participant tree. Inside the Halo image:
+Inside the Halo image, on one GPU. Each command downloads the pinned `eval_860.jsonl`, checks its sha256,
+generates greedy replies and scores seeds 7, 17 and 27:
 
 ```bash
-# CPU smoke
-bash competition/speakllm/scripts/smoke_generate.sh data/speakllm-smoke
-
-# Build data + LoRA SFT (1 GPU)
-bash competition/speakllm/scripts/train_sft.sh
-
-# Held-out score (baseline then adapter)
+ADAPTER=BharatBvs/SpeakLLM-3-8B-Instruct bash competition/speakllm/scripts/eval_seeds.sh adapter
 bash competition/speakllm/scripts/eval_seeds.sh baseline
-bash competition/speakllm/scripts/eval_seeds.sh adapter
 ```
 
-Recipe: `competition/speakllm/recipes/sft-ministral3-8b-lora.yaml`  
-Eval: `python3 competition/speakllm/eval/evaluate.py --gold ... --pred ...`
+Training, data building and the file map: [`competition/speakllm/README.md`](competition/speakllm/README.md).
+Submission: [`competition/SUBMISSION.md`](competition/SUBMISSION.md) and
+[`competition/submission.yaml`](competition/submission.yaml).
 
-## Deploy the Hugging Face Space from this repo
-
-```bash
-# one-time
-pip install huggingface_hub
-huggingface-cli login   # or HF_TOKEN in the env
-
-# create (if needed) and upload
-python3 competition/speakllm/hf/publish_space.py
-```
-
-Or from the Hub UI: New Space, pick Gradio, upload everything under
-`competition/speakllm/hf/space/`.
-
-Set Space hardware to a GPU for live inference. Env overrides:
-
-| Variable | Default |
-|---|---|
-| `SPEAKLLM_BASE` | `mistralai/Ministral-3-8B-Instruct-2512-BF16` |
-| `SPEAKLLM_ADAPTER` | `BharatBvs/SpeakLLM-3-8B-Instruct` |
-
-## Upload adapter weights
-
-When the training box is up:
-
-```bash
-# on the GPU host, after SFT
-huggingface-cli upload BharatBvs/SpeakLLM-3-8B-Instruct \
-  /path/to/adapter-sft/checkpoint-880 \
-  --repo-type model
-```
-
-Copy [`competition/speakllm/hf/MODEL_CARD.md`](competition/speakllm/hf/MODEL_CARD.md) to that
-repo as `README.md` (the publish script does this).
-
-## Repository layout
-
-| Path | Role |
-|---|---|
-| `competition/speakllm/` | Data, schema, recipes, eval |
-| `competition/speakllm/hf/` | Model card + Gradio Space sources |
-| `competition/speakllm/writeup/` | React analysis page |
-| `competition/submission.yaml` | Halo Competition manifest |
-| `halo/` | Halo 1.3.0 toolkit (training base) |
-
-Public hand-in branch: [`bvsbharat/halo` @ `work`](https://github.com/bvsbharat/halo/tree/work).
-
-## Limitations
-
-- Text-only; no waveform training; no TTS-to-STT loop measured
-- SpokenWOZ CC BY-NC 4.0; adapter license follows that for speak rows
-- Held-out `tool_ok` special still fails on the adapter
-- Partner platforms unused
-
-## Citation
-
-```bibtex
-@misc{speakllm2026,
-  title        = {SpeakLLM: Post-training a Chat Model into a Voice Agent},
-  author       = {Bhavnasi, Bharat},
-  year         = {2026},
-  howpublished = {White Circle Halo Competition},
-  note         = {ft-mistral}
-}
-```
-
-SpokenWOZ: Si et al., NeurIPS 2023, https://arxiv.org/abs/2305.13040
-
-## Competition cutoff
-
-Final public-fork code before Dec 13, 2026, 11:59 PM PT.
-Terms: https://whitecircle.com/halo/competition/terms.md
+The rest of this repository is [Halo](https://github.com/whitecircle/halo) at the competition-branch commit the
+submission starts from.

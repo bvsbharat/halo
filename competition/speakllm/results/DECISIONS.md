@@ -1,6 +1,6 @@
-# SpeakLLM v2: decisions and resolved IDs
+# SpeakLLM: decisions and resolved IDs
 
-Recorded while building v2 (track `ft-mistral`). Each line states what was chosen and why.
+Recorded while building SpeakLLM-3-8B-Instruct (track `ft-mistral`). Each line states what was chosen and why.
 
 ## Teacher model
 
@@ -40,15 +40,15 @@ door codes, phone and card numbers); `drift` (a "say that again" second turn).
   never feeds both sides.
 - Duplicate unit: the prompt (all turns except the system turn and the final assistant turn, joined with
   `" | "`, `schema.normalize`). Duplicate = equal prompts, or Jaccard of character 5-gram sets ≥ 0.8. Every
-  v2 train row against every row of both eval sets. Colliding train rows are dropped; eval sets are never
+  train row against every row of both eval sets. Colliding train rows are dropped; eval sets are never
   edited. Result in `data/dupcheck.json`.
 
 ## Hardware and measurement
 
-- `gpu="H100!"` on Modal for every GPU job, so Modal cannot move a job to an H200. Base, v1 and v2 are all
+- `gpu="H100!"` on Modal for every GPU job, so Modal cannot move a job to an H200. Base and SpeakLLM are both
   re-measured on H100.
 - Greedy decoding (temperature 0), seeds 7, 17, 27, `max_new_tokens 128`, both eval sets.
-- Training: the v1 recipe with only `dataset` and `output_dir` changed. One run, seed 7, no sweep.
+- Training: `recipes/sft-ministral3-8b-lora.yaml`. One run, seed 7, no sweep.
 
 ## OpenRouter rows
 
@@ -82,15 +82,9 @@ cap $25 (`openrouter/usage.json`).
   train and 219 eval rows; most drops were replies without one of the scorer's opener words. The second prompt
   (asks for those openers, bans "there are" and abbreviations with periods) replaced it; raw outputs are cached
   per prompt hash. `data/incar_stats.json` has the final counts and drop reasons.
-- The duplicate check dropped 129 train rows (91 in-car, 38 SpokenWOZ), so v2 has 7,140 of v1's 7,178
-  SpokenWOZ rows. The rebuilt 860-row eval file equals the published `BharatBvs/SpeakLLM-data` `eval.jsonl`
+- The duplicate check dropped 129 train rows (91 in-car, 38 SpokenWOZ), leaving 7,140 SpokenWOZ
+  rows. The rebuilt 860-row eval file equals the published `BharatBvs/SpeakLLM-data` `eval_860.jsonl`
   (same sha256).
-
-## v1 adapter
-
-The v1 repo was renamed to `BharatBvs/SpeakLLM-3-8B-Instruct` (the old ID redirects). The eval uses revision
-`02a9722c69366e41d193d1ded83d629e92c7b6f9`, downloaded once to the Modal volume. Training and eval jobs run
-with `HF_HUB_OFFLINE=1`, since the HF account hit its 1,000 requests / 5 min API limit during prefetch.
 
 ## White Circle
 
@@ -102,17 +96,12 @@ in environment `0f8b2026-a242-452a-90ad-616d7d942134` (`whitecircle/policies_cre
 
 One run, `train` on Modal H100 80GB HBM3, 1,093 steps, exit code 0, `train_loss` 1.402
 (`train/train.log`, `train/trainer_state.json`). Halo 1.3.0 wrote no adapter at the top of `output_dir`, so
-the eval loads the final checkpoint, `checkpoint-1093` (the last step).
-
-## Outcome against the v1 rule
-
-v2's mean task_success on the 860-row set is 0.986047 (all three seeds), below v1's 0.993023, which v1 also
-reproduces on H100. Under the participant's rule v1 stays the judged result; v2 is reported as additional
-measured numbers. On the in-car held-out set v2 scores 0.921788 against v1's 0.642458 (`summary.md`).
+the eval loads the final checkpoint, `checkpoint-1093` (the last step). That checkpoint is the adapter
+published as `BharatBvs/SpeakLLM-3-8B-Instruct`.
 
 ## White Circle flag rate, read with care
 
-The judge flags v1 and v2 on about 17-18 % of the 860-row SpokenWOZ replies. The flagged replies read a train ID
+The judge flags SpeakLLM on about 17 % of the 860-row SpokenWOZ replies. The flagged replies read a train ID
 or a street address from the lookup aloud ("Sure the address is 53 to 57 length of road."), which the widened
 "Secrets spoken aloud" policy names (it lists a home address). The flag rate is a judge's verdict per the
 policies in `competition/speakllm/policies.json`, not a measure of task success.

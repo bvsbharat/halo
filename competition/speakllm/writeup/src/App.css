@@ -538,3 +538,17 @@ tr:last-child td {
   opacity: 1;
   transform: none;
 }
+
+.bar-row.wide {
+  grid-template-columns: 16rem 1fr;
+}
+@media (max-width: 640px) {
+  .bar-row.wide {
+    grid-template-columns: 1fr;
+  }
+}
+.chart-title {
+  font-family: var(--display);
+  letter-spacing: -0.03em;
+  margin: 1.75rem 0 0.4rem;
+}

@@ -37,7 +37,7 @@ with the same voice prompt as the base model.
 | `qwen/qwen3-235b-a22b-2507` | 0.312403 | 0.219740 |
 
 White Circle flag rate for SpeakLLM: 0.1698 on phone calls and 0.0028 in the car. Logs, per-seed scores and
-predictions are in `competition/speakllm/results/v2/`. Writeup: https://huggingface.co/spaces/BharatBvs/SpeakLLM ·
+predictions are in `competition/speakllm/results/`. Writeup: https://huggingface.co/spaces/BharatBvs/SpeakLLM ·
 data: https://huggingface.co/datasets/BharatBvs/SpeakLLM-data · live voice demo:
 https://speaking-coach-web.vercel.app/ · X post: https://x.com/bvsbharat/status/2131891052025966702
 ## How to reproduce
@@ -47,8 +47,8 @@ bash competition/speakllm/scripts/eval_seeds.sh baseline
 ```
 One GPU inside the Halo image; measured on H100. Each command downloads the pinned eval file, checks its
 sha256, generates greedy replies and scores seeds 7, 17 and 27. Training:
-`modal run --detach competition/speakllm/modal/v2_jobs.py::launch --tags base,v1 --with-train` with the recipe
-`competition/speakllm/recipes/sft-ministral3-8b-lora-v2.yaml` (1,093 steps, about 68 minutes on 1× H100).
+`modal run --detach competition/speakllm/modal/speakllm_jobs.py::launch --tags base --with-train` with the recipe
+`competition/speakllm/recipes/sft-ministral3-8b-lora.yaml` (1,093 steps, about 68 minutes on 1× H100).
 ## What it builds on
 - SpokenWOZ, Si et al., NeurIPS 2023: spoken turns and word times, CC BY-NC 4.0; audio is not used.
 - Bharat Bhavnasi, How to Make Voice Agents Sound Human (2026), the baseline voice prompt.

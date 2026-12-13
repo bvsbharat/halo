@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # ruff: noqa: T201
-"""Build the SpeakLLM v2 training mix and its two eval sets.
+"""Build the SpeakLLM training mix and its two eval sets.
 
 train_sft.jsonl = SpokenWOZ train rows (spokenwoz.build, seed 7) + in-car train rows
 (incar.py), minus every train row that dupcheck finds against either eval set,
-shuffled with random.Random(7). eval_860.jsonl is the SpokenWOZ held-out set v1 was
-scored on; eval_incar.jsonl is built from held-out pages only. The script fails unless
+shuffled with random.Random(7). eval_860.jsonl is the 860-row SpokenWOZ held-out set
+(SpokenWOZ dev dialogues); eval_incar.jsonl is built from held-out pages only. The script fails unless
 the check reports 0 pairs after the drops. Stdlib only.
 """
 
@@ -28,8 +28,11 @@ for path in (ROOT, ROOT / "data"):
 import spokenwoz  # noqa: E402
 from dupcheck import METHOD, THRESHOLD, find_pairs, prompt_text  # noqa: E402
 
-RESULTS = REPO / "competition" / "speakllm" / "results" / "v2" / "data"
-PUBLISHED_EVAL = "https://huggingface.co/datasets/BharatBvs/SpeakLLM-data/resolve/main/eval.jsonl"
+RESULTS = REPO / "competition" / "speakllm" / "results" / "data"
+PUBLISHED_EVAL = (
+    "https://huggingface.co/datasets/BharatBvs/SpeakLLM-data/resolve/"
+    "94f8b80d3ff45dd271a25f7e21ae4a0f91d7ca93/eval_860.jsonl"
+)
 EVAL_ROWS = 860
 
 
@@ -115,7 +118,9 @@ def build(out_dir: Path, cache: Path) -> None:
     stats = {
         "eval_860": {
             "rows": len(eval_860),
-            "source": "rebuilt with spokenwoz.py --seed 7" if same else "published BharatBvs/SpeakLLM-data eval.jsonl",
+            "source": "rebuilt with spokenwoz.py --seed 7"
+            if same
+            else "published BharatBvs/SpeakLLM-data eval_860.jsonl",
             "rebuilt_sha256": _sha256(rebuilt),
             "published_sha256": _sha256(published),
             "rebuilt_equals_published": same,
@@ -152,7 +157,7 @@ def build(out_dir: Path, cache: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out-dir", type=Path, default=REPO / "data" / "speakllm-v2")
+    parser.add_argument("--out-dir", type=Path, default=REPO / "data" / "speakllm")
     parser.add_argument("--cache", type=Path, default=spokenwoz.CACHE)
     args = parser.parse_args()
     build(args.out_dir, args.cache)

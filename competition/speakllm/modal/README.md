@@ -5,7 +5,7 @@ Gradio UI for **Ministral 3 8B + SpeakLLM LoRA**, on an **L4** GPU (24 GB — en
 Weights load from Hugging Face:
 
 - Base: `mistralai/Ministral-3-8B-Instruct-2512-BF16`
-- Adapter: `BharatBvs/SpeakLLM-3-8B-Instruct`
+- Adapter: `BharatBvs/SpeakLLM-3-8B-Instruct`, the submitted SpeakLLM adapter, trained with Halo LoRA SFT on 1× Modal H100 (`speakllm_jobs.py`)
 
 ## One-time setup
 
@@ -69,4 +69,4 @@ After you have a working deploy and real Modal usage, add `modal` to `partner_tr
 
 - **L4** is the default GPU in `speakllm_demo.py` to keep partner credits lasting longer.
 - Containers scale to zero after `scaledown_window` (15 minutes idle).
-- Training stays on Halo/local GPU; Modal here is **inference demo only**.
+- Training and every eval ran on Modal too, on one H100, through `speakllm_jobs.py`; see `competition/speakllm/README.md`.

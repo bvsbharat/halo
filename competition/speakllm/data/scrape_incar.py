@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ruff: noqa: T201
-"""Scrape public in-car reference pages with Firecrawl for SpeakLLM v2.
+"""Scrape public in-car reference pages with Firecrawl for SpeakLLM.
 
 A site from incar_sources.json is used only when its policy page, scraped first,
 contains the quoted reuse statement. A page is kept only under an approved site,
@@ -26,8 +26,8 @@ from urllib.parse import urlparse
 HERE = Path(__file__).resolve().parent
 REPO = Path(__file__).resolve().parents[3]
 SOURCES = HERE / "incar_sources.json"
-CACHE = REPO / "data" / "speakllm-v2" / "pages"
-MANIFEST = REPO / "competition" / "speakllm" / "results" / "v2" / "data" / "pages_manifest.json"
+CACHE = REPO / "data" / "speakllm" / "pages"
+MANIFEST = REPO / "competition" / "speakllm" / "results" / "data" / "pages_manifest.json"
 API = "https://api.firecrawl.dev/v2"
 MIN_CHARS = 800
 EVAL_SHARE = 0.2

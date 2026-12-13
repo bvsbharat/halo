@@ -31,10 +31,10 @@ for path in (ROOT, ROOT / "data"):
 from schema import BREAK, TRAIN_SYSTEM, normalize, score_reply  # noqa: E402
 from scrape_incar import load_page_text  # noqa: E402
 
-OUT = REPO / "data" / "speakllm-v2"
+OUT = REPO / "data" / "speakllm"
 RAW = OUT / "raw"
-MANIFEST = REPO / "competition" / "speakllm" / "results" / "v2" / "data" / "pages_manifest.json"
-STATS = REPO / "competition" / "speakllm" / "results" / "v2" / "data" / "incar_stats.json"
+MANIFEST = REPO / "competition" / "speakllm" / "results" / "data" / "pages_manifest.json"
+STATS = REPO / "competition" / "speakllm" / "results" / "data" / "incar_stats.json"
 CALLS = {"train": 3, "eval": 2}
 CHUNK = 5000
 MODES = ("fluent", "paused", "tool_ok", "tool_fail", "repair", "secret", "drift")

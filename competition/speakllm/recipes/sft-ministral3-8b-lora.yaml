@@ -1,10 +1,10 @@
 # SpeakLLM — LoRA SFT on Ministral 3 8B.
-# Data: competition/speakllm/data/spokenwoz.py → data/speakllm/train_sft.jsonl
+# Data: competition/speakllm/data/build.py → data/speakllm/train_sft.jsonl (SpokenWOZ + in-car rows)
 # The language-model regex is the one in examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml.
 # A bare q_proj list also adapts the Pixtral tower. text_only_model is refused on mistral3.
-# Halo measured full fine-tune of this checkpoint on 8× H200. This file is the 1-GPU LoRA attempt.
+# One H100 on Modal.
 # Launch (inside the image):
-#   bash competition/speakllm/scripts/train_sft.sh
+#   modal run --detach competition/speakllm/modal/speakllm_jobs.py::launch --tags base --with-train
 
 # --- Model ---
 model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
@@ -46,7 +46,7 @@ train_on_completions_only: true
 assistant_message_template: "[/INST]"
 
 # --- Output (outside the repo tree) ---
-output_dir: /tmp/speakllm-sft-ministral3-8b
+output_dir: /mnt/speakllm/checkpoints/speakllm
 eval_strategy: steps
 eval_steps: 50
 save_steps: 50

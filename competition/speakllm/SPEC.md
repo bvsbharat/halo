@@ -41,89 +41,36 @@ Every row carries an explicit system message. Ministral's hub template inserts a
 
 SFT rows are `messages` only. Eval rows keep `id`, `kind`, `facts`, `tool`, and `secrets` for the scorer. GRPO rows are `prompt`, `completions`, and `rewards`, four completions per prompt. The JSONL is gitignored under `data/`. The final submission publishes it on Hugging Face. Nothing in the builder is a teacher model, so `generated_with` stays empty.
 
+## Data, in-car part
+
+Firecrawl scrapes in-car pages from public-domain U.S. government sites (`data/incar_sources.json`, `data/scrape_incar.py`). A Nebius Token Factory teacher, `zai-org/GLM-5.3-Flash`, writes dialogues grounded in each page in seven speaking modes (`data/incar.py`). Pages are split per topic by sorted SHA-1 of the URL, so a page feeds train or eval, never both. `data/build.py` mixes the in-car rows with the SpokenWOZ rows and runs `data/dupcheck.py`: a pair is a duplicate when the prompts are equal after `schema.normalize` or their character 5-gram Jaccard is at least 0.8. Colliding train rows are dropped; eval sets are not edited. The build fails unless 0 pairs remain.
+
 ## Training
 
-Both recipes use keys the base Halo commit already accepts. Packing stays off. Liger stays off. LoRA targets the language-model regex from Halo's Ministral 14B recipe. A bare `q_proj` list would also adapt the Pixtral vision tower. `text_only_model: true` is refused on this family, so the tower loads and is left alone.
+The recipe uses keys the base Halo commit already accepts. Packing stays off. Liger stays off. LoRA targets the language-model regex from Halo's Ministral 14B recipe. A bare `q_proj` list would also adapt the Pixtral vision tower. `text_only_model: true` is refused on mistral3.
 
-Stage 1, LoRA SFT, one epoch, rank 64, alpha 128, learning rate `1e-4`, batch 1, eight accumulation steps, max length 1024, completions only, assistant marker `[/INST]`:
-
-```bash
-bash competition/speakllm/scripts/train_sft.sh
-```
-
-That script rebuilds `data/speakllm/` and runs `scripts/training/sft.py`. Output: `/tmp/speakllm-sft-ministral3-8b`.
-
-Stage 2, Offline GRPO, loss `dapo`, learning rate `5e-6`, the same LoRA shape, max completion 128:
+LoRA SFT, one epoch, rank 64, alpha 128, learning rate `1e-4`, batch 1, eight accumulation steps, max length 1024, completions only, assistant marker `[/INST]`, on one Modal H100:
 
 ```bash
-PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-  python scripts/training/grpo/offline.py \
-  competition/speakllm/recipes/offline-grpo-ministral3-8b-lora.yaml --report_to=none
+MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run --detach competition/speakllm/modal/speakllm_jobs.py::launch --tags base --with-train
 ```
 
-Output: `/tmp/speakllm-offline-grpo-ministral3-8b`. The recipe as written starts from the base checkpoint. The SFT adapter is the intended starting point. The load that actually resumes those weights gets written into the recipe on the first GPU launch, before any number is recorded.
-
-Halo's published full fine-tune of this 8B checkpoint was measured on 8× H200 at about 60 GiB in use. This project is LoRA, aimed at one GPU. If that OOMs, the same yaml launches under `torchrun --nproc_per_node=8`. Hardware in the manifest stays empty until the machine that produced the number is known. Allowed names are H100, H200, B200, B300, and RTX 6000 PRO.
+`recipes/offline-grpo-ministral3-8b-lora.yaml` is an Offline GRPO stage that was not run. It is not part of the submitted model.
 
 ## Eval
 
 ```bash
 bash competition/speakllm/scripts/eval_seeds.sh baseline
-ADAPTER=/tmp/speakllm-sft-ministral3-8b bash competition/speakllm/scripts/eval_seeds.sh adapter
-python3 competition/speakllm/eval/evaluate.py \
-  --gold data/speakllm/eval.jsonl \
-  --pred /tmp/speakllm-preds/adapter-seed7.jsonl
+ADAPTER=BharatBvs/SpeakLLM-3-8B-Instruct bash competition/speakllm/scripts/eval_seeds.sh adapter
 ```
 
-`predict.py` is greedy (`do_sample` false, 128 new tokens) and runs in the Halo image. The baseline call swaps in `prompts/baseline_system.txt`. The adapter call keeps the short training system prompt and loads the LoRA directory. Seeds 7, 17, and 27 each write a file under `/tmp/speakllm-preds`.
+`predict.py` is greedy (`do_sample` false, 128 new tokens) and runs in the Halo image. The baseline call swaps in `prompts/baseline_system.txt`. The adapter call keeps the short training system prompt and loads the LoRA. Seeds 7, 17, and 27 each write a prediction file. `eval_seeds.sh` downloads the pinned `eval_860.jsonl` and checks its sha256. `modal/speakllm_jobs.py::launch --tags speakllm` scores both eval sets on Modal; `eval/openrouter_eval.py` runs the OpenRouter comparison models with the base voice prompt; `eval/whitecircle_flags.py` builds and reports the White Circle flag rate under `policies.json`; `eval/summarize.py` writes `results/summary.md`.
 
-One shot, still inside the image:
-
-```bash
-bash competition/speakllm/scripts/run_gpu.sh
-```
-
-Omit `--pred` to score the gold replies. The smoke does that on a 29-row set and requires `task_success=1`. Chat prose, a second `um`, a dropped fact, a tool lie, a guessed repair, and a repeated code are checked inside the generator and score 0.
-
-The prediction file is one JSON object per line, `id` plus `completion`, from the base model with the long prompt and from the trained adapter with the short training prompt. Same gold file, temperature 0, three seeds. `result.baseline` and `result.value` are those two means. Slow seeds stay in the list.
-
-`policies.json` is the White Circle policy for invented actions, chat prose, and spoken secrets. It is not registered yet. Add `white-circle` to `partner_tracks` only after a real scoring run.
-
-## What is in the repo
-
-- This spec.
-- The scorer, the SpokenWOZ builder, the small grammar for tool and secret rows, and the CPU smoke.
-- The long baseline prompt.
-- The SFT recipe, the Offline GRPO recipe, and `train_sft.sh`.
-- `predict.py`, `eval_seeds.sh`, and `run_gpu.sh` for the baseline and the adapter.
-- The White Circle policy file, not yet applied.
-
-The CPU smoke:
+Omit `--pred` from `eval/evaluate.py` to score the gold replies. The CPU smoke does that and requires `task_success=1`:
 
 ```bash
 bash competition/speakllm/scripts/smoke_generate.sh data/speakllm-smoke
 ```
-
-## What still needs a GPU
-
-1. Generate the full set with `train_sft.sh` inside the Halo image.
-2. Confirm the 8B LoRA fits, and record the GPU name.
-3. Run the base model with `prompts/baseline_system.txt` on the held-out file. That is the baseline.
-4. Run SFT, then score the adapter on the same file.
-5. Point stage 2 at the SFT adapter, run Offline GRPO, score again.
-6. Keep the better of SFT and SFT+GRPO only if both were measured. Report both.
-7. Publish the adapter and the JSONL. Fill `finetune.checkpoint`, `finetune.dataset`, and `finetune.eval_data`.
-8. Optional second number: TTS, then STT, on the tag-stripped reply.
-9. Writeup on a Hugging Face Space or Lovable, then the X post. `final_review: true` only when you say this is the submission.
-
-Modal fits step 2–5. Lovable fits the writeup or a transcript demo. Firecrawl had no job in v1; v2 uses it, see below.
-## v2
-- Data: Firecrawl scrapes in-car pages from public-domain U.S. government sites (`data/incar_sources.json`). A Nebius Token Factory teacher, `zai-org/GLM-5.3-Flash`, writes dialogues in seven speaking modes (`fluent`, `paused`, `tool_ok`, `tool_fail`, `repair`, `secret`, `drift`), each mapped to a `kind` that `schema.score_reply` already scores. A row is kept only when its gold reply scores 1.
-- Split: per topic by sorted SHA-1 of the URL; a page feeds train or eval, never both. The in-car eval set is built only from held-out pages.
-- Duplicates: prompt-level, equal after `schema.normalize` or character 5-gram Jaccard >= 0.8, every train row against both eval sets. Colliding train rows are dropped; eval sets are not edited.
-- Training: the v1 recipe with only `dataset` and `output_dir` changed, on one Modal H100 (`modal/v2_jobs.py`).
-- Eval: base, v1 and v2 on the 860-row set and the in-car set, seeds 7/17/27, greedy. A second metric is the White Circle flag rate under `policies.json`. OpenRouter rows run larger models with the base voice prompt.
-- v2 replaces v1 only if it scores at least v1's 860-row task_success. Results: `results/v2/summary.md`.
 
 ## Out of scope
 

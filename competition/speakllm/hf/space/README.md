@@ -18,18 +18,18 @@ tags:
   - halo-competition
   - lora
 ---
+# SpeakLLM Space (Gradio)
 
-# SpeakLLM Space
+Gradio sources for a GPU demo of
+[`BharatBvs/SpeakLLM-3-8B-Instruct`](https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct), a LoRA
+adapter for Ministral 3 8B Instruct trained with Halo LoRA SFT on 1× Modal H100. The deployed demo runs on
+Modal from `competition/speakllm/modal/speakllm_demo.py`; this folder is the same UI for a Space with a GPU.
 
-Try the SpeakLLM voice-agent LoRA on Ministral 3 8B Instruct.
+- Measured: `task_success` 0.332558 for the base model with a voice prompt and 0.986047 for SpeakLLM on 860
+  held-out phone-call turns; 0.195531 and 0.921788 on 358 held-out in-car turns (seeds 7, 17, 27, Modal H100).
+- Writeup: https://huggingface.co/spaces/BharatBvs/SpeakLLM
+- Live voice demo: https://speaking-coach-web.vercel.app/
+- Code: https://github.com/bvsbharat/halo/tree/work/competition/speakllm
+- Team lead: @bvsbharat
 
-- **Track:** Halo Competition `ft-mistral`
-- **Measured:** baseline `task_success` 0.331395 → adapter 0.993023 (n=860, RTX 6000 PRO)
-- **Team lead:** @bvsbharat
-- **Model card:** https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct
-- **Code:** https://github.com/bvsbharat/halo/tree/work/competition/speakllm
-
-This Space is for the White Circle Halo Competition.
-
-Live generation needs GPU hardware on the Space (or run the model card snippet locally).
-Without a GPU, example replies still illustrate the target style.
+Made for the White Circle Halo Competition. Without a GPU, the example replies still show the target style.

@@ -1,1 +1,0 @@
-task_success=0.993023 n=860 missed=0 seed=27 drift=1.000/1 repair=0.000/1 secret=0.000/1 speak=0.998/855 tool_fail=0.000/1 tool_ok=0.000/1

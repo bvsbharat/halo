@@ -1,0 +1,7 @@
+{
+  "spokenwoz_train_rows": 7140,
+  "real_call_turns": 7136,
+  "calls": 3313,
+  "code_written_rows": 4,
+  "method": "spokenwoz._speak_rows on the cached SpokenWOZ text release, then the 38 SpokenWOZ ids in dupcheck.json dropped (build.py numbers them spokenwoz-sft-<index>); calls = distinct dialogue ids in the row 'source' field; the 4 code-written rows are spokenwoz._specials('train')"
+}
