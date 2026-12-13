@@ -5,13 +5,21 @@ import {
   byKind,
   deploy,
   examples,
+  features,
   headline,
   limits,
   meta,
   method,
+  modelOrder,
+  reproduce,
   seeds,
   v2,
 } from "./data"
+
+const bySetThenModel = <T extends { set: string; model: string }>(rows: readonly T[]) =>
+  [...rows].sort((a, b) =>
+    a.set === b.set ? modelOrder(a.model) - modelOrder(b.model) : a.set === "eval_860" ? -1 : 1,
+  )
 
 function formatPct(value: number, digits = 1) {
   return `${(value * 100).toFixed(digits)}%`
@@ -115,12 +123,14 @@ export default function App() {
       <header className="nav">
         <div className="nav-brand">SpeakLLM</div>
         <nav className="nav-links" aria-label="Sections">
+          <a href="#features">Model</a>
           <a href="#result">Result</a>
           <a href="#breakdown">Breakdown</a>
           <a href="#method">Method</a>
           <a href="#examples">Examples</a>
           <a href="#limits">Limits</a>
-          <a href="#deploy">Deploy</a>
+          <a href="#deploy">Run it</a>
+          <a href={deploy.demo} target="_blank" rel="noreferrer">Live demo</a>
         </nav>
       </header>
 
@@ -133,14 +143,34 @@ export default function App() {
         </h1>
         <p className="hero-lead">{meta.tagline}</p>
         <div className="hero-actions">
-          <a className="btn btn-primary" href="#result">
-            See measured lift
+          <a className="btn btn-primary" href={deploy.demo} target="_blank" rel="noreferrer">
+            Try the live voice demo
           </a>
-          <a className="btn btn-ghost" href="#method">
-            How it was trained
+          <a className="btn btn-ghost" href={deploy.model} target="_blank" rel="noreferrer">
+            Model on Hugging Face
+          </a>
+          <a className="btn btn-ghost" href="#result">
+            See measured lift
           </a>
         </div>
         <Waveform />
+      </section>
+
+      <section id="features" className="section">
+        <h2>What SpeakLLM-3-8B-Instruct does</h2>
+        <p className="section-lead">
+          Most models are trained to chat in writing. SpeakLLM is trained on
+          real phone calls to talk like a person.{" "}
+          <a href={deploy.demo} target="_blank" rel="noreferrer">
+            Talk to it in the live demo
+          </a>
+          .
+        </p>
+        <ul className="list">
+          {features.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </section>
 
       <section id="result" className="section">
@@ -291,7 +321,7 @@ export default function App() {
               </tr>
             </thead>
             <tbody>
-              {v2.means.map((row) => (
+              {bySetThenModel(v2.means).map((row) => (
                 <tr key={`${row.set}-${row.model}`}>
                   <td className="mono">{row.set}</td>
                   <td>{row.model}</td>
@@ -315,7 +345,7 @@ export default function App() {
               </tr>
             </thead>
             <tbody>
-              {v2.perSeed.map((row) => (
+              {bySetThenModel(v2.perSeed).map((row) => (
                 <tr key={`${row.set}-${row.model}-${row.seed}`}>
                   <td className="mono">{row.set}</td>
                   <td>{row.model}</td>
@@ -483,7 +513,38 @@ export default function App() {
       <section id="deploy" className="section">
         <h2>Deploy and test</h2>
         <p className="section-lead">{deploy.note}</p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run it yourself (Halo image, one GPU)</th>
+                <th>Command</th>
+              </tr>
+            </thead>
+            <tbody>
+              {reproduce.map((row) => (
+                <tr key={row.what}>
+                  <td>{row.what}</td>
+                  <td className="mono">{row.cmd}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <div className="stages">
+          <article className="stage">
+            <h3>Live voice demo</h3>
+            <p>
+              <a href={deploy.demo} target="_blank" rel="noreferrer">
+                {deploy.demo.replace("https://", "").replace(/\/$/, "")}
+              </a>
+              , plus the Gradio demo on Modal:{" "}
+              <a href={deploy.modal} target="_blank" rel="noreferrer">
+                speakllm-ministral-demo
+              </a>
+              .
+            </p>
+          </article>
           <article className="stage">
             <h3>1. Hub model</h3>
             <p>
@@ -509,9 +570,7 @@ export default function App() {
               <a href={deploy.space} target="_blank" rel="noreferrer">
                 {deploy.space.replace("https://", "")}
               </a>
-              . Gradio live chat sources live under{" "}
-              <span className="mono">competition/speakllm/hf/space/</span> for a
-              GPU Space later.
+              .
             </p>
           </article>
         </div>

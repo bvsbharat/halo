@@ -33,7 +33,8 @@ result. Training log, eval logs and the six prediction files are in
 `competition/speakllm/results/v1/`; `evaluate.py` rescores each file to the same value.
 Writeup Space: https://huggingface.co/spaces/BharatBvs/SpeakLLM · adapter:
 https://huggingface.co/BharatBvs/SpeakLLM-3-8B-Instruct · data (train and
-held-out eval, CC BY-NC 4.0): https://huggingface.co/datasets/BharatBvs/SpeakLLM-data · X post: https://x.com/bvsbharat/status/2131891052025966702
+held-out eval, CC BY-NC 4.0): https://huggingface.co/datasets/BharatBvs/SpeakLLM-data · X post: https://x.com/bvsbharat/status/2131891052025966702 ·
+live voice demo: https://speaking-coach-web.vercel.app/
 
 ## v2, measured but not judged
 
@@ -45,12 +46,12 @@ normalizing, or character 5-gram Jaccard >= 0.8); it dropped 129 train rows and 
 against either eval set. Halo LoRA SFT ran on one Modal H100. All rows below ran on Modal H100,
 greedy, seeds 7/17/27; flag rate = replies flagged by a White Circle policy.
 
-| Set | base | v1 | v2 |
+| Set | v1 (judged) | base | v2 |
 |---|---|---|---|
-| eval_860 task_success | 0.332558 | 0.993023 | 0.986047 |
-| eval_860 flag rate | 0.0620 | 0.1814 | 0.1698 |
-| eval_incar task_success | 0.195531 | 0.642458 | 0.921788 |
-| eval_incar flag rate | 0.0307 | 0.1899 | 0.0028 |
+| eval_860 task_success | 0.993023 | 0.332558 | 0.986047 |
+| eval_860 flag rate | 0.1814 | 0.0620 | 0.1698 |
+| eval_incar task_success | 0.642458 | 0.195531 | 0.921788 |
+| eval_incar flag rate | 0.1899 | 0.0307 | 0.0028 |
 
 OpenRouter rows with the base voice prompt, task_success on eval_860 / eval_incar:
 deepseek/deepseek-v4-pro-0813 0.6167 / 0.3259, mistralai/mistral-large-2512 0.4446 / 0.1443,
@@ -68,6 +69,9 @@ bash competition/speakllm/scripts/train_sft.sh
 # Score: download eval.jsonl from the dataset, generate, and score seeds 7/17/27
 ADAPTER=BharatBvs/SpeakLLM-3-8B-Instruct bash competition/speakllm/scripts/eval_seeds.sh adapter
 bash competition/speakllm/scripts/eval_seeds.sh baseline
+# v2 on the in-car set
+curl -fsSL -o /tmp/eval_incar.jsonl https://huggingface.co/datasets/BharatBvs/SpeakLLM-v2-data/resolve/main/eval_incar.jsonl
+GOLD=/tmp/eval_incar.jsonl ADAPTER=BharatBvs/SpeakLLM-3-8B-Instruct-v2 OUTDIR=/tmp/speakllm-v2-preds bash competition/speakllm/scripts/eval_seeds.sh adapter
 ```
 
 The smoke is CPU-only and scores the gold replies. Training is the LoRA recipe on 1× `RTX 6000 PRO`.

@@ -137,8 +137,30 @@ export const deploy = {
   modal: "https://bbvsbharat--speakllm-ministral-demo-gradio-ui.us-east.modal.run",
   base: "mistralai/Ministral-3-8B-Instruct-2512-BF16",
   pip: "pip install torch transformers peft accelerate",
-  note: "Live Gradio inference needs an HF PRO GPU Space or a local CUDA box. This static Space is the public writeup and benchmark page.",
+  demo: "https://speaking-coach-web.vercel.app/",
+  note: "Talk to SpeakLLM in the live voice demo, or run the same scoring the judges run with the commands below.",
 }
+
+/** Display order in result tables: v1 (judged) first, v2 last. */
+export const modelOrder = (model: string): number =>
+  model.startsWith("v1") ? 0 : model.startsWith("base") ? 1 : model.startsWith("openrouter") ? 2 : 3
+
+export const features = [
+  "Answers a raw speech-to-text transcript, fillers and recognition errors included, in one short spoken line.",
+  "Keeps the looked-up fact in the reply: 0.998 of 855 real speech turns, against 0.331 for the same model with a long voice prompt.",
+  "Writes a pause only where a person paused: um <break time=\"300ms\"/> so, learned from 135 measured silences in real calls.",
+  "Asks the caller to repeat a broken transcript instead of guessing, and never reads a code or password aloud.",
+  "Says an action happened only when the tool result says success.",
+  "Small enough for one GPU: a LoRA adapter on Ministral 3 8B Instruct.",
+]
+
+export const reproduce = [
+  { what: "Score SpeakLLM v1, the judged model (seeds 7, 17, 27)", cmd: "bash competition/speakllm/scripts/eval_seeds.sh adapter" },
+  { what: "Score the prompt-only base model", cmd: "bash competition/speakllm/scripts/eval_seeds.sh baseline" },
+  { what: "Score SpeakLLM v2 on the in-car set", cmd: "curl -fsSL -o /tmp/eval_incar.jsonl https://huggingface.co/datasets/BharatBvs/SpeakLLM-v2-data/resolve/main/eval_incar.jsonl && GOLD=/tmp/eval_incar.jsonl ADAPTER=BharatBvs/SpeakLLM-3-8B-Instruct-v2 OUTDIR=/tmp/speakllm-v2-preds bash competition/speakllm/scripts/eval_seeds.sh adapter" },
+  { what: "Train v1 again", cmd: "bash competition/speakllm/scripts/train_sft.sh" },
+  { what: "CPU check of data and scorer, no GPU", cmd: "bash competition/speakllm/scripts/smoke_generate.sh /tmp/speakllm-smoke" },
+]
 
 export const buildsOn = [
   "Base model: mistralai/Ministral-3-8B-Instruct-2512-BF16 (Hugging Face Hub)",
