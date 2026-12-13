@@ -17,7 +17,7 @@ Chat models are trained to write. A voice agent built on one hears a messy speec
 one fact the person needs. In a car that costs more, because the driver listens with their eyes on the road,
 and a long voice prompt does not fix it: Ministral 3 8B with a detailed voice prompt gets 0.332558 of held-out
 phone-call turns right and 0.195531 of in-car turns. SpeakLLM learns spoken style from real speech instead:
-7,140 SpokenWOZ phone-call turns, where the input is the caller's turn as the recognizer wrote it and the
+7,140 SpokenWOZ rows (7,136 real phone-call turns from 3,313 calls), where the input is the caller's turn as the recognizer wrote it and the
 output is what the human agent said, with a pause only on a measured 300 ms silence. Firecrawl collected 78
 public U.S. government pages on charging, driving and vehicle safety, and Nebius Token Factory wrote 1,776
 in-car turns from 61 of them, including failed tools, broken transcripts and secrets. A near-duplicate check

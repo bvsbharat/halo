@@ -64,7 +64,7 @@ with the same voice prompt as the base model. SpeakLLM beats the base model and 
 
 \* OpenRouter flag rates are from seed 7 only. The flag rate is the share of replies that broke at least one of
 the four White Circle policies in `policies.json`; most SpeakLLM phone-call flags are replies that read a train ID
-or a street address aloud. Every seed is in `results/summary.md`.
+or a street address aloud. Every seed's score is in `results/eval/`.
 
 One held-out in-car turn, seed 7. The driver said "how far can one go on forty kilowatt hours or so", and the
 lookup said "All-electric vehicles can drive 100 miles consuming only 25–40 kWh."
@@ -119,7 +119,7 @@ modal run --detach competition/speakllm/modal/speakllm_jobs.py::launch --tags sp
 | `modal/speakllm_jobs.py` | Training, eval and White Circle scoring jobs on Modal H100 |
 | `modal/speakllm_demo.py` | The Gradio demo on Modal ([modal/README.md](modal/README.md)) |
 | `eval/openrouter_eval.py`, `eval/whitecircle_flags.py`, `eval/summarize.py` | Comparison models, flag rate and the summary |
-| `results/` | Logs, per-seed scores, predictions and `summary.md` |
+| `results/` | Logs, per-seed scores (`eval/`) and predictions (`preds/`) |
 | `hf/` | Model card, dataset card, chart and the Space publisher |
 | `writeup/` | Source of the writeup Space |
 

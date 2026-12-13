@@ -49,8 +49,9 @@ with the same voice prompt as the base model. SpeakLLM beats the base model and 
 | Ministral 3 8B with voice prompt (base) | 0.332558 | 0.195531 | 0.0620 / 0.0307 |
 | `qwen/qwen3-235b-a22b-2507` | 0.312403 | 0.219740 | 0.1930 / 0.1061 * |
 
-\* OpenRouter flag rates are from seed 7 only. Per-seed scores, logs and predictions are in
-[`competition/speakllm/results/`](competition/speakllm/results/summary.md).
+\* OpenRouter flag rates are from seed 7 only. Per-seed scores are in
+[`competition/speakllm/results/eval/`](competition/speakllm/results/eval/) and predictions in
+[`competition/speakllm/results/preds/`](competition/speakllm/results/preds/).
 
 One held-out in-car turn, seed 7. The driver said "how far can one go on forty kilowatt hours or so", and the
 lookup said "All-electric vehicles can drive 100 miles consuming only 25–40 kWh."
